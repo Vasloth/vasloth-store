@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>BH1750 — Guía de software</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div class="pie">
+  <span><b>VASLOTH STORE</b> · Guía de software</span>
+  <span>BH1750 (GY-302) + ESP32 — <span class="mono">bh1750_esp32.ino</span></span>
+</div>
+
+<div class="hero">
+  <div class="marca">Vasloth Store · Guía de software</div>
+  <h1>BH1750 + ESP32</h1>
+  <div class="sub">Cómo hacer andar el programa de ejemplo <span class="mono" style="background:rgba(255,255,255,.14);color:#fff;border-color:transparent">bh1750_esp32.ino</span> con el módulo GY-302: conexión, librería, modos de medición y los errores comunes.</div>
+</div>
+
+<h2><span class="n">1</span> Conexión</h2>
+
+<div class="grid g2">
+  <div class="card">
+    <div class="k">ESP32 clásico (DevKit CH340C)</div>
+    <table class="t-compacta" style="margin:4px 0 0">
+      <tbody>
+        <tr><td style="width:40%"><span class="tag pwr">VCC</span></td><td><b>3V3</b></td></tr>
+        <tr><td><span class="tag gnd">GND</span></td><td>GND</td></tr>
+        <tr><td><span class="tag i2c">SCL</span></td><td>GPIO22</td></tr>
+        <tr><td><span class="tag i2c">SDA</span></td><td>GPIO21</td></tr>
+        <tr><td><span class="tag si">ADDR</span></td><td>libre</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="k">ESP32-C3 SuperMini</div>
+    <table class="t-compacta" style="margin:4px 0 0">
+      <tbody>
+        <tr><td style="width:40%"><span class="tag pwr">VCC</span></td><td><b>3V3</b></td></tr>
+        <tr><td><span class="tag gnd">GND</span></td><td>G</td></tr>
+        <tr><td><span class="tag i2c">SCL</span></td><td>GPIO6</td></tr>
+        <tr><td><span class="tag i2c">SDA</span></td><td>GPIO5</td></tr>
+        <tr><td><span class="tag si">ADDR</span></td><td>libre</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:5px"><b>No uses GPIO8 y GPIO9</b>: LED y botón BOOT.</p>
+  </div>
+</div>
+
+<figure>
+<svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema de conexion del GY-302 (BH1750) a un ESP32 por I2C">
+  <!-- ESP32 -->
+  <rect x="30" y="30" width="150" height="160" rx="9" fill="#171716"/>
+  <text x="105" y="52" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">ESP32</text>
+  <rect x="150" y="66"  width="46" height="19" rx="3" fill="#eb6834"/><text x="173" y="79.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">3V3</text>
+  <rect x="150" y="98"  width="46" height="19" rx="3" fill="#52514e"/><text x="173" y="111.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GND</text>
+  <rect x="150" y="130" width="46" height="19" rx="3" fill="#2a78d6"/><text x="173" y="143.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GPIO22</text>
+  <rect x="150" y="162" width="46" height="19" rx="3" fill="#2a78d6"/><text x="173" y="175.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GPIO21</text>
+
+  <!-- GY-302 -->
+  <rect x="530" y="30" width="140" height="160" rx="9" fill="#1b2a52"/>
+  <text x="600" y="52" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">GY-302</text>
+  <rect x="514" y="66"  width="46" height="19" rx="3" fill="#eb6834"/><text x="537" y="79.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">VCC</text>
+  <rect x="514" y="98"  width="46" height="19" rx="3" fill="#52514e"/><text x="537" y="111.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GND</text>
+  <rect x="514" y="130" width="46" height="19" rx="3" fill="#2a78d6"/><text x="537" y="143.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">SCL</text>
+  <rect x="514" y="162" width="46" height="19" rx="3" fill="#2a78d6"/><text x="537" y="175.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">SDA</text>
+
+  <!-- cables -->
+  <line x1="196" y1="75.5"  x2="514" y2="75.5"  stroke="#eb6834" stroke-width="3.5"/>
+  <line x1="196" y1="107.5" x2="514" y2="107.5" stroke="#898781" stroke-width="3.5"/>
+  <line x1="196" y1="139.5" x2="514" y2="139.5" stroke="#2a78d6" stroke-width="3.5"/>
+  <line x1="196" y1="171.5" x2="514" y2="171.5" stroke="#2a78d6" stroke-width="3.5"/>
+
+  <text x="355" y="69"  font-size="8.4" fill="#b8471c" font-weight="600" text-anchor="middle">3,3 V con ESP32</text>
+  <text x="355" y="133" font-size="8.4" fill="#1a5aa8" font-weight="600" text-anchor="middle">reloj</text>
+  <text x="355" y="165" font-size="8.4" fill="#1a5aa8" font-weight="600" text-anchor="middle">datos</text>
+
+  <text x="350" y="212" font-size="8.8" fill="#52514e" text-anchor="middle">Cuatro cables. ADDR se deja libre (dirección 0x23). A VCC pasa a 0x5C.</text>
+</svg>
+</figure>
+
+<h2><span class="n">2</span> Librería</h2>
+
+<div class="card" style="border-left:4px solid #2a78d6">
+  <div class="k">BH1750 de Christopher Laws</div>
+  <p><b>Arduino IDE:</b> <span class="mono">Administrar bibliotecas…</span>, buscá <b>BH1750</b> y elegí la de <b>Christopher Laws</b> (<span class="mono">claws/BH1750</span>). Instalar.<br>
+  <b>PlatformIO:</b> <span class="mono">lib_deps = claws/BH1750</span></p>
+  <p>Es la más usada y la más simple: le pedís <span class="mono">readLightLevel()</span> y te devuelve los lux. Maneja los tres modos de resolución con una línea.</p>
+</div>
+
+<h2><span class="n">3</span> Pasos</h2>
+
+<table class="t-compacta">
+  <thead><tr><th style="width:8%">#</th><th style="width:92%">Qué hacer</th></tr></thead>
+  <tbody>
+    <tr><td class="num"><b>1</b></td><td>Instalá el soporte de placas ESP32 (URL de Espressif en Preferencias → Gestor de tarjetas → «esp32»).</td></tr>
+    <tr><td class="num"><b>2</b></td><td>Instalá la librería <b>BH1750 de Christopher Laws</b> (sección 2).</td></tr>
+    <tr><td class="num"><b>3</b></td><td>Cableá según la tabla, con VCC a <b>3,3 V</b> y ADDR libre.</td></tr>
+    <tr><td class="num"><b>4</b></td><td>Abrí <span class="mono">bh1750_esp32.ino</span>. Si usás el C3 SuperMini, comentá el par de <span class="mono">#define</span> del ESP32 clásico y descomentá el del C3.</td></tr>
+    <tr><td class="num"><b>5</b></td><td>Elegí placa y puerto. <b>En el C3 SuperMini: <span class="mono">USB CDC On Boot: Enabled</span>.</b></td></tr>
+    <tr><td class="num"><b>6</b></td><td>Subí y abrí el Monitor Serie a <b>115200</b>. Tapá y destapá el sensor con la mano para ver cómo cambia el número.</td></tr>
+  </tbody>
+</table>
+
+<h3>Salida esperada</h3>
+<pre class="mono" style="background:#171716;color:#e1e0d9;padding:11px 13px;border-radius:8px;font-size:9.6px;margin:6px 0;line-height:1.55">BH1750 listo.
+325.0 lx
+318.3 lx
+12.5 lx      &lt;- tapado con la mano
+980.8 lx     &lt;- cerca de la lampara</pre>
+
+<h3>Elegir el modo de medición</h3>
+<p>En <span class="mono">begin()</span> podés pasar el modo según lo que necesites:</p>
+<table class="t-compacta">
+  <thead><tr><th style="width:56%">Línea</th><th style="width:44%">Qué hace</th></tr></thead>
+  <tbody>
+    <tr style="background:#f1faf1"><td class="mono">CONTINUOUS_HIGH_RES_MODE</td><td>1 lx, continuo — por defecto</td></tr>
+    <tr><td class="mono">CONTINUOUS_HIGH_RES_MODE_2</td><td>0,5 lx — luz baja, más fino</td></tr>
+    <tr><td class="mono">CONTINUOUS_LOW_RES_MODE</td><td>4 lx, 16 ms — rápido</td></tr>
+    <tr><td class="mono">ONE_TIME_HIGH_RES_MODE</td><td>Mide una vez y se duerme (ahorro)</td></tr>
+  </tbody>
+</table>
+
+<h2 class="salto" id="s4"><span class="n">4</span> Errores comunes</h2>
+
+<table class="t-compacta">
+  <thead><tr><th style="width:28%">Síntoma</th><th style="width:36%">Causa</th><th style="width:36%">Solución</th></tr></thead>
+  <tbody>
+    <tr><td rowspan="3"><span class="mono">No se encontro el BH1750</span></td><td>Alimentación</td><td>Medí 3,3 V entre VCC y GND</td></tr>
+    <tr><td>SDA y SCL cruzados</td><td>Dalos vuelta</td></tr>
+    <tr><td>Pines I²C mal en el C3</td><td>Usá 5 y 6, no 8 y 9</td></tr>
+    <tr><td>El escáner muestra <span class="mono">0x23</span></td><td>No es un error</td><td>Es la dirección por defecto</td></tr>
+    <tr style="background:#fdf2f2"><td><b>Marca siempre 0 lx</b></td><td>No le llega luz o no arrancó el modo</td><td>Acercá luz; confirmá que <span class="mono">begin()</span> use un modo continuo</td></tr>
+    <tr style="background:#fff9ec"><td><b>Marca ~54.612 lx fijo</b></td><td>Saturado por luz directa fuerte</td><td>Alejalo del sol directo o usá L-Res</td></tr>
+    <tr><td>El valor no cambia nunca</td><td>Modo one-time: midió una vez y se durmió</td><td>Usá un modo continuo</td></tr>
+    <tr><td>Reacciona lento</td><td>El modo H tarda ~120 ms</td><td>Pasá a <span class="mono">CONTINUOUS_LOW_RES_MODE</span> (16 ms)</td></tr>
+    <tr><td>Dos sensores, lee siempre uno</td><td>Los dos en 0x23</td><td>Llevá ADDR de uno a VCC (0x5C) y pasá la dirección en <span class="mono">begin()</span></td></tr>
+    <tr><td>Difiere de otro luxómetro</td><td>Tolerancia ±20 %</td><td>Normal. Calibrá contra un patrón si necesitás exactitud</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">5</span> Dos sensores en el mismo bus</h2>
+
+<div class="box ok">
+  <div class="titulo"><span class="ico ok">✓</span> Fácil con el pin ADDR</div>
+  <p>Dejá un sensor con <b>ADDR libre o a GND → 0x23</b> y al otro llevale <b>ADDR a VCC → 0x5C</b>. En el código creás dos objetos <span class="mono">BH1750</span> y a cada uno le pasás su dirección en <span class="mono">begin()</span>. Con eso tenés dos sensores de luz en el mismo par de cables, sin multiplexor.</p>
+</div>
+
+</body>
+</html>

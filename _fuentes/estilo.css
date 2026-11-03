@@ -3,7 +3,7 @@
    Paleta: instancia de referencia validada (dataviz)
    =========================================================== */
 
-@page { size: A4; margin: 14mm 13mm 16mm 13mm; }
+@page { size: A4; margin: 14mm 13mm 15mm 13mm; }
 
 :root{
   /* superficies e ink */
@@ -199,13 +199,12 @@ ul.limpia li::before{
 ul.limpia.mala li::before{ background:var(--critical); }
 ul.limpia.buena li::before{ background:var(--good); }
 
-/* ---------- Footer repetido ---------- */
-.pie{
-  position: fixed; bottom:-11mm; left:0; right:0;
-  display:flex; justify-content:space-between; align-items:center;
-  font-size:7.6px; color:var(--muted);
-  border-top:1px solid var(--grid); padding-top:4px;
-}
+/* ---------- Footer ----------
+   Antes era un pie "position: fixed" que se repetia en cada pagina, pero
+   el motor de impresion de Chrome lo re-dibujaba cerca del borde superior
+   de las paginas siguientes y se solapaba con las tablas. Se desactiva:
+   la marca ya aparece en el encabezado (.hero) de cada ficha. */
+.pie{ display:none; }
 .pie b{ color:var(--ink-2); letter-spacing:.10em; }
 
 /* ---------- Utilidades ---------- */

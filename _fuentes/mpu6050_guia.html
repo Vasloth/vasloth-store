@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>MPU-6050 — Guía de software</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div class="pie">
+  <span><b>VASLOTH STORE</b> · Guía de software</span>
+  <span>MPU-6050 (GY-521) + ESP32 — <span class="mono">mpu6050_esp32.ino</span></span>
+</div>
+
+<div class="hero">
+  <div class="marca">Vasloth Store · Guía de software</div>
+  <h1>MPU-6050 + ESP32</h1>
+  <div class="sub">Cómo hacer andar el programa de ejemplo <span class="mono" style="background:rgba(255,255,255,.14);color:#fff;border-color:transparent">mpu6050_esp32.ino</span> con el módulo GY-521: conexión, librería, pasos, cómo calibrar el giróscopo y los errores que te vas a comer.</div>
+</div>
+
+<h2><span class="n">1</span> Conexión</h2>
+
+<div class="grid g2">
+  <div class="card">
+    <div class="k">ESP32 clásico (DevKit CH340C)</div>
+    <table class="t-compacta" style="margin:4px 0 0">
+      <tbody>
+        <tr><td style="width:40%"><span class="tag pwr">VCC</span></td><td><b>3V3</b></td></tr>
+        <tr><td><span class="tag gnd">GND</span></td><td>GND</td></tr>
+        <tr><td><span class="tag i2c">SCL</span></td><td>GPIO22</td></tr>
+        <tr><td><span class="tag i2c">SDA</span></td><td>GPIO21</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="k">ESP32-C3 SuperMini</div>
+    <table class="t-compacta" style="margin:4px 0 0">
+      <tbody>
+        <tr><td style="width:40%"><span class="tag pwr">VCC</span></td><td><b>3V3</b></td></tr>
+        <tr><td><span class="tag gnd">GND</span></td><td>G</td></tr>
+        <tr><td><span class="tag i2c">SCL</span></td><td>GPIO6</td></tr>
+        <tr><td><span class="tag i2c">SDA</span></td><td>GPIO5</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:5px"><b>No uses GPIO8 y GPIO9</b>: tienen el LED y el botón BOOT.</p>
+  </div>
+</div>
+
+<figure>
+<svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema de conexión del GY-521 (MPU-6050) a un ESP32 por I2C">
+  <!-- ESP32 -->
+  <rect x="30" y="30" width="150" height="160" rx="9" fill="#171716"/>
+  <text x="105" y="52" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">ESP32</text>
+  <rect x="150" y="66"  width="46" height="19" rx="3" fill="#eb6834"/><text x="173" y="79.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">3V3</text>
+  <rect x="150" y="98"  width="46" height="19" rx="3" fill="#52514e"/><text x="173" y="111.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GND</text>
+  <rect x="150" y="130" width="46" height="19" rx="3" fill="#2a78d6"/><text x="173" y="143.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GPIO22</text>
+  <rect x="150" y="162" width="46" height="19" rx="3" fill="#2a78d6"/><text x="173" y="175.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GPIO21</text>
+
+  <!-- GY-521 -->
+  <rect x="530" y="30" width="140" height="160" rx="9" fill="#1b2a52"/>
+  <text x="600" y="52" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">GY-521</text>
+  <rect x="514" y="66"  width="46" height="19" rx="3" fill="#eb6834"/><text x="537" y="79.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">VCC</text>
+  <rect x="514" y="98"  width="46" height="19" rx="3" fill="#52514e"/><text x="537" y="111.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GND</text>
+  <rect x="514" y="130" width="46" height="19" rx="3" fill="#2a78d6"/><text x="537" y="143.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">SCL</text>
+  <rect x="514" y="162" width="46" height="19" rx="3" fill="#2a78d6"/><text x="537" y="175.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">SDA</text>
+
+  <!-- cables -->
+  <line x1="196" y1="75.5"  x2="514" y2="75.5"  stroke="#eb6834" stroke-width="3.5"/>
+  <line x1="196" y1="107.5" x2="514" y2="107.5" stroke="#898781" stroke-width="3.5"/>
+  <line x1="196" y1="139.5" x2="514" y2="139.5" stroke="#2a78d6" stroke-width="3.5"/>
+  <line x1="196" y1="171.5" x2="514" y2="171.5" stroke="#2a78d6" stroke-width="3.5"/>
+
+  <text x="355" y="69"  font-size="8.4" fill="#b8471c" font-weight="600" text-anchor="middle">3,3 V con ESP32</text>
+  <text x="355" y="133" font-size="8.4" fill="#1a5aa8" font-weight="600" text-anchor="middle">reloj</text>
+  <text x="355" y="165" font-size="8.4" fill="#1a5aa8" font-weight="600" text-anchor="middle">datos</text>
+
+  <text x="350" y="212" font-size="8.8" fill="#52514e" text-anchor="middle">Cuatro cables. AD0 e INT se dejan sin conectar salvo que uses dos sensores o la interrupción.</text>
+</svg>
+</figure>
+
+<div class="box ojo">
+  <div class="titulo"><span class="ico ojo">!</span> Con ESP32, alimentá con 3,3 V</div>
+  <p>El GY-521 acepta 5 V, pero sus pull-ups de I²C van a VCC y el chip no tolera 5 V en esas líneas. Con un ESP32 (que es de 3,3 V) alimentá el módulo con <b>3,3 V</b>: así SDA/SCL quedan a 3,3 V y no hay riesgo. Dejá <b>AD0 sin conectar</b> (queda en 0x68) salvo que uses dos sensores.</p>
+</div>
+
+<h2><span class="n">2</span> Librería</h2>
+
+<div class="card" style="border-left:4px solid #2a78d6">
+  <div class="k">Adafruit MPU6050</div>
+  <p><b>Arduino IDE:</b> <span class="mono">Programa → Incluir librería → Administrar bibliotecas…</span>, buscá <b>Adafruit MPU6050</b> e instalá. Cuando pregunte por las dependencias, aceptá instalar también <b>Adafruit Unified Sensor</b> y <b>Adafruit BusIO</b> (las usa para funcionar).<br>
+  <b>PlatformIO:</b> <span class="mono">lib_deps = adafruit/Adafruit MPU6050</span></p>
+  <p>Es la más simple para arrancar: te devuelve la aceleración en m/s² y el giro en °/s ya convertidos, sin tocar registros. Si más adelante querés usar el <b>DMP</b> (fusión por hardware, ángulos listos), la librería clásica para eso es <span class="mono">MPU6050</span> de <b>Electronic Cats / jrowberg (I2Cdevlib)</b>, pero tiene otra API y este código no compila con ella.</p>
+</div>
+
+<h2><span class="n">3</span> Pasos</h2>
+
+<table class="t-compacta">
+  <thead><tr><th style="width:8%">#</th><th style="width:92%">Qué hacer</th></tr></thead>
+  <tbody>
+    <tr><td class="num"><b>1</b></td><td>Instalá el soporte de placas ESP32 si no lo tenés: <span class="mono">Archivo → Preferencias → URLs adicionales</span> → <span class="mono">https://espressif.github.io/arduino-esp32/package_esp32_index.json</span>, después <span class="mono">Gestor de tarjetas</span> → «esp32» → instalar.</td></tr>
+    <tr><td class="num"><b>2</b></td><td>Instalá la librería <b>Adafruit MPU6050</b> con sus dependencias (sección 2).</td></tr>
+    <tr><td class="num"><b>3</b></td><td>Cableá según la tabla, con VCC a <b>3,3 V</b>.</td></tr>
+    <tr><td class="num"><b>4</b></td><td>Abrí <span class="mono">mpu6050_esp32.ino</span>. Si usás el C3 SuperMini, comentá el par de <span class="mono">#define</span> del ESP32 clásico y descomentá el del C3.</td></tr>
+    <tr><td class="num"><b>5</b></td><td>Elegí placa y puerto. <b>En el C3 SuperMini acordate de <span class="mono">USB CDC On Boot: Enabled</span>.</b></td></tr>
+    <tr><td class="num"><b>6</b></td><td>Subí y abrí el Monitor Serie a <b>115200</b>. Dejá el sensor <b>quieto y apoyado</b> los primeros 2 segundos: ahí calibra el offset del giróscopo.</td></tr>
+  </tbody>
+</table>
+
+<h3>Salida esperada</h3>
+<pre class="mono" style="background:#171716;color:#e1e0d9;padding:11px 13px;border-radius:8px;font-size:9.4px;margin:6px 0;line-height:1.5">MPU6050 listo.
+Calibrando giroscopo, dejalo quieto...  ok
+Accel [m/s2]  X: 0.12  Y: -0.05  Z: 9.79    Giro [deg/s]  X: 0.3  Y: -0.1  Z: 0.0    Temp: 27.4 C
+Accel [m/s2]  X: 0.11  Y: -0.04  Z: 9.80    Giro [deg/s]  X: 0.2  Y: 0.0   Z: -0.1   Temp: 27.4 C</pre>
+<p style="font-size:9px;color:#52514e">Con el sensor apoyado y quieto, el eje Z del acelerómetro marca <b>≈ 9,8 m/s²</b> (la gravedad) y el giróscopo marca <b>≈ 0</b> en los tres ejes. Si es así, anda perfecto.</p>
+
+<h3>Cambiar las escalas</h3>
+<p>En <span class="mono">setup()</span> podés ampliar el rango si tu aplicación tiene golpes o giros rápidos:</p>
+<table class="t-compacta">
+  <thead><tr><th style="width:56%">Línea</th><th style="width:44%">Qué hace</th></tr></thead>
+  <tbody>
+    <tr style="background:#f1faf1"><td class="mono">setAccelerometerRange(MPU6050_RANGE_2_G)</td><td>±2 g — inclinación (por defecto)</td></tr>
+    <tr><td class="mono">setAccelerometerRange(MPU6050_RANGE_8_G)</td><td>±8 g — golpes, vibración</td></tr>
+    <tr style="background:#f1faf1"><td class="mono">setGyroRange(MPU6050_RANGE_250_DEG)</td><td>±250 °/s — por defecto</td></tr>
+    <tr><td class="mono">setGyroRange(MPU6050_RANGE_1000_DEG)</td><td>±1000 °/s — giros rápidos (drones)</td></tr>
+    <tr><td class="mono">setFilterBandwidth(MPU6050_BAND_21_HZ)</td><td>Filtro pasabajos: menos ruido, más retardo</td></tr>
+  </tbody>
+</table>
+
+<h2 class="salto" id="s4"><span class="n">4</span> Calibración y deriva (lo importante)</h2>
+
+<div class="box dato">
+  <div class="titulo"><span class="ico dato">i</span> Por qué el ejemplo calibra el giróscopo al arrancar</div>
+  <p>Cada chip trae un pequeño <b>offset de fábrica</b>: aunque esté perfectamente quieto, el giróscopo no marca exactamente cero. Si integrás ese error para calcular un ángulo, el ángulo <b>se corre solo</b> (deriva). El ejemplo promedia unas cuantas lecturas en reposo al arrancar y resta ese promedio a todas las demás. Por eso tenés que dejarlo quieto los primeros segundos.</p>
+  <p style="margin-top:5px">Esto corrige el offset, pero <b>no elimina la deriva por completo</b>: para un ángulo estable en el tiempo hay que <b>fusionar</b> el giróscopo con el acelerómetro (filtro complementario) o usar el <b>DMP</b> del chip. Eso excede el ejemplo mínimo, pero es el siguiente paso natural.</p>
+</div>
+
+<h3>Acelerómetro → ángulo de inclinación</h3>
+<p>Con el acelerómetro solo ya podés sacar inclinación (pitch y roll) con trigonometría, sin deriva pero con ruido:</p>
+<pre class="mono" style="background:#171716;color:#e1e0d9;padding:11px 13px;border-radius:8px;font-size:9.2px;margin:6px 0;line-height:1.5">pitch = atan2(ax, sqrt(ay*ay + az*az)) * 180/PI;
+roll  = atan2(ay, az) * 180/PI;</pre>
+<p style="font-size:9px;color:#52514e">En el ejemplo están comentadas: descomentalas para ver el ángulo en vez de la aceleración cruda.</p>
+
+<h2><span class="n">5</span> Errores comunes</h2>
+
+<table class="t-compacta">
+  <thead><tr><th style="width:28%">Síntoma</th><th style="width:36%">Causa</th><th style="width:36%">Solución</th></tr></thead>
+  <tbody>
+    <tr><td rowspan="3"><span class="mono">No se encontro el MPU6050</span></td><td>Alimentación</td><td>Medí 3,3 V entre VCC y GND</td></tr>
+    <tr><td>SDA y SCL cruzados</td><td>Dalos vuelta</td></tr>
+    <tr><td>Pines I²C mal en el C3</td><td>Usá 5 y 6, no 8 y 9</td></tr>
+    <tr><td>El escáner muestra <span class="mono">0x68</span></td><td>No es un error</td><td>Es la dirección por defecto. Está todo bien</td></tr>
+    <tr><td>WHO_AM_I ≠ 0x68</td><td>No es un 6050 (clon) o mal conectado</td><td>Revisá chip y cableado; algunos clones responden distinto</td></tr>
+    <tr style="background:#fff9ec"><td><b>El ángulo del giróscopo se corre</b></td><td>Deriva: es inherente al giróscopo</td><td>Calibrá en reposo (lo hace el ejemplo) y fusionalo con el acelerómetro</td></tr>
+    <tr><td>En reposo no marca cero</td><td>No calibró, o lo moviste mientras calibraba</td><td>Reiniciá y dejalo <b>quieto y apoyado</b> los primeros 2 s</td></tr>
+    <tr><td>El eje Z marca ~9,8 quieto</td><td>No es un error</td><td>Es la gravedad (1 g ≈ 9,8 m/s²). Correcto</td></tr>
+    <tr><td>Valores muy ruidosos</td><td>Vibración o montaje flojo</td><td>Fijalo firme y bajá el ancho de banda con <span class="mono">setFilterBandwidth()</span></td></tr>
+    <tr style="background:#fdf2f2"><td><b>Se cuelga con Arduino UNO</b></td><td>5 V en las líneas I²C del chip</td><td>Alimentá con 3,3 V o usá adaptador de niveles</td></tr>
+    <tr><td>Dos sensores, lee siempre el mismo</td><td>Los dos en 0x68</td><td>Llevá AD0 de uno a VCC (pasa a 0x69) y cambiá la dirección en el código</td></tr>
+    <tr><td>Error al compilar: falta <span class="mono">Adafruit_Sensor.h</span></td><td>Faltan las dependencias</td><td>Instalá <b>Adafruit Unified Sensor</b> y <b>Adafruit BusIO</b></td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">6</span> Dos sensores en el mismo bus</h2>
+
+<div class="box ok">
+  <div class="titulo"><span class="ico ok">✓</span> Con el MPU-6050 es fácil: tiene el pin AD0</div>
+  <p>A diferencia de otros sensores, el MPU-6050 cambia de dirección con un pin físico. Dejá uno con <b>AD0 a GND (o libre) → 0x68</b> y al otro llevale <b>AD0 a VCC → 0x69</b>. En el código creás dos objetos y a uno le pasás <span class="mono">0x69</span> en <span class="mono">begin()</span>. Con eso ya tenés dos sensores en el mismo par de cables, sin multiplexor.</p>
+</div>
+
+</body>
+</html>

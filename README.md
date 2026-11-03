@@ -46,6 +46,36 @@ Medidor de distancia por tiempo de vuelo, hasta 2 m con resolución de 1 mm. Cua
 
 > ⚠️ Alimentalo con **3,3 V**, no con 5 V. Necesita la librería **VL53L0X de Pololu** (se instala desde el Library Manager). Si la ventana del sensor trae una película protectora, sacala antes de usarlo.
 
+### 🧭 Acelerómetro + giróscopo MPU-6050 (6 ejes, módulo GY-521)
+Sensor de movimiento: 3 ejes de acelerómetro + 3 de giróscopo en un chip, por I²C. Para drones, robots autobalanceados, inclinómetros y gestos.
+
+- [Ficha técnica](Productos/Modulo%20Acelerometro%20Giroscopo%20Mpu6050%206%20Ejes%20Arduino/ficha%20tecnica/MPU6050%20-%20Ficha%20Tecnica.pdf)
+- [Guía de software](Productos/Modulo%20Acelerometro%20Giroscopo%20Mpu6050%206%20Ejes%20Arduino/software/MPU6050%20-%20Guia%20de%20Software.pdf)
+- [Código de ejemplo](Productos/Modulo%20Acelerometro%20Giroscopo%20Mpu6050%206%20Ejes%20Arduino/software/mpu6050_esp32.ino)
+
+> ⚠️ Con ESP32 alimentalo con **3,3 V** (las líneas I²C del chip no toleran 5 V). El giróscopo **deriva**: el ejemplo lo calibra al arrancar, así que dejá el sensor quieto los primeros segundos. Librería **Adafruit MPU6050** (con sus dependencias).
+
+### 🖥️ Pantalla TFT ST7735 0,96" · 80×160 IPS
+Display color de 80×160 px en 0,96", IPS, controlador ST7735S, por SPI. Para tableros de datos, menúes, relojes y medidores.
+
+- [Ficha técnica](Productos/Pantalla%20Tft%20St7735%200.96%2080x160%20Rgb%20Ips%20Lcd/ficha%20tecnica/ST7735%200.96%2080x160%20-%20Ficha%20Tecnica.pdf)
+- [Guía de software](Productos/Pantalla%20Tft%20St7735%200.96%2080x160%20Rgb%20Ips%20Lcd/software/ST7735%200.96%2080x160%20-%20Guia%20de%20Software.pdf)
+- [Código de ejemplo](Productos/Pantalla%20Tft%20St7735%200.96%2080x160%20Rgb%20Ips%20Lcd/software/st7735_80x160_esp32.ino)
+
+> ⚠️ **No es plug-and-play.** Necesita el inicializador `INITR_MINI160x80` (si no, la imagen sale corrida) y casi siempre `invertDisplay(true)` para que los colores no salgan invertidos. El pin **BLK** tiene que ir a 3,3 V o la pantalla no ilumina. Es de **3,3 V**. Todo explicado en la guía.
+
+### 💡 Sensor de luz ambiente BH1750 (lux, módulo GY-302)
+Medidor de iluminancia que entrega el valor **directo en lux** por I²C, de 1 a 65.535 lx. Para brillo automático, domótica, estaciones meteo y detección día/noche.
+
+- [Ficha técnica](Productos/Modulo%20Sensor%20Digital%20Luz%20Ambiente%20Lux%20Bh1750%20Arduino/ficha%20tecnica/BH1750%20-%20Ficha%20Tecnica.pdf)
+- [Guía de software](Productos/Modulo%20Sensor%20Digital%20Luz%20Ambiente%20Lux%20Bh1750%20Arduino/software/BH1750%20-%20Guia%20de%20Software.pdf)
+- [Código de ejemplo](Productos/Modulo%20Sensor%20Digital%20Luz%20Ambiente%20Lux%20Bh1750%20Arduino/software/bh1750_esp32.ino)
+
+> ⚠️ Con ESP32 alimentalo con **3,3 V**. Entrega lux ya calculados, sin calibrar. Librería **BH1750 de Christopher Laws**.
+
+### 🧵 Cables para protoboard macho-macho (jumpers)
+Accesorio de conexión (juego de cables dupont macho-macho). No lleva ficha técnica ni código: son los cables con los que armás todas las conexiones de arriba.
+
 ---
 
 ## Cómo usar el código de ejemplo
@@ -67,6 +97,9 @@ Los datos técnicos salen de los documentos oficiales de cada fabricante:
 | CH340C | WCH, *CH340 Datasheet* v3B |
 | DS18B20 | Dallas / Maxim / Analog Devices, *DS18B20 Datasheet* |
 | VL53L0X | STMicroelectronics, *VL53L0X Datasheet* DocID029104 Rev 2 |
+| MPU-6050 | InvenSense / TDK, *MPU-6000/6050 Product Specification* Rev 3.4 y *Register Map* RM-MPU-6000A Rev 4.2 |
+| ST7735S | Sitronix, *ST7735S Datasheet* |
+| BH1750 | ROHM, *BH1750FVI Datasheet* |
 | Pines por defecto en Arduino | `arduino-esp32`, archivos `pins_arduino.h` y `boards.txt` |
 
 Cada tabla de la ficha indica la tabla o sección exacta de donde sale cada valor.

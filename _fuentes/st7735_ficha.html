@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ST7735 0.96" 80×160 — Ficha técnica</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div class="pie">
+  <span><b>VASLOTH STORE</b> · Ficha técnica</span>
+  <span>Pantalla TFT ST7735 · 0,96" · 80×160 · IPS · SPI</span>
+</div>
+
+<div class="hero">
+  <div class="marca">Vasloth Store · Ficha técnica</div>
+  <h1>Display TFT ST7735 · 0,96"</h1>
+  <div class="sub">Pantalla color de <b>80 × 160 píxeles</b> en 0,96 pulgadas, tecnología <b>IPS</b> (se ve bien desde cualquier ángulo) y controlador <b>ST7735S</b>. Se maneja por <b>SPI</b> con cualquier microcontrolador. Es la pantallita chica y nítida que se usa para mostrar datos, menúes o gráficos en proyectos.</div>
+  <div class="chips">
+    <span class="chip azul">80 × 160 px · color</span>
+    <span class="chip aqua">IPS · todo ángulo</span>
+    <span class="chip naranja">SPI · 3,3 V</span>
+    <span class="chip">Controlador ST7735S</span>
+    <span class="chip">65K colores (16 bits)</span>
+  </div>
+</div>
+
+<div class="box peligro">
+  <div class="titulo"><span class="ico peligro">!</span> La trampa de esta pantalla: offset y colores invertidos</div>
+  <p>El controlador ST7735S maneja hasta 132×162 píxeles, pero <b>este panel es de 80×160</b> y está «corrido» dentro de esa memoria. Si la inicializás como una ST7735 genérica vas a ver la imagen <b>desplazada</b>, con una <b>franja de basura</b> en los bordes y, casi siempre, los <b>colores invertidos</b> (el negro se ve blanco). <b>No está rota.</b> Se arregla con dos cosas en el código: el inicializador correcto (<span class="mono">INITR_MINI160x80</span>) y, según el lote, <span class="mono">invertDisplay(true)</span>. Está todo explicado en la guía de software.</p>
+</div>
+
+<div class="grid g2">
+  <div class="card">
+    <div class="k">Alimentación lógica</div>
+    <div class="v">3,3 <small>V</small></div>
+    <p>El controlador es de 3,3 V. Ideal para ESP32. Con 5 V (Arduino UNO) hace falta adaptar niveles.</p>
+  </div>
+  <div class="card">
+    <div class="k">Resolución</div>
+    <div class="v">80 × 160 <small>px</small></div>
+    <p>En vertical (retrato). Suficiente para texto grande, íconos y gráficos simples.</p>
+  </div>
+  <div class="card">
+    <div class="k">Interfaz</div>
+    <div class="v">SPI <small>4 hilos</small></div>
+    <p>Rápida: refresca toda la pantalla varias veces por segundo sin problema.</p>
+  </div>
+  <div class="card">
+    <div class="k">Color</div>
+    <div class="v">65K <small>· 16 bits (RGB565)</small></div>
+    <p>Puede manejar 18 bits, pero en la práctica se usa en 16 bits (RGB565).</p>
+  </div>
+</div>
+
+<h2><span class="n">1</span> Pinout — los pines del módulo</h2>
+
+<figure>
+<svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pinout del modulo TFT ST7735 de 0.96 pulgadas: GND, VCC, SCL, SDA, RES, DC, CS, BLK">
+  <!-- pantalla -->
+  <rect x="250" y="24" width="200" height="130" rx="8" fill="#0b0b0b" stroke="#333" stroke-width="2"/>
+  <rect x="268" y="40" width="164" height="98" rx="3" fill="#122"/>
+  <text x="350" y="94" font-size="9" fill="#2a78d6" text-anchor="middle">IPS 80×160</text>
+  <text x="350" y="16" font-size="7.6" fill="#898781" text-anchor="middle">0,96"</text>
+
+  <!-- tira de pines (8) -->
+  <g fill="#c9a227">
+    <rect x="258" y="158" width="10" height="12"/>
+    <rect x="285" y="158" width="10" height="12"/>
+    <rect x="312" y="158" width="10" height="12"/>
+    <rect x="339" y="158" width="10" height="12"/>
+    <rect x="366" y="158" width="10" height="12"/>
+    <rect x="393" y="158" width="10" height="12"/>
+    <rect x="420" y="158" width="10" height="12"/>
+    <rect x="447" y="158" width="10" height="12"/>
+  </g>
+
+  <g font-size="8.4" font-weight="700" text-anchor="middle">
+    <rect x="243" y="176" width="40" height="20" rx="4" fill="#52514e"/><text x="263" y="190" fill="#fff">GND</text>
+    <rect x="270" y="200" width="40" height="20" rx="4" fill="#eb6834"/><text x="290" y="214" fill="#fff">VCC</text>
+    <rect x="297" y="224" width="40" height="20" rx="4" fill="#2a78d6"/><text x="317" y="238" fill="#fff">SCL</text>
+    <rect x="324" y="248" width="40" height="20" rx="4" fill="#2a78d6"/><text x="344" y="262" fill="#fff">SDA</text>
+    <rect x="364" y="176" width="40" height="20" rx="4" fill="#1baf7a"/><text x="384" y="190" fill="#fff">RES</text>
+    <rect x="391" y="200" width="40" height="20" rx="4" fill="#1baf7a"/><text x="411" y="214" fill="#fff">DC</text>
+    <rect x="418" y="224" width="40" height="20" rx="4" fill="#9b59b6"/><text x="438" y="238" fill="#fff">CS</text>
+    <rect x="445" y="248" width="40" height="20" rx="4" fill="#fab219"/><text x="465" y="262" fill="#0b0b0b">BLK</text>
+  </g>
+
+  <!-- lineas guia -->
+  <g stroke="#c3c2b7" stroke-width="0.8">
+    <line x1="263" y1="170" x2="263" y2="176"/>
+    <line x1="290" y1="170" x2="290" y2="200"/>
+    <line x1="317" y1="170" x2="317" y2="224"/>
+    <line x1="344" y1="170" x2="344" y2="248"/>
+    <line x1="371" y1="170" x2="384" y2="176"/>
+    <line x1="398" y1="170" x2="411" y2="200"/>
+    <line x1="425" y1="170" x2="438" y2="224"/>
+    <line x1="452" y1="170" x2="465" y2="248"/>
+  </g>
+
+  <text x="350" y="288" font-size="8.6" fill="#b8471c" text-anchor="middle">El rótulo de los pines varía mucho entre fabricantes. Guiate SIEMPRE por la serigrafía de tu placa.</text>
+</svg>
+<figcaption>Los nombres cambian según el vendedor: <b>SCL</b> puede decir <span class="mono">SCK</span> o <span class="mono">CLK</span>; <b>SDA</b> puede decir <span class="mono">MOSI</span> o <span class="mono">DIN</span>; <b>DC</b> puede decir <span class="mono">A0</span> o <span class="mono">RS</span>; <b>RES</b> puede decir <span class="mono">RST</span>; <b>BLK</b> puede decir <span class="mono">LED</span> o <span class="mono">BL</span> (retroiluminación). <span style="color:#52514e">(Funciones de pin según la interfaz SPI del ST7735S: Sitronix ST7735S Datasheet, §6.)</span></figcaption>
+</figure>
+
+<table class="t-compacta">
+  <thead><tr><th style="width:18%">Pin</th><th style="width:30%">Otros nombres</th><th style="width:52%">Función</th></tr></thead>
+  <tbody>
+    <tr><td><span class="tag gnd">GND</span></td><td class="mono">—</td><td>Masa.</td></tr>
+    <tr><td><span class="tag pwr">VCC</span></td><td class="mono">VDD</td><td>Alimentación, <b>3,3 V</b>. Algunos módulos con regulador aceptan 5 V; si no estás seguro, 3,3 V.</td></tr>
+    <tr><td><span class="tag i2c">SCL</span></td><td class="mono">SCK · CLK</td><td>Reloj SPI.</td></tr>
+    <tr><td><span class="tag i2c">SDA</span></td><td class="mono">MOSI · DIN</td><td>Datos SPI (del micro a la pantalla).</td></tr>
+    <tr><td><span class="tag si">RES</span></td><td class="mono">RST</td><td>Reset. Se conecta a un GPIO (o a un pin de reset).</td></tr>
+    <tr><td><span class="tag si">DC</span></td><td class="mono">A0 · RS</td><td>Data/Command: le dice a la pantalla si lo que llega es un dato o una orden. A un GPIO.</td></tr>
+    <tr><td><span class="tag" style="background:#efe3f6;color:#6b2a8a">CS</span></td><td class="mono">—</td><td>Chip Select. A un GPIO. Permite compartir el bus SPI con otros dispositivos.</td></tr>
+    <tr><td><span class="tag ojo">BLK</span></td><td class="mono">LED · BL</td><td>Retroiluminación. A 3,3 V queda encendida; a un GPIO (PWM) regulás el brillo. Si la dejás sin conectar, la pantalla no ilumina.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">2</span> Especificaciones</h2>
+
+<table>
+  <thead><tr><th style="width:30%">Parámetro</th><th style="width:38%">Valor</th><th style="width:32%">Dónde lo verificás</th></tr></thead>
+  <tbody>
+    <tr><td>Controlador</td><td>Sitronix <b>ST7735S</b></td><td class="fuente">ST7735S Datasheet, portada</td></tr>
+    <tr><td>RAM gráfica (GRAM)</td><td class="num">132 × 162 × 18 bits</td><td class="fuente">ST7735S Datasheet, §2 (Features)</td></tr>
+    <tr><td>Resolución del panel</td><td class="num">80 × 160 px (de los 132×162)</td><td class="fuente">Panel de 0,96"; usa ventana con offset</td></tr>
+    <tr><td>Tecnología</td><td>IPS (ángulo de visión amplio)</td><td class="fuente">Especificación del panel de 0,96"</td></tr>
+    <tr><td>Profundidad de color</td><td>12 / 16 / 18 bits (se usa 16, RGB565)</td><td class="fuente">ST7735S Datasheet, §2</td></tr>
+    <tr><td>Interfaz</td><td>SPI serie 4 hilos (3/4 líneas)</td><td class="fuente">ST7735S Datasheet, §6</td></tr>
+    <tr><td>Tensión lógica</td><td class="num">típ. 3,3 V (IOVCC 1,65–3,3 V)</td><td class="fuente">ST7735S Datasheet, características eléctricas</td></tr>
+    <tr><td>Retroiluminación</td><td>LED blanco (pin BLK/LED)</td><td class="fuente">Diseño del módulo</td></tr>
+  </tbody>
+</table>
+
+<div class="box dato">
+  <div class="titulo"><span class="ico dato">i</span> Por qué el offset: 80×160 dentro de 132×162</div>
+  <p>El ST7735S fue pensado para paneles de hasta 132×162 píxeles. Este panel de 0,96" es más chico (80×160) y el fabricante lo «pegó» en una zona de esa memoria, así que la esquina (0,0) real no coincide con la (0,0) del controlador. La librería lo corrige diciéndole el <b>desplazamiento</b> (típicamente 26 columnas y 1 fila). Si no se lo decís, dibuja corrido. Es exactamente el mismo motivo por el que hay que elegir el inicializador <span class="mono">INITR_MINI160x80</span> y no uno genérico.</p>
+</div>
+
+<h2 class="salto" id="s3"><span class="n">3</span> Para qué se usa de verdad</h2>
+
+<div class="grid g3">
+  <div class="card"><div class="k">Tableros de datos</div><p>Mostrar temperatura, humedad, hora, lecturas de sensores en vivo.</p></div>
+  <div class="card"><div class="k">Menúes e interfaces</div><p>Pequeñas UI con botones para equipos y controladores caseros.</p></div>
+  <div class="card"><div class="k">Relojes y estaciones</div><p>Relojes de mesa, estaciones meteorológicas, despertadores.</p></div>
+  <div class="card"><div class="k">Medidores</div><p>Gráficos tipo aguja o barra para voltímetros, osciloscopios simples.</p></div>
+  <div class="card"><div class="k">Wearables / handhelds</div><p>Dispositivos chicos a batería donde entra una pantalla de 0,96".</p></div>
+  <div class="card"><div class="k">Íconos y estado</div><p>Indicar estados de un sistema con color e íconos legibles.</p></div>
+</div>
+
+<h2><span class="n">4</span> Contra qué compite</h2>
+
+<table class="t-compacta">
+  <thead><tr><th style="width:24%">Alternativa</th><th style="width:38%">Dónde gana esta ST7735 0,96"</th><th style="width:38%">Dónde te conviene la otra</th></tr></thead>
+  <tbody>
+    <tr><td><b>OLED SSD1306 0,96"</b></td><td><b>Color</b> y más grande en píxeles útiles; la OLED es monocromo 128×64.</td><td>Si querés negro puro, consumo bajo y conexión por I²C (2 cables).</td></tr>
+    <tr><td><b>ST7735 1,8" 128×160</b></td><td>Más chica y más nítida (IPS), misma librería.</td><td>Si necesitás una pantalla más grande y con más píxeles.</td></tr>
+    <tr><td><b>ILI9341 2,4"/2,8"</b></td><td>Mucho más chica y barata; menos pines y memoria.</td><td>Si necesitás 320×240 y pantalla táctil.</td></tr>
+    <tr><td><b>TFT por paralelo (8/16 bits)</b></td><td>Pocos pines (SPI): ideal para micros con pocos GPIO.</td><td>Si necesitás refresco máximo (video), donde el paralelo gana.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">5</span> Diagnóstico: qué lo hace fallar</h2>
+
+<table class="t-compacta">
+  <thead><tr><th style="width:30%">Lo que ves</th><th style="width:34%">Qué está pasando</th><th style="width:36%">Cómo se arregla</th></tr></thead>
+  <tbody>
+    <tr style="background:#fdf2f2"><td><b>Imagen corrida, con franja de basura en el borde</b></td><td>Inicializador equivocado: no aplicó el offset del panel 80×160.</td><td>Usá <span class="mono">initR(INITR_MINI160x80)</span> (Adafruit) o el driver/offset del 0,96" en TFT_eSPI.</td></tr>
+    <tr style="background:#fff9ec"><td><b>Los colores están invertidos (negro = blanco)</b></td><td>Este panel suele venir con la inversión al revés de lo que asume la librería.</td><td><span class="mono">invertDisplay(true)</span> (o <span class="mono">false</span>, probá los dos). Depende del lote.</td></tr>
+    <tr><td>Rojo y azul cambiados</td><td>Orden de color RGB vs BGR distinto.</td><td>Usá <span class="mono">INITR_MINI160x80_PLUGIN</span>, o en TFT_eSPI activá <span class="mono">TFT_RGB_ORDER</span>.</td></tr>
+    <tr><td>Pantalla totalmente blanca</td><td>Falta el reset, o DC/RES mal conectados.</td><td>Conectá RES y DC a GPIO reales y pasalos bien en el constructor.</td></tr>
+    <tr><td>Pantalla negra pero iluminada</td><td>Llega la luz pero no los datos: SCL/SDA o CS mal.</td><td>Revisá SCL=SCK, SDA=MOSI y CS. Confirmá que es SPI de hardware.</td></tr>
+    <tr style="background:#fdf2f2"><td><b>Pantalla totalmente apagada</b></td><td>El pin <b>BLK/LED</b> quedó sin conectar.</td><td>Conectá BLK a 3,3 V (o a un GPIO para regular brillo).</td></tr>
+    <tr><td>Anda con ESP32 y no con UNO</td><td>El módulo es de 3,3 V; el UNO manda 5 V por SPI.</td><td>Usá ESP32/ESP8266 o un adaptador de niveles.</td></tr>
+    <tr><td>Parpadea o se reinicia al dibujar mucho</td><td>Fuente floja o cables largos de SPI.</td><td>Alimentación firme y cables cortos; bajá la frecuencia SPI.</td></tr>
+  </tbody>
+</table>
+
+<div class="box peligro">
+  <div class="titulo"><span class="ico peligro">×</span> Lo que conviene tener claro</div>
+  <ul class="limpia mala" style="margin-bottom:0">
+    <li><b>No es plug-and-play.</b> Casi siempre necesita <span class="mono">INITR_MINI160x80</span> y ajustar la inversión de color. No está fallada.</li>
+    <li><b>Es de 3,3 V.</b> Con Arduino UNO (5 V) hay que adaptar niveles.</li>
+    <li><b>El pin BLK tiene que estar alimentado</b> o la pantalla no ilumina.</li>
+    <li><b>Los nombres de los pines varían.</b> Guiate por la serigrafía de tu placa, no por un diagrama de internet.</li>
+  </ul>
+</div>
+
+</body>
+</html>

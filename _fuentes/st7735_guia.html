@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ST7735 0.96" 80×160 — Guía de software</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div class="pie">
+  <span><b>VASLOTH STORE</b> · Guía de software</span>
+  <span>TFT ST7735 0,96" 80×160 + ESP32 — <span class="mono">st7735_80x160_esp32.ino</span></span>
+</div>
+
+<div class="hero">
+  <div class="marca">Vasloth Store · Guía de software</div>
+  <h1>TFT ST7735 0,96" + ESP32</h1>
+  <div class="sub">Cómo hacer andar el programa de ejemplo <span class="mono" style="background:rgba(255,255,255,.14);color:#fff;border-color:transparent">st7735_80x160_esp32.ino</span>: conexión, librería, y sobre todo cómo arreglar el <b>offset</b> y los <b>colores invertidos</b> que trae este panel de fábrica.</div>
+</div>
+
+<h2><span class="n">1</span> Conexión</h2>
+
+<div class="grid g2">
+  <div class="card">
+    <div class="k">ESP32 clásico (DevKit CH340C)</div>
+    <table class="t-compacta" style="margin:4px 0 0">
+      <tbody>
+        <tr><td style="width:46%"><span class="tag gnd">GND</span></td><td>GND</td></tr>
+        <tr><td><span class="tag pwr">VCC</span></td><td><b>3V3</b></td></tr>
+        <tr><td><span class="tag i2c">SCL / SCK</span></td><td>GPIO18</td></tr>
+        <tr><td><span class="tag i2c">SDA / MOSI</span></td><td>GPIO23</td></tr>
+        <tr><td><span class="tag si">RES</span></td><td>GPIO4</td></tr>
+        <tr><td><span class="tag si">DC / A0</span></td><td>GPIO2</td></tr>
+        <tr><td><span class="tag" style="background:#efe3f6;color:#6b2a8a">CS</span></td><td>GPIO5</td></tr>
+        <tr><td><span class="tag ojo">BLK</span></td><td>3V3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="k">ESP32-C3 SuperMini</div>
+    <table class="t-compacta" style="margin:4px 0 0">
+      <tbody>
+        <tr><td style="width:46%"><span class="tag gnd">GND</span></td><td>G</td></tr>
+        <tr><td><span class="tag pwr">VCC</span></td><td><b>3V3</b></td></tr>
+        <tr><td><span class="tag i2c">SCL / SCK</span></td><td>GPIO4</td></tr>
+        <tr><td><span class="tag i2c">SDA / MOSI</span></td><td>GPIO6</td></tr>
+        <tr><td><span class="tag si">RES</span></td><td>GPIO3</td></tr>
+        <tr><td><span class="tag si">DC / A0</span></td><td>GPIO2</td></tr>
+        <tr><td><span class="tag" style="background:#efe3f6;color:#6b2a8a">CS</span></td><td>GPIO7</td></tr>
+        <tr><td><span class="tag ojo">BLK</span></td><td>3V3</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:5px"><b>No uses GPIO8 y GPIO9</b>: LED y botón BOOT.</p>
+  </div>
+</div>
+
+<figure>
+<svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema de conexion del TFT ST7735 a un ESP32 por SPI">
+  <!-- ESP32 -->
+  <rect x="30" y="24" width="150" height="250" rx="9" fill="#171716"/>
+  <text x="105" y="46" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">ESP32</text>
+  <g font-size="8.4" font-weight="700" fill="#fff" text-anchor="middle">
+    <rect x="150" y="58"  width="48" height="18" rx="3" fill="#52514e"/><text x="174" y="71">GND</text>
+    <rect x="150" y="84"  width="48" height="18" rx="3" fill="#eb6834"/><text x="174" y="97">3V3</text>
+    <rect x="150" y="110" width="48" height="18" rx="3" fill="#2a78d6"/><text x="174" y="123">G18</text>
+    <rect x="150" y="136" width="48" height="18" rx="3" fill="#2a78d6"/><text x="174" y="149">G23</text>
+    <rect x="150" y="162" width="48" height="18" rx="3" fill="#1baf7a"/><text x="174" y="175">G4</text>
+    <rect x="150" y="188" width="48" height="18" rx="3" fill="#1baf7a"/><text x="174" y="201">G2</text>
+    <rect x="150" y="214" width="48" height="18" rx="3" fill="#9b59b6"/><text x="174" y="227">G5</text>
+    <rect x="150" y="240" width="48" height="18" rx="3" fill="#fab219"/><text x="174" y="253" fill="#0b0b0b">3V3</text>
+  </g>
+
+  <!-- TFT -->
+  <rect x="520" y="24" width="150" height="250" rx="9" fill="#0b0b0b" stroke="#333" stroke-width="2"/>
+  <text x="595" y="46" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">ST7735</text>
+  <g font-size="8.4" font-weight="700" fill="#fff" text-anchor="middle">
+    <rect x="502" y="58"  width="48" height="18" rx="3" fill="#52514e"/><text x="526" y="71">GND</text>
+    <rect x="502" y="84"  width="48" height="18" rx="3" fill="#eb6834"/><text x="526" y="97">VCC</text>
+    <rect x="502" y="110" width="48" height="18" rx="3" fill="#2a78d6"/><text x="526" y="123">SCL</text>
+    <rect x="502" y="136" width="48" height="18" rx="3" fill="#2a78d6"/><text x="526" y="149">SDA</text>
+    <rect x="502" y="162" width="48" height="18" rx="3" fill="#1baf7a"/><text x="526" y="175">RES</text>
+    <rect x="502" y="188" width="48" height="18" rx="3" fill="#1baf7a"/><text x="526" y="201">DC</text>
+    <rect x="502" y="214" width="48" height="18" rx="3" fill="#9b59b6"/><text x="526" y="227">CS</text>
+    <rect x="502" y="240" width="48" height="18" rx="3" fill="#fab219"/><text x="526" y="253" fill="#0b0b0b">BLK</text>
+  </g>
+
+  <!-- cables -->
+  <g stroke-width="3">
+    <line x1="198" y1="67"  x2="502" y2="67"  stroke="#898781"/>
+    <line x1="198" y1="93"  x2="502" y2="93"  stroke="#eb6834"/>
+    <line x1="198" y1="119" x2="502" y2="119" stroke="#2a78d6"/>
+    <line x1="198" y1="145" x2="502" y2="145" stroke="#2a78d6"/>
+    <line x1="198" y1="171" x2="502" y2="171" stroke="#1baf7a"/>
+    <line x1="198" y1="197" x2="502" y2="197" stroke="#1baf7a"/>
+    <line x1="198" y1="223" x2="502" y2="223" stroke="#9b59b6"/>
+    <line x1="198" y1="249" x2="502" y2="249" stroke="#fab219"/>
+  </g>
+  <text x="350" y="290" font-size="8.6" fill="#b8471c" text-anchor="middle">BLK va a 3,3 V para que la pantalla ilumine. SCL=SCK, SDA=MOSI. Todo a 3,3 V.</text>
+</svg>
+</figure>
+
+<div class="box ojo">
+  <div class="titulo"><span class="ico ojo">!</span> Pines SPI por hardware</div>
+  <p>En el <b>ESP32 clásico</b>, SPI por hardware es <b>SCK=GPIO18</b> y <b>MOSI=GPIO23</b>; conviene usar esos. RES, DC y CS pueden ir a casi cualquier GPIO libre. En el <b>C3 SuperMini</b> los pines de SPI son flexibles, pero evitá GPIO8 y GPIO9. Si cambiás algún pin, cambialo también en los <span class="mono">#define</span> del programa.</p>
+</div>
+
+<h2><span class="n">2</span> Librería</h2>
+
+<div class="card" style="border-left:4px solid #2a78d6">
+  <div class="k">Adafruit ST7735 and ST7789</div>
+  <p><b>Arduino IDE:</b> <span class="mono">Administrar bibliotecas…</span>, buscá <b>Adafruit ST7735 and ST7789 Library</b> e instalá. Aceptá instalar también <b>Adafruit GFX Library</b> y <b>Adafruit BusIO</b>.<br>
+  <b>PlatformIO:</b> <span class="mono">lib_deps = adafruit/Adafruit ST7735 and ST7789 Library</span></p>
+  <p>Es la más directa para este panel porque ya trae el inicializador <span class="mono">INITR_MINI160x80</span> con el offset correcto. La alternativa pro es <b>TFT_eSPI</b> (más rápida y con más features), pero se configura editando un archivo <span class="mono">User_Setup.h</span> y es más trabajo para empezar.</p>
+</div>
+
+<h2><span class="n">3</span> Pasos</h2>
+
+<table class="t-compacta">
+  <thead><tr><th style="width:8%">#</th><th style="width:92%">Qué hacer</th></tr></thead>
+  <tbody>
+    <tr><td class="num"><b>1</b></td><td>Instalá el soporte de placas ESP32 (URL de Espressif en Preferencias → Gestor de tarjetas → «esp32»).</td></tr>
+    <tr><td class="num"><b>2</b></td><td>Instalá <b>Adafruit ST7735 and ST7789</b> con <b>Adafruit GFX</b> y <b>BusIO</b> (sección 2).</td></tr>
+    <tr><td class="num"><b>3</b></td><td>Cableá según la tabla. <b>BLK a 3,3 V</b> para que ilumine.</td></tr>
+    <tr><td class="num"><b>4</b></td><td>Abrí <span class="mono">st7735_80x160_esp32.ino</span>. Si usás el C3, comentá los <span class="mono">#define</span> del ESP32 clásico y descomentá los del C3.</td></tr>
+    <tr><td class="num"><b>5</b></td><td>Elegí placa y puerto. <b>En el C3 SuperMini: <span class="mono">USB CDC On Boot: Enabled</span>.</b></td></tr>
+    <tr><td class="num"><b>6</b></td><td>Subí. Debería aparecer el texto de prueba y las barras de color bien ubicados.</td></tr>
+    <tr style="background:#fff9ec"><td class="num"><b>7</b></td><td>Si los colores se ven invertidos (negro = blanco), cambiá <span class="mono">tft.invertDisplay(true)</span> por <span class="mono">false</span> (o al revés). Ver sección 4.</td></tr>
+  </tbody>
+</table>
+
+<h2 class="salto" id="s4"><span class="n">4</span> El offset y los colores (lo que casi siempre falla)</h2>
+
+<div class="box peligro">
+  <div class="titulo"><span class="ico peligro">!</span> Tres ajustes que hacen la diferencia</div>
+  <p>Este panel de 0,96" (80×160) casi nunca funciona «de una» con un ejemplo genérico. Lo que hay que hacer:</p>
+</div>
+
+<table class="t-compacta">
+  <thead><tr><th style="width:30%">Qué cambiar</th><th style="width:38%">Cómo</th><th style="width:32%">Qué arregla</th></tr></thead>
+  <tbody>
+    <tr style="background:#f1faf1"><td><b>Inicializador</b></td><td><span class="mono">tft.initR(INITR_MINI160x80)</span></td><td>El offset: la imagen deja de estar corrida</td></tr>
+    <tr><td><b>Inversión de color</b></td><td><span class="mono">tft.invertDisplay(true)</span> — si falla, probá <span class="mono">false</span></td><td>Que el negro sea negro y no blanco</td></tr>
+    <tr><td><b>Orden RGB/BGR</b></td><td>Si rojo y azul salen cambiados: <span class="mono">INITR_MINI160x80_PLUGIN</span></td><td>Que los colores sean los correctos</td></tr>
+    <tr><td><b>Rotación</b></td><td><span class="mono">tft.setRotation(0..3)</span></td><td>Girar entre vertical y horizontal</td></tr>
+  </tbody>
+</table>
+
+<div class="box dato">
+  <div class="titulo"><span class="ico dato">i</span> Por qué varía entre lotes</div>
+  <p>Hay dos «familias» de estos paneles de 0,96" que difieren en cómo viene configurada la inversión de color y el orden RGB de fábrica. Por eso Adafruit tiene dos inicializadores: <span class="mono">INITR_MINI160x80</span> y <span class="mono">INITR_MINI160x80_PLUGIN</span>. Si con uno los colores salen raros, probá el otro. No es que tu pantalla esté fallada: es qué variante te tocó.</p>
+</div>
+
+<h3>Salida esperada</h3>
+<p>En la pantalla: fondo negro, un título, un contador que sube, y tres barras de color (roja, verde, azul) bien definidas y <b>sin franja de basura en los bordes</b>. Por el Monitor Serie (115200):</p>
+<pre class="mono" style="background:#171716;color:#e1e0d9;padding:11px 13px;border-radius:8px;font-size:9.6px;margin:6px 0;line-height:1.55">ST7735 0.96 (80x160) listo.
+Dibujando test...</pre>
+
+<h2><span class="n">5</span> Errores comunes</h2>
+
+<table class="t-compacta">
+  <thead><tr><th style="width:30%">Síntoma</th><th style="width:34%">Causa</th><th style="width:36%">Solución</th></tr></thead>
+  <tbody>
+    <tr style="background:#fdf2f2"><td><b>Imagen corrida / franja de basura</b></td><td>Inicializador sin el offset del 80×160</td><td><span class="mono">initR(INITR_MINI160x80)</span></td></tr>
+    <tr style="background:#fff9ec"><td><b>Colores invertidos (negro = blanco)</b></td><td>La inversión del panel al revés de lo esperado</td><td>Cambiá <span class="mono">invertDisplay(true/false)</span></td></tr>
+    <tr><td>Rojo y azul cambiados</td><td>RGB vs BGR</td><td><span class="mono">INITR_MINI160x80_PLUGIN</span></td></tr>
+    <tr><td>Pantalla blanca</td><td>RES o DC mal, o sin reset</td><td>Conectá RES y DC a GPIO y verificá el constructor</td></tr>
+    <tr style="background:#fdf2f2"><td><b>Pantalla apagada (sin luz)</b></td><td>BLK sin conectar</td><td>BLK a 3,3 V (o a un GPIO con PWM)</td></tr>
+    <tr><td>Negra pero iluminada</td><td>No llegan datos: SCL/SDA/CS</td><td>SCL=SCK=G18, SDA=MOSI=G23, CS a su GPIO</td></tr>
+    <tr><td>No compila: falta <span class="mono">Adafruit_GFX.h</span></td><td>Faltan dependencias</td><td>Instalá Adafruit GFX y BusIO</td></tr>
+    <tr><td>Anda con ESP32, no con UNO</td><td>Panel de 3,3 V; UNO manda 5 V</td><td>ESP32/ESP8266 o adaptador de niveles</td></tr>
+    <tr><td>Parpadea al dibujar mucho</td><td>Cables largos o SPI muy rápido</td><td>Cables cortos; probá bajar la frecuencia SPI</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

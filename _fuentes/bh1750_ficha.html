@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>BH1750 — Ficha técnica</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div class="pie">
+  <span><b>VASLOTH STORE</b> · Ficha técnica</span>
+  <span>BH1750FVI — Sensor digital de luz ambiente (lux) · módulo GY-302, I²C</span>
+</div>
+
+<div class="hero">
+  <div class="marca">Vasloth Store · Ficha técnica</div>
+  <h1>BH1750</h1>
+  <div class="sub">Sensor que mide la <b>luz ambiente</b> y la entrega directamente en <b>lux</b> (la unidad real de iluminancia), ya calculada y lista para leer por <b>I²C</b>. A diferencia de una LDR o un fotodiodo, no hay que calibrar ni armar un divisor: pedís el valor y te lo da en número. Este módulo es el chip BH1750FVI de ROHM en la placa <b>GY-302</b>.</div>
+  <div class="chips">
+    <span class="chip azul">1 – 65.535 lux</span>
+    <span class="chip aqua">Resolución 0,5 lx</span>
+    <span class="chip naranja">I²C · 2 direcciones</span>
+    <span class="chip">Respuesta tipo ojo humano</span>
+    <span class="chip">16 bits</span>
+  </div>
+</div>
+
+<div class="box ok">
+  <div class="titulo"><span class="ico ok">✓</span> Cómo reconocer este módulo</div>
+  <p>Es la placa chica (azul o negra) de <b>5 pines</b> rotulada <b>GY-302</b> (o GY-30), con una ventanita cuadrada blanca translúcida en el medio: ese es el sensor. Se comunica por <b>I²C</b> y devuelve <b>lux directo</b>, sin tablas ni calibración. El pin extra <span class="mono">ADDR</span> sirve para elegir entre dos direcciones.</p>
+  <p style="margin-top:5px">No es una fotorresistencia (LDR): esas dan una resistencia que vos tenés que convertir y calibrar. El BH1750 ya hace todo eso adentro y te da el resultado en la unidad correcta.</p>
+</div>
+
+<div class="grid g2">
+  <div class="card">
+    <div class="k">Alimentación (módulo)</div>
+    <div class="v">3,3–5 <small>V en VCC</small></div>
+    <p>El GY-302 trae regulador. El chip trabaja a 2,4–3,6 V; el módulo adapta.</p>
+  </div>
+  <div class="card">
+    <div class="k">Rango</div>
+    <div class="v">1 – 65.535 <small>lux</small></div>
+    <p>Desde una habitación en penumbra hasta pleno día (sin sol directo al sensor).</p>
+  </div>
+  <div class="card">
+    <div class="k">Dirección I²C</div>
+    <div class="v">0x23 <small>· 0x5C con ADDR alto</small></div>
+    <p>Por defecto 0x23 (ADDR a GND o libre). ADDR a VCC → 0x5C.</p>
+  </div>
+  <div class="card">
+    <div class="k">Resolución</div>
+    <div class="v">0,5 <small>lx (modo H2)</small></div>
+    <p>Tres modos: 4 lx (rápido), 1 lx y 0,5 lx (fino).</p>
+  </div>
+</div>
+
+<h2><span class="n">1</span> Pinout — los 5 pines del GY-302</h2>
+
+<figure>
+<svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pinout del modulo GY-302 con BH1750: VCC, GND, SCL, SDA, ADDR">
+  <!-- placa -->
+  <rect x="210" y="34" width="280" height="110" rx="10" fill="#1b2a52"/>
+  <rect x="325" y="56" width="50" height="50" rx="6" fill="#f3f1ea" stroke="#c3c2b7" stroke-width="1.5"/>
+  <text x="350" y="124" font-size="7.4" fill="#8fa6d6" text-anchor="middle">BH1750FVI</text>
+  <text x="258" y="54" font-size="7.6" fill="#8fa6d6">GY-302</text>
+
+  <!-- pines (5) -->
+  <g fill="#c9a227">
+    <rect x="246" y="144" width="11" height="14"/>
+    <rect x="293" y="144" width="11" height="14"/>
+    <rect x="340" y="144" width="11" height="14"/>
+    <rect x="387" y="144" width="11" height="14"/>
+    <rect x="434" y="144" width="11" height="14"/>
+  </g>
+
+  <g font-size="9.4" font-weight="700" text-anchor="middle">
+    <rect x="226" y="164" width="52" height="22" rx="4" fill="#eb6834"/><text x="252" y="179" fill="#fff">VCC</text>
+    <rect x="279" y="164" width="52" height="22" rx="4" fill="#52514e"/><text x="305" y="179" fill="#fff">GND</text>
+    <rect x="332" y="164" width="52" height="22" rx="4" fill="#2a78d6"/><text x="358" y="179" fill="#fff">SCL</text>
+    <rect x="385" y="164" width="52" height="22" rx="4" fill="#2a78d6"/><text x="411" y="179" fill="#fff">SDA</text>
+    <rect x="438" y="164" width="52" height="22" rx="4" fill="#1baf7a"/><text x="464" y="179" fill="#fff">ADDR</text>
+  </g>
+  <g font-size="7.8" fill="#52514e" text-anchor="middle">
+    <text x="252" y="200">3,3–5 V</text>
+    <text x="305" y="200">masa</text>
+    <text x="358" y="200">reloj I²C</text>
+    <text x="411" y="200">datos I²C</text>
+    <text x="464" y="200">dirección</text>
+  </g>
+
+  <text x="350" y="228" font-size="8.8" fill="#898781" text-anchor="middle">Para medir alcanza con VCC, GND, SCL y SDA. ADDR se deja libre (queda en 0x23).</text>
+  <text x="350" y="244" font-size="8.4" fill="#b8471c" text-anchor="middle">El orden puede variar según el fabricante: guiate por la serigrafía de tu placa.</text>
+</svg>
+<figcaption>Cinco pines. En el 99 % de los casos sólo conectás los cuatro de siempre. <b>ADDR</b> sólo entra en juego si querés poner <b>dos BH1750 en el mismo bus</b>: a uno lo dejás en 0x23 y al otro le llevás ADDR a VCC para que pase a 0x5C. <span style="color:#52514e">(Funciones de pin: ROHM BH1750FVI Datasheet, «Pin descriptions».)</span></figcaption>
+</figure>
+
+<table class="t-compacta">
+  <thead><tr><th style="width:16%">Pin</th><th style="width:84%">Función</th></tr></thead>
+  <tbody>
+    <tr><td><span class="tag pwr">VCC</span></td><td>Alimentación. El módulo acepta <b>3,3 V o 5 V</b> (trae regulador). Con ESP32 conviene 3,3 V.</td></tr>
+    <tr><td><span class="tag gnd">GND</span></td><td>Masa.</td></tr>
+    <tr><td><span class="tag i2c">SCL</span></td><td>Reloj I²C. Hasta 400 kHz.</td></tr>
+    <tr><td><span class="tag i2c">SDA</span></td><td>Datos I²C.</td></tr>
+    <tr><td><span class="tag si">ADDR</span></td><td>Selección de dirección: a GND o libre = <b>0x23</b>; a VCC = <b>0x5C</b>. Sólo importa si usás dos.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">2</span> Modos de medición</h2>
+
+<p>El sensor tiene tres resoluciones. Más resolución = más tiempo por medición. Se eligen por software (ver la guía).</p>
+
+<table class="t-compacta">
+  <thead><tr><th style="width:26%">Modo</th><th style="width:20%">Resolución</th><th style="width:22%">Tiempo típico</th><th style="width:32%">Para qué</th></tr></thead>
+  <tbody>
+    <tr style="background:#f1faf1"><td><b>H-Resolution</b></td><td class="num">1 lx</td><td class="num">120 ms</td><td>Uso general (recomendado)</td></tr>
+    <tr><td><b>H-Resolution 2</b></td><td class="num">0,5 lx</td><td class="num">120 ms</td><td>Luz baja, máxima finura</td></tr>
+    <tr><td><b>L-Resolution</b></td><td class="num">4 lx</td><td class="num">16 ms</td><td>Lectura rápida, mucha luz</td></tr>
+  </tbody>
+</table>
+<p style="font-size:8.6px;color:#898781;margin-top:-4px">Cada modo viene en versión «continua» (mide sin parar) o «one-time» (mide una vez y se duerme). Fuente: ROHM BH1750FVI Datasheet, tabla de instrucciones y «Measurement mode».</p>
+
+<div class="box dato">
+  <div class="titulo"><span class="ico dato">i</span> Para orientarte con los números</div>
+  <p>Noche con luna: ~1 lx · habitación con luz tenue: ~50 lx · oficina bien iluminada: 300–500 lx · día nublado en interior cerca de ventana: ~1.000 lx · exterior a la sombra: ~10.000 lx · pleno día: 25.000–65.000 lx. El BH1750 cubre todo ese rango en un solo sensor.</p>
+</div>
+
+<h2 class="salto" id="s3"><span class="n">3</span> Especificaciones del chip</h2>
+
+<table>
+  <thead><tr><th style="width:30%">Parámetro</th><th style="width:38%">Valor</th><th style="width:32%">Dónde lo verificás</th></tr></thead>
+  <tbody>
+    <tr><td>Tensión de alimentación (VCC)</td><td class="num">2,4 – 3,6 V (chip)</td><td class="fuente">ROHM BH1750FVI Datasheet, «Absolute maximum / electrical»</td></tr>
+    <tr><td>Rango de medición</td><td class="num">1 – 65.535 lx</td><td class="fuente">BH1750FVI Datasheet, «Measurement»</td></tr>
+    <tr><td>Resolución</td><td class="num">0,5 / 1 / 4 lx según modo</td><td class="fuente">BH1750FVI Datasheet, tabla de modos</td></tr>
+    <tr><td>Precisión de medición</td><td class="num">±20 % típico</td><td class="fuente">BH1750FVI Datasheet, «Measurement accuracy»</td></tr>
+    <tr><td>Interfaz</td><td>I²C (modo normal y fast)</td><td class="fuente">BH1750FVI Datasheet, «I²C bus»</td></tr>
+    <tr><td>Direcciones I²C</td><td class="num">0x23 (ADDR bajo) / 0x5C (ADDR alto)</td><td class="fuente">BH1750FVI Datasheet, «Slave address»</td></tr>
+    <tr><td>Influencia de infrarrojo</td><td class="num">muy baja (filtro integrado)</td><td class="fuente">BH1750FVI Datasheet, «IR influence»</td></tr>
+    <tr><td>Respuesta espectral</td><td>cercana a la del ojo humano</td><td class="fuente">BH1750FVI Datasheet, curva espectral</td></tr>
+    <tr><td>Corriente midiendo</td><td class="num">≈ 120 µA</td><td class="fuente">BH1750FVI Datasheet, «Supply current»</td></tr>
+    <tr><td>Corriente en reposo (power down)</td><td class="num">≈ 0,01 µA</td><td class="fuente">BH1750FVI Datasheet, «Supply current»</td></tr>
+  </tbody>
+</table>
+
+<div class="box dato">
+  <div class="titulo"><span class="ico dato">i</span> Por qué es mejor que una LDR</div>
+  <p>Una fotorresistencia (LDR) cambia su resistencia con la luz, pero <b>cada LDR es distinta</b>, no es lineal, deriva con la temperatura y responde mucho al infrarrojo (mide «luz» que el ojo no ve). El BH1750 trae un filtro que lo acerca a la respuesta del ojo humano, da el valor <b>en lux</b> ya calculado y repetible entre unidades. Si necesitás un número de iluminancia confiable, LDR no alcanza; el BH1750 sí.</p>
+</div>
+
+<h2><span class="n">4</span> Para qué se usa de verdad</h2>
+
+<div class="grid g3">
+  <div class="card"><div class="k">Brillo automático</div><p>Ajustar el backlight de una pantalla según la luz del ambiente.</p></div>
+  <div class="card"><div class="k">Luces inteligentes</div><p>Prender/apagar o atenuar luces según cuánta luz natural hay.</p></div>
+  <div class="card"><div class="k">Estaciones meteo</div><p>Registrar iluminancia junto con temperatura, humedad y presión.</p></div>
+  <div class="card"><div class="k">Fotografía / plantas</div><p>Medir luz para exposición o para cultivo indoor.</p></div>
+  <div class="card"><div class="k">Domótica</div><p>Disparar persianas o cortinas según la luz exterior.</p></div>
+  <div class="card"><div class="k">Detección día/noche</div><p>Lógica simple de amanecer/anochecer sin reloj.</p></div>
+</div>
+
+<h2><span class="n">5</span> Contra qué compite</h2>
+
+<table class="t-compacta">
+  <thead><tr><th style="width:24%">Alternativa</th><th style="width:38%">Dónde gana el BH1750</th><th style="width:38%">Dónde te conviene la otra</th></tr></thead>
+  <tbody>
+    <tr><td><b>LDR + divisor</b></td><td>Da lux reales, lineal, calibrado de fábrica y repetible. Sin armar nada.</td><td>Si sólo querés «hay luz / no hay luz» por centavos.</td></tr>
+    <tr><td><b>TSL2561 / TSL2591</b></td><td>Más simple de usar y más barato; de sobra para medir ambiente.</td><td>Si necesitás rango dinámico enorme o separar visible de IR.</td></tr>
+    <tr><td><b>VEML7700</b></td><td>Más común y más barato, con mil ejemplos.</td><td>Si querés mayor precisión y rango que el BH1750.</td></tr>
+    <tr><td><b>Fotodiodo + ADC</b></td><td>Lectura digital directa en lux, sin etapa analógica ni calibración.</td><td>Si necesitás respuesta muy rápida (µs), que el BH1750 no da.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">6</span> Diagnóstico: qué lo hace fallar</h2>
+
+<table class="t-compacta">
+  <thead><tr><th style="width:28%">Lo que ves</th><th style="width:36%">Qué está pasando</th><th style="width:36%">Cómo se arregla</th></tr></thead>
+  <tbody>
+    <tr><td>No se detecta el sensor</td><td>Alimentación, o SDA/SCL cruzados.</td><td>Medí 3,3 V entre VCC y GND. Dalos vuelta.</td></tr>
+    <tr><td>El escáner muestra <span class="mono">0x23</span></td><td>No es un error: es la dirección por defecto.</td><td>Todo bien. Si querés 0x5C, llevá ADDR a VCC.</td></tr>
+    <tr style="background:#fdf2f2"><td><b>Marca siempre 0 lux</b></td><td>No le llega luz, o no inició el modo de medición.</td><td>Acercá una lámpara; verificá que el código arranque el modo continuo.</td></tr>
+    <tr style="background:#fff9ec"><td><b>Marca 54.612 lux fijo (saturado)</b></td><td>Luz directa muy fuerte (sol a la ventana del sensor): se fue de rango.</td><td>Alejalo de la luz directa o usá el modo L-Resolution.</td></tr>
+    <tr><td>Valores que no cambian</td><td>Modo «one-time»: midió una vez y se durmió.</td><td>Usá un modo continuo, o volvé a disparar la medición cada vez.</td></tr>
+    <tr><td>Lecturas lentas en reaccionar</td><td>El modo H tarda ~120 ms por medición.</td><td>Si necesitás velocidad, pasá a L-Resolution (16 ms).</td></tr>
+    <tr><td>Dos sensores, lee siempre uno</td><td>Los dos en 0x23.</td><td>Llevá ADDR de uno a VCC (pasa a 0x5C).</td></tr>
+    <tr><td>Valores un poco distintos a otro medidor</td><td>Tolerancia de ±20 % del sensor.</td><td>Es normal. Para exactitud fina, calibrá contra un luxómetro patrón.</td></tr>
+  </tbody>
+</table>
+
+<div class="box peligro">
+  <div class="titulo"><span class="ico peligro">×</span> Lo que conviene tener claro</div>
+  <ul class="limpia mala" style="margin-bottom:0">
+    <li><b>Mide iluminancia, no color ni espectro.</b> Da lux, no temperatura de color.</li>
+    <li><b>Precisión ±20 %.</b> Perfecto para automatizar, no para fotometría de laboratorio.</li>
+    <li><b>Se satura a plena luz directa.</b> Por encima de ~65.000 lx se va de rango.</li>
+    <li><b>Una ventana sucia o tapada lo arruina:</b> cuidá que nada cubra el sensor.</li>
+  </ul>
+</div>
+
+</body>
+</html>
