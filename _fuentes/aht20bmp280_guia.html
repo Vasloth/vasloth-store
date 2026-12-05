@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>AHT20 + BMP280 — Guía de software</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div class="pie">
+  <span><b>VASLOTH STORE</b> · Guía de software</span>
+  <span>AHT20 + BMP280 + ESP32 — <span class="mono">aht20_bmp280_esp32.ino</span></span>
+</div>
+
+<div class="hero">
+  <div class="marca">Vasloth Store · Guía de software</div>
+  <h1>AHT20 + BMP280 + ESP32</h1>
+  <div class="sub">Cómo hacer andar el programa de ejemplo <span class="mono" style="background:rgba(255,255,255,.14);color:#fff;border-color:transparent">aht20_bmp280_esp32.ino</span>: conexión, las dos librerías, pasos y los errores que te vas a comer. Son <b>dos sensores en un mismo bus</b>, así que se inicializan por separado.</div>
+</div>
+
+<div class="box peligro">
+  <div class="titulo"><span class="ico peligro">!</span> Antes de enchufar nada: 3,3 V</div>
+  <p>El BMP280 admite <b>3,6 V como máximo absoluto</b> (Bosch, Tabla 2). Esta placa no trae regulador: lo que le pongas en VDD le llega al chip. <b>Con 5 V lo quemás</b>, aunque el AHT20 por su cuenta aguante hasta 5,5 V. Usá siempre el pin de 3,3 V del ESP32.</p>
+</div>
+
+<h2><span class="n">1</span> Conexión</h2>
+
+<div class="grid g2">
+  <div class="card">
+    <div class="k">ESP32 clásico (DevKit CH340C)</div>
+    <table class="t-compacta" style="margin:4px 0 0">
+      <tbody>
+        <tr><td style="width:40%"><span class="tag pwr">VDD</span></td><td><b>3V3</b></td></tr>
+        <tr><td><span class="tag gnd">GND</span></td><td>GND</td></tr>
+        <tr><td><span class="tag i2c">SDA</span></td><td>GPIO21</td></tr>
+        <tr><td><span class="tag i2c">SCL</span></td><td>GPIO22</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="k">ESP32-C3 SuperMini</div>
+    <table class="t-compacta" style="margin:4px 0 0">
+      <tbody>
+        <tr><td style="width:40%"><span class="tag pwr">VDD</span></td><td><b>3V3</b></td></tr>
+        <tr><td><span class="tag gnd">GND</span></td><td>G</td></tr>
+        <tr><td><span class="tag i2c">SDA</span></td><td>GPIO5</td></tr>
+        <tr><td><span class="tag i2c">SCL</span></td><td>GPIO6</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:5px"><b>No uses GPIO8 y GPIO9</b>: tienen el LED y el botón BOOT.</p>
+  </div>
+</div>
+
+<figure>
+<svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema de conexión del módulo AHT20 + BMP280 a un ESP32 por I2C">
+  <rect x="30" y="30" width="150" height="160" rx="9" fill="#171716"/>
+  <text x="105" y="52" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">ESP32</text>
+  <rect x="150" y="66"  width="46" height="19" rx="3" fill="#eb6834"/><text x="173" y="79.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">3V3</text>
+  <rect x="150" y="98"  width="46" height="19" rx="3" fill="#52514e"/><text x="173" y="111.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GND</text>
+  <rect x="150" y="130" width="46" height="19" rx="3" fill="#2a78d6"/><text x="173" y="143.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GPIO21</text>
+  <rect x="150" y="162" width="46" height="19" rx="3" fill="#2a78d6"/><text x="173" y="175.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GPIO22</text>
+
+  <rect x="530" y="30" width="140" height="160" rx="9" fill="#4a2a52"/>
+  <text x="600" y="50" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">AHT20 + BMP280</text>
+  <text x="600" y="63" font-size="7.6" fill="#d6b8e0" text-anchor="middle">0x38 · 0x76/0x77</text>
+  <rect x="514" y="76"  width="46" height="19" rx="3" fill="#eb6834"/><text x="537" y="89.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">VDD</text>
+  <rect x="514" y="108" width="46" height="19" rx="3" fill="#52514e"/><text x="537" y="121.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GND</text>
+  <rect x="514" y="140" width="46" height="19" rx="3" fill="#2a78d6"/><text x="537" y="153.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">SDA</text>
+  <rect x="514" y="166" width="46" height="19" rx="3" fill="#2a78d6"/><text x="537" y="179.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">SCL</text>
+
+  <line x1="196" y1="75.5"  x2="514" y2="85.5"  stroke="#eb6834" stroke-width="3.5"/>
+  <line x1="196" y1="107.5" x2="514" y2="117.5" stroke="#898781" stroke-width="3.5"/>
+  <line x1="196" y1="139.5" x2="514" y2="149.5" stroke="#2a78d6" stroke-width="3.5"/>
+  <line x1="196" y1="171.5" x2="514" y2="175.5" stroke="#2a78d6" stroke-width="3.5"/>
+
+  <rect x="248" y="40" width="200" height="22" rx="5" fill="#fdf2f2" stroke="#d03b3b" stroke-width="1.2"/>
+  <text x="348" y="55" font-size="9.4" font-weight="700" fill="#a52a2a" text-anchor="middle">3,3 V — nunca 5 V</text>
+
+  <text x="350" y="210" font-size="8.8" fill="#52514e" text-anchor="middle">Cuatro cables y ninguna resistencia externa: el módulo ya trae los pull-up del bus I²C.</text>
+</svg>
+</figure>
+
+<h2><span class="n">2</span> Librerías</h2>
+
+<p>Son dos, una por chip. Las dos están en el Library Manager del IDE de Arduino:</p>
+
+<div class="grid g2">
+  <div class="card">
+    <div class="k">1 · Adafruit AHTX0</div>
+    <div class="v" style="font-size:12px">para el AHT20</div>
+    <p>Sirve para toda la familia AHT (AHT10, AHT20, AHT21).</p>
+  </div>
+  <div class="card">
+    <div class="k">2 · Adafruit BMP280 Library</div>
+    <div class="v" style="font-size:12px">para el BMP280</div>
+    <p>Al instalarla te va a pedir <span class="mono">Adafruit Unified Sensor</span> y <span class="mono">Adafruit BusIO</span> como dependencias: aceptá las dos.</p>
+  </div>
+</div>
+
+<p><b>Arduino IDE:</b> <span class="mono">Programa → Incluir librería → Administrar bibliotecas…</span>, buscá cada nombre e instalá.</p>
+
+<p><b>PlatformIO</b> — en <span class="mono">platformio.ini</span>:</p>
+<pre class="mono" style="background:var(--plane);padding:9px 11px;border-radius:7px;border:1px solid var(--hairline);font-size:9.4px;margin:6px 0">lib_deps =
+    adafruit/Adafruit AHTX0
+    adafruit/Adafruit BMP280 Library</pre>
+
+<h2><span class="n">3</span> Pasos</h2>
+
+<table class="t-compacta">
+  <thead><tr><th style="width:8%">#</th><th style="width:92%">Qué hacer</th></tr></thead>
+  <tbody>
+    <tr><td class="num"><b>1</b></td><td>Instalá el soporte de placas ESP32 si no lo tenés: <span class="mono">Archivo → Preferencias → URLs adicionales</span> → <span class="mono">https://espressif.github.io/arduino-esp32/package_esp32_index.json</span>, después <span class="mono">Gestor de tarjetas</span> → «esp32» → instalar.</td></tr>
+    <tr><td class="num"><b>2</b></td><td>Instalá las dos librerías de la sección 2.</td></tr>
+    <tr style="background:#fdf2f2"><td class="num"><b>3</b></td><td>Cableá según la tabla, con VDD a <b>3,3 V</b>. Revisá dos veces este punto antes de dar energía.</td></tr>
+    <tr><td class="num"><b>4</b></td><td>Abrí <span class="mono">aht20_bmp280_esp32.ino</span>. Si usás el C3 SuperMini, comentá el par de <span class="mono">#define</span> del ESP32 clásico y descomentá el del C3.</td></tr>
+    <tr><td class="num"><b>5</b></td><td>Elegí placa y puerto. <b>En el C3 SuperMini acordate de <span class="mono">USB CDC On Boot: Enabled</span>.</b></td></tr>
+    <tr><td class="num"><b>6</b></td><td>Subí y abrí el Monitor Serie a <b>115200</b>.</td></tr>
+  </tbody>
+</table>
+
+<h3>Salida esperada</h3>
+<pre class="mono" style="background:#171716;color:#e1e0d9;padding:11px 13px;border-radius:8px;font-size:9.6px;margin:6px 0;line-height:1.55">Escaneando el bus I2C...
+  0x38  AHT20 (temperatura + humedad)
+  0x77  BMP280 (presion)
+AHT20 OK.
+BMP280 OK en 0x77.
+
+Temp     23.4 C      (BMP280: 24.1 C)
+Humedad  48.2 %HR
+Presion  1008.7 hPa
+Altitud  38.9 m  (referencia 1013.25 hPa - ver guia)
+---</pre>
+
+<div class="box dato">
+  <div class="titulo"><span class="ico dato">i</span> El programa escanea el bus solo</div>
+  <p>Antes de inicializar nada, el ejemplo recorre el bus I²C y te dice qué encontró. Eso resuelve de entrada la duda de si tu BMP280 vino en <span class="mono">0x76</span> o en <span class="mono">0x77</span>, que cambia según el lote, y te confirma que los dos chips están vivos.</p>
+</div>
+
+<h2 class="salto"><span class="n">4</span> Ajustar la altitud</h2>
+
+<p>La altitud no se mide: se calcula comparando la presión actual contra una de referencia al nivel del mar. El programa usa <b>1013,25 hPa</b>, que es la atmósfera estándar y <b>casi nunca</b> es la presión real del día.</p>
+
+<table class="t-compacta">
+  <thead><tr><th style="width:38%">Si querés…</th><th style="width:62%">Qué hacer</th></tr></thead>
+  <tbody>
+    <tr><td><b>Altitud absoluta</b> (a cuántos metros estoy)</td><td>Buscá el <span class="mono">QNH</span> del aeropuerto más cercano (está en cualquier sitio de aviación o del clima) y cambiá <span class="mono">PRESION_NIVEL_MAR</span> por ese valor. Hay que actualizarlo cuando cambia el clima.</td></tr>
+    <tr><td><b>Cambios de altura</b> (subí un piso, el dron despegó)</td><td>No cambies nada: la precisión relativa del BMP280 es de ±1 m y para eso anda perfecto. Restá dos lecturas.</td></tr>
+    <tr><td><b>Un barómetro</b> (¿viene tormenta?)</td><td>Ignorá la altitud y mirá la <b>tendencia</b> de la presión en las últimas horas. Si baja rápido, se viene mal tiempo.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">5</span> Errores comunes</h2>
+
+<table class="t-compacta">
+  <thead><tr><th style="width:28%">Síntoma</th><th style="width:36%">Causa</th><th style="width:36%">Solución</th></tr></thead>
+  <tbody>
+    <tr style="background:#fdf2f2"><td><b>Andaba y dejó de andar</b></td><td><b>Lo alimentaste con 5 V</b> y el BMP280 se dañó</td><td>No tiene arreglo. Siempre 3,3 V</td></tr>
+    <tr><td>El escáner no encuentra nada</td><td>Alimentación, o SDA y SCL cruzados</td><td>Medí 3,3 V entre VDD y GND. Dalos vuelta</td></tr>
+    <tr><td>Pines I²C mal en el C3</td><td>Usaste los pines por defecto (8 y 9)</td><td>Usá GPIO5 y GPIO6</td></tr>
+    <tr><td><span class="mono">No se detecta el BMP280</span></td><td>La librería busca en 0x77 y tu placa lo trae en 0x76</td><td>El ejemplo prueba las dos direcciones solo. Si lo hacés a mano: <span class="mono">bmp.begin(0x76)</span></td></tr>
+    <tr><td>Aparece 0x38 pero no 0x76/0x77</td><td>El BMP280 está dañado o mal soldado</td><td>Si lo alimentaste con 5 V alguna vez, es eso</td></tr>
+    <tr><td>Las dos temperaturas difieren</td><td>Normal: son dos sensores y el del BMP280 se autocalienta</td><td>Usá la del AHT20 como temperatura ambiente</td></tr>
+    <tr><td>La altitud da cualquier cosa</td><td>Referencia de presión al nivel del mar sin corregir</td><td>Ver la sección 4</td></tr>
+    <tr><td>La temperatura sube sola de a poco</td><td>Estás midiendo demasiado seguido y el sensor se calienta</td><td>El AHT20 pide <b>una lectura cada 2 s</b> como máximo. El ejemplo ya respeta eso</td></tr>
+    <tr><td>La humedad quedó clavada</td><td>Drift por condiciones extremas o vapores químicos</td><td>Se recupera: 10 h a 80–85 °C con &gt;75 % HR, después 12 h a temperatura ambiente con &gt;75 % HR</td></tr>
+    <tr><td>Humedad rara dentro de una caja</td><td>El sensor mide el aire que lo rodea, no el de afuera</td><td>Hacele una ventana o rejilla al gabinete</td></tr>
+    <tr><td>Anda con ESP32, no con Arduino UNO</td><td>El UNO es de 5 V</td><td>Conversor de niveles o micro de 3,3 V</td></tr>
+    <tr><td><span class="mono">nan</span> en las lecturas</td><td>Se cortó la comunicación en pleno uso</td><td>Cables flojos o largos. Acortá y revisá soldaduras</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">6</span> Dos módulos a la vez</h2>
+
+<div class="box ojo">
+  <div class="titulo"><span class="ico ojo">!</span> El AHT20 tiene dirección fija: no se puede cambiar</div>
+  <p>El BMP280 te deja elegir entre 0x76 y 0x77, pero el <b>AHT20 está fijo en 0x38</b> y no hay pin ni registro para moverlo. Dos módulos en el mismo bus chocan. Las dos salidas:</p>
+  <ul class="limpia" style="margin-bottom:0">
+    <li><b>Multiplexor I²C TCA9548A:</b> cada módulo a un canal distinto. Es la solución limpia.</li>
+    <li><b>Un bus por módulo:</b> el ESP32 clásico tiene dos controladores I²C por hardware (<span class="mono">Wire</span> y <span class="mono">Wire1</span>), así que dos módulos salen sin agregar nada.</li>
+  </ul>
+</div>
+
+</body>
+</html>

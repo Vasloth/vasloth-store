@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>AHT20 + BMP280 — Ficha técnica</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div class="pie">
+  <span><b>VASLOTH STORE</b> · Ficha técnica</span>
+  <span>AHT20 + BMP280 — Sensor ambiental: temperatura, humedad y presión · I²C</span>
+</div>
+
+<div class="hero">
+  <div class="marca">Vasloth Store · Ficha técnica</div>
+  <h1>AHT20 + BMP280</h1>
+  <div class="sub">Dos sensores en una sola plaquita de 4 pines: el <b>AHT20</b> mide <b>temperatura y humedad</b>, y el <b>BMP280</b> mide <b>presión atmosférica</b> (y de ahí se calcula la altitud). Los dos van por el mismo bus <b>I²C</b>, así que con cuatro cables tenés las cuatro magnitudes del ambiente.</div>
+  <div class="chips">
+    <span class="chip azul">Temp · Humedad · Presión</span>
+    <span class="chip aqua">I²C · 4 pines</span>
+    <span class="chip naranja">3,3 V — no 5 V</span>
+    <span class="chip">2 chips, 2 direcciones</span>
+    <span class="chip">Altitud calculada</span>
+  </div>
+</div>
+
+<div class="box peligro">
+  <div class="titulo"><span class="ico peligro">!</span> Es de 3,3 V. Con 5 V quemás el BMP280</div>
+  <p>Acá hay una trampa que no es obvia: los dos chips <b>no aguantan lo mismo</b>. El AHT20 admite de 2,0 a 5,5 V, pero el <b>BMP280 tiene un máximo absoluto de 3,6 V</b> en VDD (Bosch, Tabla 2). Como comparten la misma pista de alimentación, <b>manda el más débil: 3,3 V y nada más</b>.</p>
+  <p style="margin-top:5px">Esta placa de 4 pines no trae regulador ni adaptación de niveles. Conectala a un <b>ESP32, ESP8266 o cualquier micro de 3,3 V</b>. Con un Arduino UNO de 5 V necesitás un conversor de niveles: enchufarlo directo mata el BMP280.</p>
+</div>
+
+<div class="grid g2">
+  <div class="card">
+    <div class="k">Temperatura</div>
+    <div class="v">−40 … +85 <small>°C</small></div>
+    <p>La miden los dos chips por separado. Ver la nota de la sección 4.</p>
+  </div>
+  <div class="card">
+    <div class="k">Humedad relativa</div>
+    <div class="v">0 … 100 <small>% HR</small></div>
+    <p>Precisión típica ±2 % HR. Por el AHT20.</p>
+  </div>
+  <div class="card">
+    <div class="k">Presión</div>
+    <div class="v">300 … 1100 <small>hPa</small></div>
+    <p>±1,0 hPa absoluto entre 0 y 65 °C. Por el BMP280.</p>
+  </div>
+  <div class="card">
+    <div class="k">Direcciones I²C</div>
+    <div class="v">0x38 <small>+ 0x76 / 0x77</small></div>
+    <p>Son dos dispositivos distintos en el mismo bus.</p>
+  </div>
+</div>
+
+<h2><span class="n">1</span> Pinout — los 4 pines</h2>
+
+<figure>
+<svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pinout del módulo AHT20 + BMP280 de 4 pines: VDD, SDA, GND y SCL">
+  <!-- placa -->
+  <rect x="246" y="26" width="208" height="130" rx="8" fill="#4a2a52"/>
+  <!-- agujeros de montaje -->
+  <circle cx="276" cy="56" r="11" fill="#2d1a33"/><circle cx="276" cy="56" r="7" fill="#b9bcc0"/>
+  <circle cx="424" cy="104" r="11" fill="#2d1a33"/><circle cx="424" cy="104" r="7" fill="#b9bcc0"/>
+  <!-- chips -->
+  <rect x="330" y="44" width="26" height="22" rx="3" fill="#15151a"/>
+  <text x="343" y="38" font-size="7.6" fill="#d6b8e0" text-anchor="middle">BMP280</text>
+  <rect x="372" y="44" width="30" height="26" rx="3" fill="#2a2a30"/>
+  <rect x="380" y="50" width="14" height="6" rx="2" fill="#0b0b0b"/>
+  <text x="387" y="38" font-size="7.6" fill="#d6b8e0" text-anchor="middle">AHT20</text>
+  <!-- pasivos -->
+  <rect x="322" y="82" width="9" height="6" rx="1" fill="#b5a06a"/>
+  <rect x="340" y="82" width="9" height="6" rx="1" fill="#b5a06a"/>
+  <rect x="358" y="82" width="9" height="6" rx="1" fill="#8a8a8a"/>
+
+  <!-- pines -->
+  <g fill="#c9a227">
+    <rect x="286" y="118" width="13" height="13" rx="2"/>
+    <rect x="320" y="118" width="13" height="13" rx="2"/>
+    <rect x="354" y="118" width="13" height="13" rx="2"/>
+    <rect x="388" y="118" width="13" height="13" rx="2"/>
+  </g>
+  <g font-size="7.4" fill="#e3cfe9" text-anchor="middle">
+    <text x="292" y="114">VDD</text><text x="326" y="114">SDA</text>
+    <text x="360" y="114">GND</text><text x="394" y="114">SCL</text>
+  </g>
+
+  <!-- etiquetas -->
+  <g font-size="10.5" font-weight="700" text-anchor="middle">
+    <rect x="258" y="176" width="66" height="24" rx="4" fill="#eb6834"/><text x="291" y="193" fill="#fff">VDD</text>
+    <rect x="296" y="206" width="66" height="24" rx="4" fill="#2a78d6"/><text x="329" y="223" fill="#fff">SDA</text>
+    <rect x="334" y="176" width="66" height="24" rx="4" fill="#52514e"/><text x="367" y="193" fill="#fff">GND</text>
+    <rect x="372" y="206" width="66" height="24" rx="4" fill="#2a78d6"/><text x="405" y="223" fill="#fff">SCL</text>
+  </g>
+  <g stroke-width="1.4">
+    <line x1="292" y1="131" x2="292" y2="176" stroke="#eb6834"/>
+    <line x1="326" y1="131" x2="329" y2="206" stroke="#2a78d6"/>
+    <line x1="360" y1="131" x2="365" y2="176" stroke="#52514e"/>
+    <line x1="394" y1="131" x2="403" y2="206" stroke="#2a78d6"/>
+  </g>
+
+  <!-- aclaracion 3,3 V -->
+  <rect x="16" y="60" width="200" height="74" rx="7" fill="#fdf2f2" stroke="#d03b3b" stroke-width="1.3"/>
+  <text x="28" y="80" font-size="10.4" font-weight="700" fill="#a52a2a">VDD = 3,3 V</text>
+  <text x="28" y="96" font-size="8.8" fill="#a52a2a">El BMP280 admite 3,6 V como</text>
+  <text x="28" y="108" font-size="8.8" fill="#a52a2a">máximo absoluto. Con 5 V</text>
+  <text x="28" y="120" font-size="8.8" fill="#a52a2a">se daña, aunque el AHT20</text>
+  <text x="28" y="132" font-size="8.8" fill="#a52a2a">por su cuenta lo toleraría.</text>
+
+  <!-- dos chips, dos direcciones -->
+  <rect x="484" y="60" width="200" height="74" rx="7" fill="#f2f7fe" stroke="#2a78d6" stroke-width="1.3"/>
+  <text x="496" y="80" font-size="10.4" font-weight="700" fill="#1a5aa8">Dos chips independientes</text>
+  <text x="496" y="96" font-size="8.8" fill="#0b0b0b">AHT20 → 0x38 (temp + hum)</text>
+  <text x="496" y="108" font-size="8.8" fill="#0b0b0b">BMP280 → 0x76 o 0x77 (presión)</text>
+  <text x="496" y="124" font-size="8.4" fill="#52514e">Cada uno se inicializa aparte</text>
+
+  <text x="350" y="250" font-size="8.8" fill="#898781" text-anchor="middle">El orden de los pines puede variar según el fabricante: guiate siempre por la serigrafía de tu placa.</text>
+</svg>
+<figcaption>Cuatro pines y nada más: no hay pin de interrupción ni de selección de dirección. <b>El módulo ya trae las resistencias de pull-up del bus I²C</b>, así que no agregues otras. <span style="color:#52514e">(Fuentes: ASAIR, <i>AHT20 Product manuals</i> v1.1, sección de protocolo I²C; Bosch Sensortec, <i>BMP280 Data sheet</i> BST-BMP280-DS001-26 Rev. 1.26, sección 5.2)</span></figcaption>
+</figure>
+
+<table class="t-compacta">
+  <thead><tr><th style="width:16%">Pin</th><th style="width:84%">Función</th></tr></thead>
+  <tbody>
+    <tr><td><span class="tag pwr">VDD</span></td><td>Alimentación. <b>3,3 V.</b> Lo limita el BMP280, no el AHT20.</td></tr>
+    <tr><td><span class="tag gnd">GND</span></td><td>Masa</td></tr>
+    <tr><td><span class="tag i2c">SDA</span></td><td>Datos I²C — compartido por los dos chips</td></tr>
+    <tr><td><span class="tag i2c">SCL</span></td><td>Reloj I²C — compartido por los dos chips</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">2</span> Qué mide cada chip</h2>
+
+<div class="grid g2">
+  <div class="card" style="border-left:4px solid #2a78d6">
+    <div class="k">AHT20 — temperatura y humedad</div>
+    <p style="font-size:10px">De ASAIR. Trae calibración de fábrica y entrega los valores ya compensados. Dirección I²C fija en <b>0x38</b>: no se puede cambiar, así que <b>no podés poner dos AHT20 en el mismo bus</b>.</p>
+  </div>
+  <div class="card" style="border-left:4px solid #1baf7a">
+    <div class="k">BMP280 — presión (y altitud)</div>
+    <p style="font-size:10px">De Bosch Sensortec. Mide presión barométrica con mucha resolución. La <b>altitud no se mide: se calcula</b> a partir de la presión, y para que dé bien hay que darle la presión al nivel del mar de ese momento.</p>
+  </div>
+</div>
+
+<h2><span class="n">3</span> Especificaciones</h2>
+
+<h3>AHT20 — temperatura y humedad</h3>
+<table class="t-compacta">
+  <thead><tr><th style="width:27%">Parámetro</th><th style="width:38%">Valor</th><th style="width:35%">Dónde lo verificás</th></tr></thead>
+  <tbody>
+    <tr><td>Rango de humedad</td><td class="num">0 a 100 % HR</td><td class="fuente">ASAIR, página de producto del AHT20</td></tr>
+    <tr><td>Precisión de humedad</td><td class="num">±2 % HR típico (a 25 °C)</td><td class="fuente">ASAIR, página de producto</td></tr>
+    <tr><td>Rango de temperatura</td><td class="num">−40 a +85 °C</td><td class="fuente">ASAIR, página de producto</td></tr>
+    <tr><td>Precisión de temperatura</td><td class="num">±0,3 °C típico</td><td class="fuente">ASAIR, página de producto</td></tr>
+    <tr><td>Peor caso (extremos del rango)</td><td class="num">hasta ±8 % HR · ±2,0 °C</td><td class="fuente">Datasheet v1.1, gráficos de error (figuras 4 y 5)</td></tr>
+    <tr><td>Alimentación</td><td class="num">2,0 a 5,5 V — recomendada 3,3 V</td><td class="fuente">Datasheet v1.1, sección de circuito de aplicación</td></tr>
+    <tr><td>Dirección I²C</td><td class="num">0x38 — fija</td><td class="fuente">Datasheet v1.1, sección de protocolo</td></tr>
+    <tr><td>Frecuencia de medición</td><td>1 lectura cada <b>2 s</b> (recomendado)</td><td class="fuente">Datasheet v1.1: el tiempo activo no debe superar el 10 % del intervalo</td></tr>
+  </tbody>
+</table>
+
+<h3>BMP280 — presión</h3>
+<table class="t-compacta">
+  <thead><tr><th style="width:27%">Parámetro</th><th style="width:38%">Valor</th><th style="width:35%">Dónde lo verificás</th></tr></thead>
+  <tbody>
+    <tr><td>Rango de presión</td><td class="num">300 a 1100 hPa</td><td class="fuente">Bosch BST-BMP280-DS001-26, <b>Tabla 2</b></td></tr>
+    <tr><td>Precisión absoluta</td><td class="num">±1,0 hPa (0 a 65 °C)<br>±1,7 hPa (−20 a 0 °C)</td><td class="fuente">Tabla 2</td></tr>
+    <tr><td>Precisión relativa</td><td class="num">±0,12 hPa ≈ ±1 m (700–900 hPa, 25–40 °C)</td><td class="fuente">Tabla 2</td></tr>
+    <tr><td>Resolución</td><td class="num">0,0016 hPa (presión) · 0,01 °C</td><td class="fuente">Tabla 2, modo ultra high resolution</td></tr>
+    <tr><td>Precisión de temperatura</td><td class="num">±0,5 °C</td><td class="fuente">Tabla 2</td></tr>
+    <tr><td><b>Alimentación (VDD)</b></td><td class="num"><b>1,71 / 1,8 / 3,6 V</b></td><td class="fuente">Tabla 2 — <b>3,6 V es el máximo</b></td></tr>
+    <tr><td>Tensión de I/O (VDDIO)</td><td class="num">1,2 / 1,8 / 3,6 V</td><td class="fuente">Tabla 2</td></tr>
+    <tr><td>Consumo</td><td class="num">2,8 µA a 1 Hz · pico 720 µA · reposo 0,1 µA</td><td class="fuente">Tabla 2</td></tr>
+    <tr><td>Ruido en presión</td><td class="num">1,3 Pa ≈ 11 cm (sin filtrar)<br>0,2 Pa ≈ 1,7 cm (filtrado)</td><td class="fuente">Tabla 2</td></tr>
+    <tr><td>Dirección I²C</td><td class="num">0x76 (SDO a GND) · 0x77 (SDO a VDDIO)</td><td class="fuente">Sección 5.2</td></tr>
+    <tr><td>Velocidad I²C</td><td class="num">hasta 3,4 MHz</td><td class="fuente">Portada del datasheet</td></tr>
+    <tr><td>Temperatura de operación</td><td class="num">−40 a +85 °C</td><td class="fuente">Portada del datasheet</td></tr>
+  </tbody>
+</table>
+
+<div class="box dato">
+  <div class="titulo"><span class="ico dato">i</span> Sobre la placa</div>
+  <p>Los dos <b>chips</b> tienen datasheet oficial y todo lo que sale de ahí es verificable. La <b>placa morada de 4 pines</b> que los junta es un diseño genérico sin fabricante único ni esquemático publicado: por eso no afirmamos si trae regulador (no parece), ni en qué dirección viene configurado el BMP280. Eso se resuelve en 10 segundos con un escáner I²C.</p>
+</div>
+
+<h2 class="salto"><span class="n">4</span> Dos temperaturas y una altitud: lo que confunde</h2>
+
+<div class="box ojo">
+  <div class="titulo"><span class="ico ojo">!</span> Vas a tener dos lecturas de temperatura distintas</div>
+  <p>Los dos chips miden temperatura, y <b>no van a coincidir exactamente</b>. No es una falla.</p>
+  <ul class="limpia" style="margin-bottom:0">
+    <li>El <b>AHT20</b> mide temperatura ambiente de verdad, y es el que tenés que usar: tiene ±0,3 °C típico y además la necesita para calcular la humedad.</li>
+    <li>El <b>BMP280</b> mide su propia temperatura interna, que Bosch usa para <b>compensar la lectura de presión</b>. Su datasheet aclara que ese valor depende del calor del PCB y del autocalentamiento, y que <b>normalmente está por encima de la temperatura ambiente</b>. Tiene ±0,5 °C.</li>
+  </ul>
+</div>
+
+<div class="box ojo">
+  <div class="titulo"><span class="ico ojo">!</span> La altitud no se mide: se calcula</div>
+  <p>El BMP280 <b>no tiene GPS ni sabe dónde está</b>. La altitud sale de una fórmula que compara la presión medida contra una presión de referencia al nivel del mar. Las librerías usan 1013,25 hPa por defecto, que es la atmósfera estándar — y <b>casi nunca es la presión real de hoy en tu ciudad</b>.</p>
+  <p style="margin-top:5px">Resultado: si no corregís esa referencia, la altitud puede errarle <b>decenas de metros</b>, y además va a cambiar sola cuando cambie el clima. Para altitud absoluta hay que buscar el <span class="mono">QNH</span> del aeropuerto más cercano y pasárselo. Para medir <b>cambios</b> de altura (subir una escalera, un dron despegando) anda muy bien sin corregir nada: ahí juega la precisión relativa de ±1 m.</p>
+</div>
+
+<h2><span class="n">5</span> Para qué se usa de verdad</h2>
+
+<div class="grid g3">
+  <div class="card"><div class="k">Estación meteorológica</div><p>Las tres magnitudes del clima en un solo módulo, con la presión para anticipar cambios.</p></div>
+  <div class="card"><div class="k">Monitoreo ambiental IoT</div><p>Sensores de ambiente que reportan por WiFi a un panel o a Home Assistant.</p></div>
+  <div class="card"><div class="k">Domótica</div><p>Control de ventilación, calefacción o deshumidificadores según temperatura y humedad.</p></div>
+  <div class="card"><div class="k">Invernaderos y cultivo</div><p>Donde la humedad relativa importa tanto como la temperatura.</p></div>
+  <div class="card"><div class="k">Drones y altímetros</div><p>Variación de altura aprovechando la precisión relativa de ±1 m.</p></div>
+  <div class="card"><div class="k">Proyectos educativos</div><p>Tres sensores por el precio de uno y un solo bus para los tres.</p></div>
+</div>
+
+<h2><span class="n">6</span> Contra qué compite</h2>
+
+<table class="t-compacta">
+  <thead><tr><th style="width:22%">Alternativa</th><th style="width:39%">Dónde gana el AHT20 + BMP280</th><th style="width:39%">Dónde te conviene la otra</th></tr></thead>
+  <tbody>
+    <tr><td><b>DHT22 / AM2302</b></td><td>Mucho más preciso, más chico, por I²C en vez de un protocolo propio lento, y encima suma presión.</td><td>Casi nunca. El DHT22 sólo gana si ya lo tenés.</td></tr>
+    <tr><td><b>BME280</b></td><td>Más barato. Mide lo mismo: temperatura, humedad y presión.</td><td>Si querés un solo chip en vez de dos, o necesitás la precisión de humedad de Bosch (±3 % en todo el rango).</td></tr>
+    <tr><td><b>BMP280 solo</b></td><td>Agrega humedad, que el BMP280 no mide.</td><td>Si sólo te interesa presión o altitud.</td></tr>
+    <tr><td><b>DS18B20</b></td><td>Suma humedad y presión; el DS18B20 sólo da temperatura.</td><td>Si tenés que medir dentro de un líquido: este módulo no es sumergible ni se puede mojar.</td></tr>
+    <tr><td><b>SHT31 / SHT41</b></td><td>Bastante más barato y suma presión.</td><td>Si necesitás precisión de humedad de grado industrial (±1,5 % HR).</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">7</span> Diagnóstico: qué lo hace fallar</h2>
+
+<table class="t-compacta">
+  <thead><tr><th style="width:28%">Lo que ves</th><th style="width:36%">Qué está pasando</th><th style="width:36%">Cómo se arregla</th></tr></thead>
+  <tbody>
+    <tr style="background:#fdf2f2"><td><b>Dejó de responder después de conectarlo</b></td><td><b>Lo alimentaste con 5 V.</b> El BMP280 admite 3,6 V como máximo absoluto.</td><td>No tiene arreglo: el chip se daña. Siempre 3,3 V.</td></tr>
+    <tr><td>Aparece un solo chip en el escáner</td><td>Son dos dispositivos: 0x38 y 0x76/0x77. Si falta uno, está mal soldado o dañado.</td><td>Corré un escáner I²C y fijate cuáles direcciones responden.</td></tr>
+    <tr><td>El BMP280 no inicializa</td><td>La librería busca en 0x77 y tu placa lo trae en 0x76, o al revés.</td><td>Pasá la dirección correcta: <span class="mono">bmp.begin(0x76)</span>.</td></tr>
+    <tr><td>Las dos temperaturas no coinciden</td><td>No es falla: son dos sensores distintos y el del BMP280 se autocalienta.</td><td>Usá la del AHT20 como temperatura ambiente.</td></tr>
+    <tr><td>La altitud da cualquier cosa</td><td>Estás usando 1013,25 hPa como referencia y hoy la presión real es otra.</td><td>Pasale el QNH del aeropuerto más cercano, o usá sólo la variación.</td></tr>
+    <tr><td>La temperatura sube de a poco sola</td><td>Autocalentamiento por medir demasiado seguido.</td><td>El datasheet del AHT20 pide <b>una lectura cada 2 s</b> como máximo.</td></tr>
+    <tr><td>La humedad quedó clavada o alta</td><td>Estuvo mucho tiempo en condiciones extremas o expuesto a vapores químicos: el sensor driftea.</td><td>Se recupera: 10 h a 80–85 °C con humedad &gt; 75 % HR, después 12 h a temperatura ambiente con humedad &gt; 75 % HR (procedimiento del datasheet).</td></tr>
+    <tr><td>Humedad rara dentro de una caja</td><td>El sensor mide el aire que lo rodea, y adentro de un gabinete cerrado ese aire no es el de afuera.</td><td>Hacele una ventana o rejilla al gabinete, cerca del sensor.</td></tr>
+    <tr><td>Anda con ESP32 pero no con Arduino UNO</td><td>El UNO es de 5 V.</td><td>Conversor de niveles, o pasate a un micro de 3,3 V.</td></tr>
+    <tr><td>Lecturas erráticas con cables largos</td><td>El I²C no está pensado para distancia.</td><td>Cables cortos. Si necesitás largo, bajá la velocidad del bus.</td></tr>
+  </tbody>
+</table>
+
+<div class="box peligro">
+  <div class="titulo"><span class="ico peligro">×</span> Límites que no se pueden esquivar</div>
+  <ul class="limpia mala" style="margin-bottom:0">
+    <li><b>3,3 V como máximo.</b> Es el límite del BMP280 y no hay configuración que lo cambie.</li>
+    <li><b>No es sumergible ni resiste salpicaduras.</b> El AHT20 tiene que estar en contacto con el aire para medir humedad: cualquier recubrimiento lo arruina. Para líquidos va un DS18B20.</li>
+    <li><b>Una sola unidad por bus.</b> El AHT20 tiene dirección fija 0x38: para dos módulos necesitás un multiplexor I²C o un segundo bus.</li>
+    <li><b>La altitud es un cálculo, no una medición.</b> Sin corregir la referencia, el valor absoluto no sirve.</li>
+  </ul>
+</div>
+
+</body>
+</html>

@@ -73,6 +73,15 @@ Medidor de iluminancia que entrega el valor **directo en lux** por I²C, de 1 a 
 
 > ⚠️ Con ESP32 alimentalo con **3,3 V**. Entrega lux ya calculados, sin calibrar. Librería **BH1750 de Christopher Laws**.
 
+### 🌦️ Sensor ambiental AHT20 + BMP280 (temperatura, humedad y presión)
+Dos chips en una plaquita de 4 pines: el **AHT20** mide temperatura y humedad, y el **BMP280** presión atmosférica (de ahí se calcula la altitud). Los dos por el mismo bus I²C. Para estaciones meteorológicas, monitoreo ambiental y domótica.
+
+- [Ficha técnica](Productos/Modulo%20Sensor%20Ambiental%20Aht20%20Bmp280%20Temperatura%20Humedad%20Presion/ficha%20tecnica/AHT20%20%2B%20BMP280%20-%20Ficha%20Tecnica.pdf)
+- [Guía de software](Productos/Modulo%20Sensor%20Ambiental%20Aht20%20Bmp280%20Temperatura%20Humedad%20Presion/software/AHT20%20%2B%20BMP280%20-%20Guia%20de%20Software.pdf)
+- [Código de ejemplo](Productos/Modulo%20Sensor%20Ambiental%20Aht20%20Bmp280%20Temperatura%20Humedad%20Presion/software/aht20_bmp280_esp32.ino)
+
+> ⚠️ **Sólo 3,3 V.** El BMP280 admite 3,6 V como máximo absoluto: con 5 V se daña, aunque el AHT20 por su cuenta aguante hasta 5,5 V. Son **dos dispositivos I²C** (0x38 y 0x76/0x77) y se inicializan por separado. Librerías **Adafruit AHTX0** y **Adafruit BMP280**.
+
 ### 🧵 Cables para protoboard macho-macho (jumpers)
 Accesorio de conexión (juego de cables dupont macho-macho). No lleva ficha técnica ni código: son los cables con los que armás todas las conexiones de arriba.
 
@@ -100,6 +109,8 @@ Los datos técnicos salen de los documentos oficiales de cada fabricante:
 | MPU-6050 | InvenSense / TDK, *MPU-6000/6050 Product Specification* Rev 3.4 y *Register Map* RM-MPU-6000A Rev 4.2 |
 | ST7735S | Sitronix, *ST7735S Datasheet* |
 | BH1750 | ROHM, *BH1750FVI Datasheet* |
+| AHT20 | ASAIR / Aosong, *AHT20 Product manuals* v1.1 (y página de producto de ASAIR para rango y precisión típica) |
+| BMP280 | Bosch Sensortec, *BMP280 Data sheet* BST-BMP280-DS001-26 Rev. 1.26 |
 | Pines por defecto en Arduino | `arduino-esp32`, archivos `pins_arduino.h` y `boards.txt` |
 
 Cada tabla de la ficha indica la tabla o sección exacta de donde sale cada valor.
