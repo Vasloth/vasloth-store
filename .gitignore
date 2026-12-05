@@ -12,3 +12,6 @@ ehthumbs.db
 # Salidas temporales de la generacion de PDF
 _fuentes/*.png
 _fuentes/*.pdf
+
+# Salida de la herramienta graphify (analisis interno, no documentacion)
+graphify-out/
