@@ -13,7 +13,7 @@
 </div>
 
 <div class="hero">
-  <div class="marca">Vasloth Store · Guía de software</div>
+  <div class="marca"><span class="vasloth">Vasloth</span> Store · Guía de software</div>
   <h1>AHT20 + BMP280 + ESP32</h1>
   <div class="sub">Cómo hacer andar el programa de ejemplo <span class="mono" style="background:rgba(255,255,255,.14);color:#fff;border-color:transparent">aht20_bmp280_esp32.ino</span>: conexión, las dos librerías, pasos y los errores que te vas a comer. Son <b>dos sensores en un mismo bus</b>, así que se inicializan por separado.</div>
 </div>
@@ -53,30 +53,30 @@
 
 <figure>
 <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema de conexión del módulo AHT20 + BMP280 a un ESP32 por I2C">
-  <rect x="30" y="30" width="150" height="160" rx="9" fill="#171716"/>
+  <rect x="30" y="30" width="150" height="160" rx="9" fill="#1C1C1C"/>
   <text x="105" y="52" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">ESP32</text>
-  <rect x="150" y="66"  width="46" height="19" rx="3" fill="#eb6834"/><text x="173" y="79.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">3V3</text>
-  <rect x="150" y="98"  width="46" height="19" rx="3" fill="#52514e"/><text x="173" y="111.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GND</text>
-  <rect x="150" y="130" width="46" height="19" rx="3" fill="#2a78d6"/><text x="173" y="143.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GPIO21</text>
-  <rect x="150" y="162" width="46" height="19" rx="3" fill="#2a78d6"/><text x="173" y="175.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GPIO22</text>
+  <rect x="150" y="66"  width="46" height="19" rx="3" fill="#0A0A0A"/><text x="173" y="79.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">3V3</text>
+  <rect x="150" y="98"  width="46" height="19" rx="3" fill="#3A3A3A"/><text x="173" y="111.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GND</text>
+  <rect x="150" y="130" width="46" height="19" rx="3" fill="#5C5C5C"/><text x="173" y="143.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GPIO21</text>
+  <rect x="150" y="162" width="46" height="19" rx="3" fill="#5C5C5C"/><text x="173" y="175.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GPIO22</text>
 
-  <rect x="530" y="30" width="140" height="160" rx="9" fill="#4a2a52"/>
+  <rect x="530" y="30" width="140" height="160" rx="9" fill="#1C1C1C"/>
   <text x="600" y="50" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">AHT20 + BMP280</text>
-  <text x="600" y="63" font-size="7.6" fill="#d6b8e0" text-anchor="middle">0x38 · 0x76/0x77</text>
-  <rect x="514" y="76"  width="46" height="19" rx="3" fill="#eb6834"/><text x="537" y="89.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">VDD</text>
-  <rect x="514" y="108" width="46" height="19" rx="3" fill="#52514e"/><text x="537" y="121.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GND</text>
-  <rect x="514" y="140" width="46" height="19" rx="3" fill="#2a78d6"/><text x="537" y="153.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">SDA</text>
-  <rect x="514" y="166" width="46" height="19" rx="3" fill="#2a78d6"/><text x="537" y="179.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">SCL</text>
+  <text x="600" y="63" font-size="7.6" fill="#B5B5B5" text-anchor="middle">0x38 · 0x76/0x77</text>
+  <rect x="514" y="76"  width="46" height="19" rx="3" fill="#0A0A0A"/><text x="537" y="89.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">VDD</text>
+  <rect x="514" y="108" width="46" height="19" rx="3" fill="#3A3A3A"/><text x="537" y="121.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GND</text>
+  <rect x="514" y="140" width="46" height="19" rx="3" fill="#5C5C5C"/><text x="537" y="153.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">SDA</text>
+  <rect x="514" y="166" width="46" height="19" rx="3" fill="#5C5C5C"/><text x="537" y="179.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">SCL</text>
 
-  <line x1="196" y1="75.5"  x2="514" y2="85.5"  stroke="#eb6834" stroke-width="3.5"/>
-  <line x1="196" y1="107.5" x2="514" y2="117.5" stroke="#898781" stroke-width="3.5"/>
-  <line x1="196" y1="139.5" x2="514" y2="149.5" stroke="#2a78d6" stroke-width="3.5"/>
-  <line x1="196" y1="171.5" x2="514" y2="175.5" stroke="#2a78d6" stroke-width="3.5"/>
+  <line x1="196" y1="75.5"  x2="514" y2="85.5"  stroke="#0A0A0A" stroke-width="3.5"/>
+  <line x1="196" y1="107.5" x2="514" y2="117.5" stroke="#767676" stroke-width="3.5"/>
+  <line x1="196" y1="139.5" x2="514" y2="149.5" stroke="#5C5C5C" stroke-width="3.5"/>
+  <line x1="196" y1="171.5" x2="514" y2="175.5" stroke="#5C5C5C" stroke-width="3.5"/>
 
-  <rect x="248" y="40" width="200" height="22" rx="5" fill="#fdf2f2" stroke="#d03b3b" stroke-width="1.2"/>
-  <text x="348" y="55" font-size="9.4" font-weight="700" fill="#a52a2a" text-anchor="middle">3,3 V — nunca 5 V</text>
+  <rect x="248" y="40" width="200" height="22" rx="5" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="1.2"/>
+  <text x="348" y="55" font-size="9.4" font-weight="700" fill="#0A0A0A" text-anchor="middle">3,3 V — nunca 5 V</text>
 
-  <text x="350" y="210" font-size="8.8" fill="#52514e" text-anchor="middle">Cuatro cables y ninguna resistencia externa: el módulo ya trae los pull-up del bus I²C.</text>
+  <text x="350" y="210" font-size="8.8" fill="#3A3A3A" text-anchor="middle">Cuatro cables y ninguna resistencia externa: el módulo ya trae los pull-up del bus I²C.</text>
 </svg>
 </figure>
 
@@ -111,7 +111,7 @@
   <tbody>
     <tr><td class="num"><b>1</b></td><td>Instalá el soporte de placas ESP32 si no lo tenés: <span class="mono">Archivo → Preferencias → URLs adicionales</span> → <span class="mono">https://espressif.github.io/arduino-esp32/package_esp32_index.json</span>, después <span class="mono">Gestor de tarjetas</span> → «esp32» → instalar.</td></tr>
     <tr><td class="num"><b>2</b></td><td>Instalá las dos librerías de la sección 2.</td></tr>
-    <tr style="background:#fdf2f2"><td class="num"><b>3</b></td><td>Cableá según la tabla, con VDD a <b>3,3 V</b>. Revisá dos veces este punto antes de dar energía.</td></tr>
+    <tr style="background:#E6E6E6"><td class="num"><b>3</b></td><td>Cableá según la tabla, con VDD a <b>3,3 V</b>. Revisá dos veces este punto antes de dar energía.</td></tr>
     <tr><td class="num"><b>4</b></td><td>Abrí <span class="mono">aht20_bmp280_esp32.ino</span>. Si usás el C3 SuperMini, comentá el par de <span class="mono">#define</span> del ESP32 clásico y descomentá el del C3.</td></tr>
     <tr><td class="num"><b>5</b></td><td>Elegí placa y puerto. <b>En el C3 SuperMini acordate de <span class="mono">USB CDC On Boot: Enabled</span>.</b></td></tr>
     <tr><td class="num"><b>6</b></td><td>Subí y abrí el Monitor Serie a <b>115200</b>.</td></tr>
@@ -119,7 +119,7 @@
 </table>
 
 <h3>Salida esperada</h3>
-<pre class="mono" style="background:#171716;color:#e1e0d9;padding:11px 13px;border-radius:8px;font-size:9.6px;margin:6px 0;line-height:1.55">Escaneando el bus I2C...
+<pre class="mono" style="background:#1C1C1C;color:#E6E6E6;padding:11px 13px;border-radius:8px;font-size:9.6px;margin:6px 0;line-height:1.55">Escaneando el bus I2C...
   0x38  AHT20 (temperatura + humedad)
   0x77  BMP280 (presion)
 AHT20 OK.
@@ -154,7 +154,7 @@ Altitud  38.9 m  (referencia 1013.25 hPa - ver guia)
 <table class="t-compacta">
   <thead><tr><th style="width:28%">Síntoma</th><th style="width:36%">Causa</th><th style="width:36%">Solución</th></tr></thead>
   <tbody>
-    <tr style="background:#fdf2f2"><td><b>Andaba y dejó de andar</b></td><td><b>Lo alimentaste con 5 V</b> y el BMP280 se dañó</td><td>No tiene arreglo. Siempre 3,3 V</td></tr>
+    <tr style="background:#E6E6E6"><td><b>Andaba y dejó de andar</b></td><td><b>Lo alimentaste con 5 V</b> y el BMP280 se dañó</td><td>No tiene arreglo. Siempre 3,3 V</td></tr>
     <tr><td>El escáner no encuentra nada</td><td>Alimentación, o SDA y SCL cruzados</td><td>Medí 3,3 V entre VDD y GND. Dalos vuelta</td></tr>
     <tr><td>Pines I²C mal en el C3</td><td>Usaste los pines por defecto (8 y 9)</td><td>Usá GPIO5 y GPIO6</td></tr>
     <tr><td><span class="mono">No se detecta el BMP280</span></td><td>La librería busca en 0x77 y tu placa lo trae en 0x76</td><td>El ejemplo prueba las dos direcciones solo. Si lo hacés a mano: <span class="mono">bmp.begin(0x76)</span></td></tr>

@@ -117,4 +117,21 @@ Cada tabla de la ficha indica la tabla o sección exacta de donde sale cada valo
 
 ---
 
-<sub>Los archivos en `_fuentes/` son el HTML y CSS con los que se generan los PDF. No hace falta tocarlos para usar la documentación.</sub>
+## Identidad visual
+
+Las fichas siguen el **Manual de marca Vasloth** (19/12/2026):
+
+- **Tipografía:** Vasloth Tec, en `_fuentes/tipografia/`. Cuatro grosores: Extra Light 200 para los títulos grandes, Light 300 para títulos y subtítulos, Regular 400 para el texto, Medium 500 para lo destacado.
+- **La «a»:** el CSS activa `font-feature-settings: "ss01" 1`, que pone la «a» común en todo el texto. La triangular queda sólo para la palabra *Vasloth*, con la clase `.vasloth`.
+- **Color:** blanco, negro y grises. Nada más. La jerarquía la hacen el tono, el grosor y el tamaño, no el color. Las advertencias críticas van en un bloque negro pleno, no en rojo.
+- **Dos excepciones, y son a propósito:** los cables de la sonda DS18B20 se dibujan en su color real (rojo, amarillo y negro) porque el texto los nombra por color y sin eso el diagrama no se entiende. Es el mismo criterio del manual cuando dice que las fotos de los equipos conservan su color real.
+
+Si editás un `_fuentes/*.html`, usá sólo los tonos de `estilo.css` (`--negro`, `--grafito`, `--gris-osc`, `--gris-texto`, `--gris-500/400/300/200`, `--gris-claro`, `--gris-fondo`). Para regenerar los PDF:
+
+```bash
+bash _fuentes/generar-pdfs.sh
+```
+
+---
+
+<sub>Los archivos en `_fuentes/` son el HTML, el CSS y la tipografía con los que se generan los PDF. No hace falta tocarlos para usar la documentación.</sub>

@@ -13,7 +13,7 @@
 </div>
 
 <div class="hero">
-  <div class="marca">Vasloth Store · Ficha técnica</div>
+  <div class="marca"><span class="vasloth">Vasloth</span> Store · Ficha técnica</div>
   <h1>BH1750</h1>
   <div class="sub">Sensor que mide la <b>luz ambiente</b> y la entrega directamente en <b>lux</b> (la unidad real de iluminancia), ya calculada y lista para leer por <b>I²C</b>. A diferencia de una LDR o un fotodiodo, no hay que calibrar ni armar un divisor: pedís el valor y te lo da en número. Este módulo es el chip BH1750FVI de ROHM en la placa <b>GY-302</b>.</div>
   <div class="chips">
@@ -59,13 +59,13 @@
 <figure>
 <svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pinout del modulo GY-302 con BH1750: VCC, GND, SCL, SDA, ADDR">
   <!-- placa -->
-  <rect x="210" y="34" width="280" height="110" rx="10" fill="#1b2a52"/>
-  <rect x="325" y="56" width="50" height="50" rx="6" fill="#f3f1ea" stroke="#c3c2b7" stroke-width="1.5"/>
-  <text x="350" y="124" font-size="7.4" fill="#8fa6d6" text-anchor="middle">BH1750FVI</text>
-  <text x="258" y="54" font-size="7.6" fill="#8fa6d6">GY-302</text>
+  <rect x="210" y="34" width="280" height="110" rx="10" fill="#1C1C1C"/>
+  <rect x="325" y="56" width="50" height="50" rx="6" fill="#E6E6E6" stroke="#B5B5B5" stroke-width="1.5"/>
+  <text x="350" y="124" font-size="7.4" fill="#B5B5B5" text-anchor="middle">BH1750FVI</text>
+  <text x="258" y="54" font-size="7.6" fill="#B5B5B5">GY-302</text>
 
   <!-- pines (5) -->
-  <g fill="#c9a227">
+  <g fill="#949494">
     <rect x="246" y="144" width="11" height="14"/>
     <rect x="293" y="144" width="11" height="14"/>
     <rect x="340" y="144" width="11" height="14"/>
@@ -74,13 +74,13 @@
   </g>
 
   <g font-size="9.4" font-weight="700" text-anchor="middle">
-    <rect x="226" y="164" width="52" height="22" rx="4" fill="#eb6834"/><text x="252" y="179" fill="#fff">VCC</text>
-    <rect x="279" y="164" width="52" height="22" rx="4" fill="#52514e"/><text x="305" y="179" fill="#fff">GND</text>
-    <rect x="332" y="164" width="52" height="22" rx="4" fill="#2a78d6"/><text x="358" y="179" fill="#fff">SCL</text>
-    <rect x="385" y="164" width="52" height="22" rx="4" fill="#2a78d6"/><text x="411" y="179" fill="#fff">SDA</text>
-    <rect x="438" y="164" width="52" height="22" rx="4" fill="#1baf7a"/><text x="464" y="179" fill="#fff">ADDR</text>
+    <rect x="226" y="164" width="52" height="22" rx="4" fill="#0A0A0A"/><text x="252" y="179" fill="#fff">VCC</text>
+    <rect x="279" y="164" width="52" height="22" rx="4" fill="#3A3A3A"/><text x="305" y="179" fill="#fff">GND</text>
+    <rect x="332" y="164" width="52" height="22" rx="4" fill="#5C5C5C"/><text x="358" y="179" fill="#fff">SCL</text>
+    <rect x="385" y="164" width="52" height="22" rx="4" fill="#5C5C5C"/><text x="411" y="179" fill="#fff">SDA</text>
+    <rect x="438" y="164" width="52" height="22" rx="4" fill="#767676"/><text x="464" y="179" fill="#fff">ADDR</text>
   </g>
-  <g font-size="7.8" fill="#52514e" text-anchor="middle">
+  <g font-size="7.8" fill="#3A3A3A" text-anchor="middle">
     <text x="252" y="200">3,3–5 V</text>
     <text x="305" y="200">masa</text>
     <text x="358" y="200">reloj I²C</text>
@@ -88,10 +88,10 @@
     <text x="464" y="200">dirección</text>
   </g>
 
-  <text x="350" y="228" font-size="8.8" fill="#898781" text-anchor="middle">Para medir alcanza con VCC, GND, SCL y SDA. ADDR se deja libre (queda en 0x23).</text>
-  <text x="350" y="244" font-size="8.4" fill="#b8471c" text-anchor="middle">El orden puede variar según el fabricante: guiate por la serigrafía de tu placa.</text>
+  <text x="350" y="228" font-size="8.8" fill="#767676" text-anchor="middle">Para medir alcanza con VCC, GND, SCL y SDA. ADDR se deja libre (queda en 0x23).</text>
+  <text x="350" y="244" font-size="8.4" fill="#0A0A0A" text-anchor="middle">El orden puede variar según el fabricante: guiate por la serigrafía de tu placa.</text>
 </svg>
-<figcaption>Cinco pines. En el 99 % de los casos sólo conectás los cuatro de siempre. <b>ADDR</b> sólo entra en juego si querés poner <b>dos BH1750 en el mismo bus</b>: a uno lo dejás en 0x23 y al otro le llevás ADDR a VCC para que pase a 0x5C. <span style="color:#52514e">(Funciones de pin: ROHM BH1750FVI Datasheet, «Pin descriptions».)</span></figcaption>
+<figcaption>Cinco pines. En el 99 % de los casos sólo conectás los cuatro de siempre. <b>ADDR</b> sólo entra en juego si querés poner <b>dos BH1750 en el mismo bus</b>: a uno lo dejás en 0x23 y al otro le llevás ADDR a VCC para que pase a 0x5C. <span style="color:#3A3A3A">(Funciones de pin: ROHM BH1750FVI Datasheet, «Pin descriptions».)</span></figcaption>
 </figure>
 
 <table class="t-compacta">
@@ -112,12 +112,12 @@
 <table class="t-compacta">
   <thead><tr><th style="width:26%">Modo</th><th style="width:20%">Resolución</th><th style="width:22%">Tiempo típico</th><th style="width:32%">Para qué</th></tr></thead>
   <tbody>
-    <tr style="background:#f1faf1"><td><b>H-Resolution</b></td><td class="num">1 lx</td><td class="num">120 ms</td><td>Uso general (recomendado)</td></tr>
+    <tr style="background:#E6E6E6"><td><b>H-Resolution</b></td><td class="num">1 lx</td><td class="num">120 ms</td><td>Uso general (recomendado)</td></tr>
     <tr><td><b>H-Resolution 2</b></td><td class="num">0,5 lx</td><td class="num">120 ms</td><td>Luz baja, máxima finura</td></tr>
     <tr><td><b>L-Resolution</b></td><td class="num">4 lx</td><td class="num">16 ms</td><td>Lectura rápida, mucha luz</td></tr>
   </tbody>
 </table>
-<p style="font-size:8.6px;color:#898781;margin-top:-4px">Cada modo viene en versión «continua» (mide sin parar) o «one-time» (mide una vez y se duerme). Fuente: ROHM BH1750FVI Datasheet, tabla de instrucciones y «Measurement mode».</p>
+<p style="font-size:8.6px;color:#767676;margin-top:-4px">Cada modo viene en versión «continua» (mide sin parar) o «one-time» (mide una vez y se duerme). Fuente: ROHM BH1750FVI Datasheet, tabla de instrucciones y «Measurement mode».</p>
 
 <div class="box dato">
   <div class="titulo"><span class="ico dato">i</span> Para orientarte con los números</div>
@@ -177,8 +177,8 @@
   <tbody>
     <tr><td>No se detecta el sensor</td><td>Alimentación, o SDA/SCL cruzados.</td><td>Medí 3,3 V entre VCC y GND. Dalos vuelta.</td></tr>
     <tr><td>El escáner muestra <span class="mono">0x23</span></td><td>No es un error: es la dirección por defecto.</td><td>Todo bien. Si querés 0x5C, llevá ADDR a VCC.</td></tr>
-    <tr style="background:#fdf2f2"><td><b>Marca siempre 0 lux</b></td><td>No le llega luz, o no inició el modo de medición.</td><td>Acercá una lámpara; verificá que el código arranque el modo continuo.</td></tr>
-    <tr style="background:#fff9ec"><td><b>Marca 54.612 lux fijo (saturado)</b></td><td>Luz directa muy fuerte (sol a la ventana del sensor): se fue de rango.</td><td>Alejalo de la luz directa o usá el modo L-Resolution.</td></tr>
+    <tr style="background:#E6E6E6"><td><b>Marca siempre 0 lux</b></td><td>No le llega luz, o no inició el modo de medición.</td><td>Acercá una lámpara; verificá que el código arranque el modo continuo.</td></tr>
+    <tr style="background:#E6E6E6"><td><b>Marca 54.612 lux fijo (saturado)</b></td><td>Luz directa muy fuerte (sol a la ventana del sensor): se fue de rango.</td><td>Alejalo de la luz directa o usá el modo L-Resolution.</td></tr>
     <tr><td>Valores que no cambian</td><td>Modo «one-time»: midió una vez y se durmió.</td><td>Usá un modo continuo, o volvé a disparar la medición cada vez.</td></tr>
     <tr><td>Lecturas lentas en reaccionar</td><td>El modo H tarda ~120 ms por medición.</td><td>Si necesitás velocidad, pasá a L-Resolution (16 ms).</td></tr>
     <tr><td>Dos sensores, lee siempre uno</td><td>Los dos en 0x23.</td><td>Llevá ADDR de uno a VCC (pasa a 0x5C).</td></tr>

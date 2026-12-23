@@ -1,36 +1,61 @@
 /* ===========================================================
    VASLOTH STORE — Sistema de documentación técnica
-   Paleta: instancia de referencia validada (dataviz)
+   Según el Manual de marca Vasloth (19/12/2026):
+     · Tipografía propia Vasloth Tec, 4 grosores
+     · Blanco, negro y grises. Ningún otro color.
+     · Errores y confirmaciones: texto o ícono, sin rojo ni verde.
+   La jerarquía la hacen el tono, el grosor y el tamaño.
    =========================================================== */
 
-@page { size: A4; margin: 14mm 13mm 15mm 13mm; }
+/* ---------- Tipografía de marca ---------- */
+@font-face{
+  font-family:"Vasloth Tec";
+  src:url("tipografia/VaslothTec-ExtraLight.woff2") format("woff2");
+  font-weight:200; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Vasloth Tec";
+  src:url("tipografia/VaslothTec-Light.woff2") format("woff2");
+  font-weight:300; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Vasloth Tec";
+  src:url("tipografia/VaslothTec-Regular.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:"Vasloth Tec";
+  src:url("tipografia/VaslothTec-Medium.woff2") format("woff2");
+  font-weight:500; font-style:normal; font-display:block;
+}
+
+@page { size: A4; margin: 14mm 13mm 16mm 13mm; }
 
 :root{
-  /* superficies e ink */
-  --surface:      #fcfcfb;
-  --plane:        #f9f9f7;
-  --ink:          #0b0b0b;
-  --ink-2:        #52514e;
-  --muted:        #898781;
-  --grid:         #e1e0d9;
-  --rule:         #c3c2b7;
-  --hairline:     rgba(11,11,11,.10);
+  /* Paleta del manual — nada fuera de esto */
+  --negro:      #0A0A0A;   /* fondos, texto y logo */
+  --blanco:     #FFFFFF;
+  --grafito:    #1C1C1C;   /* bloques sobre fondo negro */
+  --gris-osc:   #3A3A3A;   /* bordes y separadores */
+  --gris-texto: #5C5C5C;   /* texto secundario, solo sobre fondo claro */
+  --gris-claro: #E6E6E6;   /* fondo de una sección o un bloque */
+  --gris-fondo: #F6F6F8;   /* fondo general en pantalla */
 
-  /* categóricos (orden fijo, no ciclar) */
-  --s1: #2a78d6;   /* azul   */
-  --s2: #eb6834;   /* naranja*/
-  --s3: #1baf7a;   /* aqua   */
+  /* Tonos intermedios derivados, para escalonar los diagramas */
+  --gris-500:   #767676;
+  --gris-400:   #949494;
+  --gris-300:   #B5B5B5;
+  --gris-200:   #D2D2D2;
 
-  /* estado */
-  --good:     #0ca30c;
-  --warning:  #fab219;
-  --serious:  #ec835a;
-  --critical: #d03b3b;
-
-  --seq-100: #cde2fb;
-  --seq-250: #86b6ef;
-  --seq-450: #2a78d6;
-  --seq-650: #104281;
+  /* Alias de uso */
+  --surface:  var(--blanco);
+  --plane:    var(--gris-fondo);
+  --ink:      var(--negro);
+  --ink-2:    var(--gris-texto);
+  --muted:    var(--gris-500);
+  --grid:     var(--gris-claro);
+  --rule:     var(--gris-300);
+  --hairline: rgba(10,10,10,.12);
 }
 
 *{ box-sizing: border-box; }
@@ -39,63 +64,78 @@ html{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
 body{
   margin:0;
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  font-size: 10.4px;
-  line-height: 1.5;
+  /* ss01 activa la "a" común: la triangular va sólo en la palabra Vasloth */
+  font-family:"Vasloth Tec", Montserrat, system-ui, sans-serif;
+  font-feature-settings:"ss01" 1;
+  font-weight:400;
+  font-size: 10.6px;
+  line-height: 1.55;
   color: var(--ink);
   background: var(--surface);
 }
 
+/* La "a" triangular, sólo para la palabra Vasloth en un título */
+.vasloth{ font-feature-settings:"ss01" 0; }
+
+b, strong{ font-weight:500; }
+
 /* ---------- Portada / cabecera ---------- */
 .hero{
-  background: var(--ink);
-  color:#fff;
-  padding: 18px 20px 16px;
-  border-radius: 10px;
+  background: var(--negro);
+  color: var(--blanco);
+  padding: 20px 22px 18px;
+  border-radius: 2px;
   position: relative;
   overflow: hidden;
   margin-bottom: 16px;
 }
+/* Franja inferior en grises: reemplaza la barra de color */
 .hero::after{
   content:"";
-  position:absolute; left:0; right:0; bottom:0; height:4px;
-  background: linear-gradient(90deg, var(--s1) 0 33%, var(--s3) 33% 66%, var(--s2) 66% 100%);
+  position:absolute; left:0; right:0; bottom:0; height:3px;
+  background: linear-gradient(90deg,
+    var(--blanco) 0 22%, var(--gris-300) 22% 48%, var(--gris-500) 48% 72%, var(--gris-osc) 72% 100%);
 }
 .hero .marca{
-  font-size:8.5px; letter-spacing:.20em; text-transform:uppercase;
-  color:#c3c2b7; font-weight:600; margin-bottom:8px;
+  font-size:8.4px; letter-spacing:.22em; text-transform:uppercase;
+  color: var(--gris-300); font-weight:500; margin-bottom:10px;
 }
 .hero h1{
-  margin:0; font-size:25px; line-height:1.15; font-weight:700; letter-spacing:-.015em;
+  margin:0; font-size:30px; line-height:1.1;
+  font-weight:200;                 /* Extra Light: títulos muy grandes */
+  letter-spacing:-.01em;
 }
 .hero .sub{
-  margin-top:7px; font-size:11px; color:#e1e0d9; max-width:62ch; line-height:1.45;
+  margin-top:9px; font-size:11px; color:var(--gris-200);
+  max-width:64ch; line-height:1.5; font-weight:300;
 }
-.hero .chips{ margin-top:12px; display:flex; gap:6px; flex-wrap:wrap; }
+.hero .chips{ margin-top:13px; display:flex; gap:6px; flex-wrap:wrap; }
 .chip{
-  font-size:8.5px; font-weight:600; padding:3px 8px; border-radius:20px;
-  background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.18);
-  letter-spacing:.02em;
+  font-size:8.4px; font-weight:400; padding:3px 9px; border-radius:2px;
+  background:transparent; color:var(--blanco);
+  border:1px solid rgba(255,255,255,.35);
+  letter-spacing:.03em;
 }
-.chip.azul{ background:rgba(42,120,214,.30); border-color:rgba(86,150,225,.5); }
-.chip.aqua{ background:rgba(27,175,122,.28); border-color:rgba(27,175,122,.5); }
-.chip.naranja{ background:rgba(235,104,52,.28); border-color:rgba(235,104,52,.5); }
+/* El primer chip queda relleno: jerarquía por tono, no por color */
+.chip.azul{ background:var(--blanco); color:var(--negro); border-color:var(--blanco); font-weight:500; }
+.chip.aqua, .chip.naranja{ background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.3); }
 
 /* ---------- Títulos ---------- */
 h2{
-  font-size:15px; font-weight:700; letter-spacing:-.01em;
-  margin: 20px 0 9px; padding-bottom:5px;
-  border-bottom: 2px solid var(--grid);
-  display:flex; align-items:center; gap:8px;
+  font-size:16px; font-weight:300;          /* Light: títulos */
+  letter-spacing:-.005em;
+  margin: 22px 0 9px; padding-bottom:6px;
+  border-bottom: 1px solid var(--gris-osc);
+  display:flex; align-items:center; gap:9px;
   break-after: avoid;
 }
 h2 .n{
   display:inline-flex; align-items:center; justify-content:center;
-  width:19px; height:19px; border-radius:5px; flex:none;
-  background: var(--s1); color:#fff; font-size:10px; font-weight:700;
+  width:19px; height:19px; border-radius:2px; flex:none;
+  background: var(--negro); color: var(--blanco); font-size:10px; font-weight:500;
 }
 h3{
-  font-size:11.5px; font-weight:700; margin:14px 0 6px; color:var(--ink);
+  font-size:11.6px; font-weight:500; margin:15px 0 6px; color:var(--ink);
   break-after: avoid;
 }
 p{ margin: 0 0 8px; }
@@ -104,120 +144,141 @@ p.lead{ font-size:11px; color:var(--ink-2); }
 /* ---------- Tablas ---------- */
 table{
   width:100%; border-collapse:collapse; margin:8px 0 12px;
-  font-size:9.4px; break-inside:auto;
+  font-size:9.5px; break-inside:auto;
 }
 thead{ display: table-header-group; }
 th{
-  background: var(--ink); color:#fff; text-align:left;
-  padding:6px 8px; font-weight:600; font-size:8.8px;
-  letter-spacing:.04em; text-transform:uppercase;
+  background: var(--negro); color: var(--blanco); text-align:left;
+  padding:7px 8px; font-weight:500; font-size:8.6px;
+  letter-spacing:.07em; text-transform:uppercase;
 }
-th:first-child{ border-radius:5px 0 0 0; }
-th:last-child{ border-radius:0 5px 0 0; }
 td{
-  padding:5px 8px; border-bottom:1px solid var(--grid); vertical-align:top;
+  padding:5px 8px; border-bottom:1px solid var(--gris-claro); vertical-align:top;
 }
-tbody tr:nth-child(even){ background: var(--plane); }
+tbody tr:nth-child(even){ background: var(--gris-fondo); }
 tr{ break-inside: avoid; }
 td.num{ font-variant-numeric: tabular-nums; white-space:nowrap; }
-td .fuente{ color:var(--muted); font-size:8.4px; line-height:1.35; display:block; }
+td .fuente{ color:var(--muted); font-size:8.4px; line-height:1.4; display:block; }
 .t-compacta td, .t-compacta th{ padding:4px 7px; }
 
+/* Filas que antes iban con fondo de color: ahora por tono */
+tr[style*="background:#fff9ec"], tr[style*="background:#fdf2f2"], tr[style*="background:#f1faf1"]{
+  background: var(--gris-claro) !important;
+}
+tr[style*="background:#fdf2f2"] td:first-child{ box-shadow: inset 3px 0 0 var(--negro); }
+
 code, .mono{
-  font-family: "Cascadia Mono", Consolas, monospace;
-  font-size:.93em; background:var(--plane);
-  padding:1px 4px; border-radius:3px; border:1px solid var(--hairline);
+  font-family:"Cascadia Mono", Consolas, ui-monospace, monospace;
+  font-size:.92em; background:var(--gris-fondo);
+  padding:1px 4px; border-radius:2px; border:1px solid var(--hairline);
 }
 
-/* ---------- Callouts ---------- */
+/* ---------- Callouts: sin color, por tono y grosor de borde ---------- */
 .box{
-  border-radius:8px; padding:10px 12px; margin:10px 0;
-  border-left:4px solid var(--s1); background:var(--plane);
+  border-radius:2px; padding:11px 13px; margin:11px 0;
+  border-left:3px solid var(--gris-osc); background:var(--gris-fondo);
   break-inside: avoid;
 }
 .box .titulo{
-  font-weight:700; font-size:10px; margin-bottom:4px;
-  display:flex; align-items:center; gap:6px; letter-spacing:.01em;
+  font-weight:500; font-size:10.2px; margin-bottom:5px;
+  display:flex; align-items:center; gap:7px; letter-spacing:.01em;
 }
 .box p:last-child{ margin-bottom:0; }
-.box.peligro { border-left-color: var(--critical); background:#fdf2f2; }
-.box.ojo     { border-left-color: var(--warning);  background:#fff9ec; }
-.box.dato    { border-left-color: var(--s1);       background:#f2f7fe; }
-.box.ok      { border-left-color: var(--good);     background:#f1faf1; }
-.box.verificar{ border-left-color: var(--s2);      background:#fef4f0; }
-.ico{
-  width:15px; height:15px; border-radius:4px; flex:none;
-  display:inline-flex; align-items:center; justify-content:center;
-  font-size:9.5px; font-weight:700; color:#fff;
+
+/* El más crítico va en negro pleno: imposible de ignorar, sin usar rojo */
+.box.peligro{
+  background: var(--negro); color: var(--blanco);
+  border-left:6px solid var(--blanco);
 }
-.ico.peligro{ background:var(--critical); }
-.ico.ojo{ background:var(--warning); color:#0b0b0b; }
-.ico.dato{ background:var(--s1); }
-.ico.ok{ background:var(--good); }
-.ico.verificar{ background:var(--s2); }
+.box.peligro .mono, .box.peligro code{
+  background: var(--grafito); border-color: rgba(255,255,255,.2); color: var(--blanco);
+}
+.box.peligro a{ color: var(--blanco); }
+
+.box.ojo     { border-left-width:5px; border-left-color: var(--negro); background: var(--gris-claro); }
+.box.dato    { border-left-color: var(--gris-500); }
+.box.ok      { border-left-color: var(--gris-osc); background: var(--gris-fondo); }
+.box.verificar{ border-left-width:5px; border-left-color: var(--gris-osc); background: var(--gris-claro); }
+
+.ico{
+  width:15px; height:15px; border-radius:2px; flex:none;
+  display:inline-flex; align-items:center; justify-content:center;
+  font-size:9.5px; font-weight:500;
+  background: var(--negro); color: var(--blanco);
+}
+.box.peligro .ico{ background: var(--blanco); color: var(--negro); }
+.ico.ojo{ background: var(--negro); color: var(--blanco); }
+.ico.dato{ background: var(--gris-500); }
+.ico.ok{ background: var(--gris-osc); }
+.ico.verificar{ background: var(--gris-osc); }
 
 /* ---------- Figuras / diagramas ---------- */
 figure{
-  margin:12px 0; padding:12px; background:var(--plane);
-  border:1px solid var(--hairline); border-radius:9px;
+  margin:13px 0; padding:13px; background:var(--gris-fondo);
+  border:1px solid var(--gris-claro); border-radius:2px;
   text-align:center; break-inside: avoid;
 }
 figure svg{ max-width:100%; height:auto; }
 figcaption{
-  margin-top:9px; font-size:8.8px; color:var(--ink-2);
-  text-align:left; line-height:1.45;
+  margin-top:10px; font-size:8.8px; color:var(--ink-2);
+  text-align:left; line-height:1.5;
 }
-figcaption b{ color:var(--ink); }
+figcaption b{ color:var(--ink); font-weight:500; }
 
 /* ---------- Grillas de tarjetas ---------- */
 .grid{ display:grid; gap:8px; margin:10px 0; }
 .g2{ grid-template-columns:1fr 1fr; }
 .g3{ grid-template-columns:1fr 1fr 1fr; }
 .card{
-  background:var(--plane); border:1px solid var(--hairline);
-  border-radius:8px; padding:9px 11px; break-inside:avoid;
+  background:var(--gris-fondo); border:1px solid var(--gris-claro);
+  border-radius:2px; padding:10px 12px; break-inside:avoid;
 }
 .card .k{
-  font-size:8.5px; text-transform:uppercase; letter-spacing:.06em;
-  color:var(--muted); font-weight:700; margin-bottom:3px;
+  font-size:8.4px; text-transform:uppercase; letter-spacing:.09em;
+  color:var(--muted); font-weight:500; margin-bottom:4px;
 }
-.card .v{ font-size:15px; font-weight:700; letter-spacing:-.01em; }
-.card .v small{ font-size:9.5px; font-weight:600; color:var(--ink-2); }
-.card p{ margin:3px 0 0; font-size:9.2px; color:var(--ink-2); line-height:1.4; }
+.card .v{ font-size:16px; font-weight:300; letter-spacing:-.005em; }
+.card .v small{ font-size:9.5px; font-weight:400; color:var(--ink-2); }
+.card p{ margin:4px 0 0; font-size:9.2px; color:var(--ink-2); line-height:1.45; }
 
 /* listas */
 ul{ margin:6px 0 10px; padding-left:17px; }
 li{ margin-bottom:4px; }
 ul.limpia{ list-style:none; padding-left:0; }
-ul.limpia li{
-  padding-left:16px; position:relative;
-}
+ul.limpia li{ padding-left:16px; position:relative; }
 ul.limpia li::before{
   content:""; position:absolute; left:0; top:6px;
-  width:6px; height:6px; border-radius:2px; background:var(--s1);
+  width:6px; height:6px; background:var(--negro);
 }
-ul.limpia.mala li::before{ background:var(--critical); }
-ul.limpia.buena li::before{ background:var(--good); }
+.box.peligro ul.limpia li::before{ background:var(--blanco); }
+/* Los límites duros llevan un cuadrado hueco; los puntos a favor, uno lleno */
+ul.limpia.mala li::before{ background:transparent; border:1.5px solid var(--negro); }
+.box.peligro ul.limpia.mala li::before{ border-color:var(--blanco); }
+ul.limpia.buena li::before{ background:var(--gris-osc); }
 
-/* ---------- Footer ----------
-   Antes era un pie "position: fixed" que se repetia en cada pagina, pero
-   el motor de impresion de Chrome lo re-dibujaba cerca del borde superior
-   de las paginas siguientes y se solapaba con las tablas. Se desactiva:
-   la marca ya aparece en el encabezado (.hero) de cada ficha. */
-.pie{ display:none; }
-.pie b{ color:var(--ink-2); letter-spacing:.10em; }
+/* ---------- Footer repetido ---------- */
+.pie{
+  position: fixed; bottom:-11mm; left:0; right:0;
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:7.6px; color:var(--muted);
+  border-top:1px solid var(--gris-claro); padding-top:4px;
+}
+.pie b{ color:var(--ink-2); letter-spacing:.12em; font-weight:500; }
 
 /* ---------- Utilidades ---------- */
 .salto{ break-before: page; }
 .nobreak{ break-inside: avoid; }
 .dos-col{ column-count:2; column-gap:16px; }
 .dos-col p, .dos-col ul{ break-inside:avoid; }
+a{ color: var(--ink); text-decoration: underline; }   /* el manual pide links subrayados */
+
+/* Etiquetas de pin: diferenciadas por tono, no por color */
 .tag{
-  display:inline-block; font-size:8px; font-weight:700; padding:1.5px 6px;
-  border-radius:4px; letter-spacing:.03em; vertical-align:1px;
+  display:inline-block; font-size:8px; font-weight:500; padding:1.5px 6px;
+  border-radius:2px; letter-spacing:.04em; vertical-align:1px;
 }
-.tag.si{ background:#e6f6e6; color:#076b07; }
-.tag.no{ background:#fbe9e9; color:#a52a2a; }
-.tag.i2c{ background:#eaf2fd; color:#1a5aa8; }
-.tag.gnd{ background:#efeee9; color:#52514e; }
-.tag.pwr{ background:#fdeee7; color:#b8471c; }
+.tag.si{  background:var(--gris-osc);   color:var(--blanco); }
+.tag.no{  background:var(--negro);      color:var(--blanco); }
+.tag.i2c{ background:var(--gris-500);   color:var(--blanco); }
+.tag.gnd{ background:var(--gris-200);   color:var(--negro); }
+.tag.pwr{ background:var(--negro);      color:var(--blanco); }

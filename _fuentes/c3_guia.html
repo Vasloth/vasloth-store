@@ -13,7 +13,7 @@
 </div>
 
 <div class="hero">
-  <div class="marca">Vasloth Store · Guía de software</div>
+  <div class="marca"><span class="vasloth">Vasloth</span> Store · Guía de software</div>
   <h1>ESP32-C3 SuperMini</h1>
   <div class="sub">Cómo hacer andar el programa de prueba <span class="mono" style="background:rgba(255,255,255,.14);color:#fff;border-color:transparent">esp32c3_supermini_test.ino</span>: verifica que la placa esté viva, imprime los datos del chip, parpadea el LED, lee el ADC y escanea redes WiFi. No necesita nada conectado.</div>
 </div>
@@ -29,7 +29,7 @@
   <thead><tr><th style="width:36%">Opción en <span class="mono">Herramientas</span></th><th style="width:30%">Valor</th><th style="width:34%">Por qué</th></tr></thead>
   <tbody>
     <tr><td>Placa</td><td><b>ESP32C3 Dev Module</b></td><td>No existe una entrada «SuperMini» en el core oficial</td></tr>
-    <tr style="background:#fff9ec"><td><b>USB CDC On Boot</b></td><td><b style="color:#a52a2a">Enabled</b></td><td><b>Crítico.</b> Sin esto no hay Monitor Serie</td></tr>
+    <tr style="background:#E6E6E6"><td><b>USB CDC On Boot</b></td><td><b style="color:#0A0A0A">Enabled</b></td><td><b>Crítico.</b> Sin esto no hay Monitor Serie</td></tr>
     <tr><td>Flash Size</td><td>4MB (32Mb)</td><td>Es lo que trae el ESP32-C3FN4</td></tr>
     <tr><td>Puerto</td><td>el que aparezca al enchufar</td><td>—</td></tr>
   </tbody>
@@ -38,12 +38,12 @@
 <h2><span class="n">2</span> Instalación</h2>
 
 <div class="grid g2">
-  <div class="card" style="border-left:4px solid #1baf7a">
+  <div class="card" style="border-left:4px solid #767676">
     <div class="k">Librerías</div>
     <div class="v" style="font-size:13px">Ninguna</div>
     <p><span class="mono">WiFi.h</span> viene con el core de ESP32.</p>
   </div>
-  <div class="card" style="border-left:4px solid #1baf7a">
+  <div class="card" style="border-left:4px solid #767676">
     <div class="k">Driver USB</div>
     <div class="v" style="font-size:13px">Ninguno</div>
     <p>Usa el USB nativo del chip: el sistema la reconoce sola.</p>
@@ -72,7 +72,7 @@
 </table>
 
 <h3>Salida esperada</h3>
-<pre class="mono" style="background:#171716;color:#e1e0d9;padding:11px 13px;border-radius:8px;font-size:9.6px;margin:6px 0;line-height:1.55">=== ESP32-C3 SuperMini ===
+<pre class="mono" style="background:#1C1C1C;color:#E6E6E6;padding:11px 13px;border-radius:8px;font-size:9.6px;margin:6px 0;line-height:1.55">=== ESP32-C3 SuperMini ===
 Chip:      ESP32-C3
 Revision:  4
 CPU:       160 MHz
@@ -92,30 +92,30 @@ ADC GPIO0: 1843  (1.48 V aprox)</pre>
 <figure>
 <svg viewBox="0 0 700 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Secuencia de botones para entrar en modo descarga manual">
   <g text-anchor="middle">
-    <rect x="30" y="30" width="140" height="62" rx="9" fill="#2a78d6"/>
+    <rect x="30" y="30" width="140" height="62" rx="9" fill="#5C5C5C"/>
     <text x="100" y="55" font-size="11" font-weight="700" fill="#fff">1 · Mantené</text>
     <text x="100" y="74" font-size="14" font-weight="700" fill="#fff">BOOT</text>
 
-    <path d="M 180 61 L 212 61" stroke="#898781" stroke-width="3" marker-end="url(#a1)"/>
+    <path d="M 180 61 L 212 61" stroke="#767676" stroke-width="3" marker-end="url(#a1)"/>
 
-    <rect x="222" y="30" width="176" height="62" rx="9" fill="#2a78d6"/>
+    <rect x="222" y="30" width="176" height="62" rx="9" fill="#5C5C5C"/>
     <text x="310" y="55" font-size="11" font-weight="700" fill="#fff">2 · Apretá y soltá</text>
     <text x="310" y="74" font-size="14" font-weight="700" fill="#fff">RESET</text>
 
-    <path d="M 408 61 L 440 61" stroke="#898781" stroke-width="3" marker-end="url(#a1)"/>
+    <path d="M 408 61 L 440 61" stroke="#767676" stroke-width="3" marker-end="url(#a1)"/>
 
-    <rect x="450" y="30" width="140" height="62" rx="9" fill="#2a78d6"/>
+    <rect x="450" y="30" width="140" height="62" rx="9" fill="#5C5C5C"/>
     <text x="520" y="55" font-size="11" font-weight="700" fill="#fff">3 · Soltá</text>
     <text x="520" y="74" font-size="14" font-weight="700" fill="#fff">BOOT</text>
 
-    <path d="M 600 61 L 632 61" stroke="#898781" stroke-width="3" marker-end="url(#a1)"/>
-    <rect x="626" y="38" width="62" height="46" rx="8" fill="#0ca30c"/>
+    <path d="M 600 61 L 632 61" stroke="#767676" stroke-width="3" marker-end="url(#a1)"/>
+    <rect x="626" y="38" width="62" height="46" rx="8" fill="#767676"/>
     <text x="657" y="58" font-size="9" font-weight="700" fill="#fff">puerto</text>
     <text x="657" y="72" font-size="9" font-weight="700" fill="#fff">listo</text>
   </g>
-  <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#898781"/></marker></defs>
-  <text x="350" y="120" font-size="9.2" fill="#52514e" text-anchor="middle">Subí el programa y después apretá RESET para que corra.</text>
-  <text x="350" y="136" font-size="8.6" fill="#898781" text-anchor="middle">Funciona porque GPIO9 en bajo durante el reset selecciona Download Boot (ESP32-C3 Datasheet V1.0, Tabla 4).</text>
+  <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#767676"/></marker></defs>
+  <text x="350" y="120" font-size="9.2" fill="#3A3A3A" text-anchor="middle">Subí el programa y después apretá RESET para que corra.</text>
+  <text x="350" y="136" font-size="8.6" fill="#767676" text-anchor="middle">Funciona porque GPIO9 en bajo durante el reset selecciona Download Boot (ESP32-C3 Datasheet V1.0, Tabla 4).</text>
 </svg>
 </figure>
 
@@ -124,7 +124,7 @@ ADC GPIO0: 1843  (1.48 V aprox)</pre>
 <table class="t-compacta">
   <thead><tr><th style="width:30%">Síntoma</th><th style="width:35%">Causa</th><th style="width:35%">Solución</th></tr></thead>
   <tbody>
-    <tr style="background:#fff9ec"><td><b>Monitor Serie vacío pero el LED parpadea</b></td><td><span class="mono">USB CDC On Boot</span> en <i>Disabled</i></td><td><b>Ponelo en Enabled</b> y volvé a subir. Es la causa más común, lejos</td></tr>
+    <tr style="background:#E6E6E6"><td><b>Monitor Serie vacío pero el LED parpadea</b></td><td><span class="mono">USB CDC On Boot</span> en <i>Disabled</i></td><td><b>Ponelo en Enabled</b> y volvé a subir. Es la causa más común, lejos</td></tr>
     <tr><td>No aparece ningún puerto</td><td>Cable USB-C de sólo carga</td><td>Probá otro cable: muchos baratos no llevan las líneas de datos</td></tr>
     <tr><td>No aparece ningún puerto</td><td>La placa quedó en un estado raro</td><td>Modo descarga manual (sección 4)</td></tr>
     <tr><td>El puerto aparece y desaparece</td><td>Alimentación insuficiente</td><td>Puerto USB directo de la PC, no un hub sin alimentación</td></tr>

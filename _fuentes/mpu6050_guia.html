@@ -13,7 +13,7 @@
 </div>
 
 <div class="hero">
-  <div class="marca">Vasloth Store · Guía de software</div>
+  <div class="marca"><span class="vasloth">Vasloth</span> Store · Guía de software</div>
   <h1>MPU-6050 + ESP32</h1>
   <div class="sub">Cómo hacer andar el programa de ejemplo <span class="mono" style="background:rgba(255,255,255,.14);color:#fff;border-color:transparent">mpu6050_esp32.ino</span> con el módulo GY-521: conexión, librería, pasos, cómo calibrar el giróscopo y los errores que te vas a comer.</div>
 </div>
@@ -49,32 +49,32 @@
 <figure>
 <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema de conexión del GY-521 (MPU-6050) a un ESP32 por I2C">
   <!-- ESP32 -->
-  <rect x="30" y="30" width="150" height="160" rx="9" fill="#171716"/>
+  <rect x="30" y="30" width="150" height="160" rx="9" fill="#1C1C1C"/>
   <text x="105" y="52" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">ESP32</text>
-  <rect x="150" y="66"  width="46" height="19" rx="3" fill="#eb6834"/><text x="173" y="79.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">3V3</text>
-  <rect x="150" y="98"  width="46" height="19" rx="3" fill="#52514e"/><text x="173" y="111.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GND</text>
-  <rect x="150" y="130" width="46" height="19" rx="3" fill="#2a78d6"/><text x="173" y="143.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GPIO22</text>
-  <rect x="150" y="162" width="46" height="19" rx="3" fill="#2a78d6"/><text x="173" y="175.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GPIO21</text>
+  <rect x="150" y="66"  width="46" height="19" rx="3" fill="#0A0A0A"/><text x="173" y="79.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">3V3</text>
+  <rect x="150" y="98"  width="46" height="19" rx="3" fill="#3A3A3A"/><text x="173" y="111.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GND</text>
+  <rect x="150" y="130" width="46" height="19" rx="3" fill="#5C5C5C"/><text x="173" y="143.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GPIO22</text>
+  <rect x="150" y="162" width="46" height="19" rx="3" fill="#5C5C5C"/><text x="173" y="175.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GPIO21</text>
 
   <!-- GY-521 -->
-  <rect x="530" y="30" width="140" height="160" rx="9" fill="#1b2a52"/>
+  <rect x="530" y="30" width="140" height="160" rx="9" fill="#1C1C1C"/>
   <text x="600" y="52" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">GY-521</text>
-  <rect x="514" y="66"  width="46" height="19" rx="3" fill="#eb6834"/><text x="537" y="79.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">VCC</text>
-  <rect x="514" y="98"  width="46" height="19" rx="3" fill="#52514e"/><text x="537" y="111.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GND</text>
-  <rect x="514" y="130" width="46" height="19" rx="3" fill="#2a78d6"/><text x="537" y="143.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">SCL</text>
-  <rect x="514" y="162" width="46" height="19" rx="3" fill="#2a78d6"/><text x="537" y="175.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">SDA</text>
+  <rect x="514" y="66"  width="46" height="19" rx="3" fill="#0A0A0A"/><text x="537" y="79.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">VCC</text>
+  <rect x="514" y="98"  width="46" height="19" rx="3" fill="#3A3A3A"/><text x="537" y="111.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">GND</text>
+  <rect x="514" y="130" width="46" height="19" rx="3" fill="#5C5C5C"/><text x="537" y="143.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">SCL</text>
+  <rect x="514" y="162" width="46" height="19" rx="3" fill="#5C5C5C"/><text x="537" y="175.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">SDA</text>
 
   <!-- cables -->
-  <line x1="196" y1="75.5"  x2="514" y2="75.5"  stroke="#eb6834" stroke-width="3.5"/>
-  <line x1="196" y1="107.5" x2="514" y2="107.5" stroke="#898781" stroke-width="3.5"/>
-  <line x1="196" y1="139.5" x2="514" y2="139.5" stroke="#2a78d6" stroke-width="3.5"/>
-  <line x1="196" y1="171.5" x2="514" y2="171.5" stroke="#2a78d6" stroke-width="3.5"/>
+  <line x1="196" y1="75.5"  x2="514" y2="75.5"  stroke="#0A0A0A" stroke-width="3.5"/>
+  <line x1="196" y1="107.5" x2="514" y2="107.5" stroke="#767676" stroke-width="3.5"/>
+  <line x1="196" y1="139.5" x2="514" y2="139.5" stroke="#5C5C5C" stroke-width="3.5"/>
+  <line x1="196" y1="171.5" x2="514" y2="171.5" stroke="#5C5C5C" stroke-width="3.5"/>
 
-  <text x="355" y="69"  font-size="8.4" fill="#b8471c" font-weight="600" text-anchor="middle">3,3 V con ESP32</text>
-  <text x="355" y="133" font-size="8.4" fill="#1a5aa8" font-weight="600" text-anchor="middle">reloj</text>
-  <text x="355" y="165" font-size="8.4" fill="#1a5aa8" font-weight="600" text-anchor="middle">datos</text>
+  <text x="355" y="69"  font-size="8.4" fill="#0A0A0A" font-weight="600" text-anchor="middle">3,3 V con ESP32</text>
+  <text x="355" y="133" font-size="8.4" fill="#3A3A3A" font-weight="600" text-anchor="middle">reloj</text>
+  <text x="355" y="165" font-size="8.4" fill="#3A3A3A" font-weight="600" text-anchor="middle">datos</text>
 
-  <text x="350" y="212" font-size="8.8" fill="#52514e" text-anchor="middle">Cuatro cables. AD0 e INT se dejan sin conectar salvo que uses dos sensores o la interrupción.</text>
+  <text x="350" y="212" font-size="8.8" fill="#3A3A3A" text-anchor="middle">Cuatro cables. AD0 e INT se dejan sin conectar salvo que uses dos sensores o la interrupción.</text>
 </svg>
 </figure>
 
@@ -85,7 +85,7 @@
 
 <h2><span class="n">2</span> Librería</h2>
 
-<div class="card" style="border-left:4px solid #2a78d6">
+<div class="card" style="border-left:4px solid #5C5C5C">
   <div class="k">Adafruit MPU6050</div>
   <p><b>Arduino IDE:</b> <span class="mono">Programa → Incluir librería → Administrar bibliotecas…</span>, buscá <b>Adafruit MPU6050</b> e instalá. Cuando pregunte por las dependencias, aceptá instalar también <b>Adafruit Unified Sensor</b> y <b>Adafruit BusIO</b> (las usa para funcionar).<br>
   <b>PlatformIO:</b> <span class="mono">lib_deps = adafruit/Adafruit MPU6050</span></p>
@@ -107,20 +107,20 @@
 </table>
 
 <h3>Salida esperada</h3>
-<pre class="mono" style="background:#171716;color:#e1e0d9;padding:11px 13px;border-radius:8px;font-size:9.4px;margin:6px 0;line-height:1.5">MPU6050 listo.
+<pre class="mono" style="background:#1C1C1C;color:#E6E6E6;padding:11px 13px;border-radius:8px;font-size:9.4px;margin:6px 0;line-height:1.5">MPU6050 listo.
 Calibrando giroscopo, dejalo quieto...  ok
 Accel [m/s2]  X: 0.12  Y: -0.05  Z: 9.79    Giro [deg/s]  X: 0.3  Y: -0.1  Z: 0.0    Temp: 27.4 C
 Accel [m/s2]  X: 0.11  Y: -0.04  Z: 9.80    Giro [deg/s]  X: 0.2  Y: 0.0   Z: -0.1   Temp: 27.4 C</pre>
-<p style="font-size:9px;color:#52514e">Con el sensor apoyado y quieto, el eje Z del acelerómetro marca <b>≈ 9,8 m/s²</b> (la gravedad) y el giróscopo marca <b>≈ 0</b> en los tres ejes. Si es así, anda perfecto.</p>
+<p style="font-size:9px;color:#3A3A3A">Con el sensor apoyado y quieto, el eje Z del acelerómetro marca <b>≈ 9,8 m/s²</b> (la gravedad) y el giróscopo marca <b>≈ 0</b> en los tres ejes. Si es así, anda perfecto.</p>
 
 <h3>Cambiar las escalas</h3>
 <p>En <span class="mono">setup()</span> podés ampliar el rango si tu aplicación tiene golpes o giros rápidos:</p>
 <table class="t-compacta">
   <thead><tr><th style="width:56%">Línea</th><th style="width:44%">Qué hace</th></tr></thead>
   <tbody>
-    <tr style="background:#f1faf1"><td class="mono">setAccelerometerRange(MPU6050_RANGE_2_G)</td><td>±2 g — inclinación (por defecto)</td></tr>
+    <tr style="background:#E6E6E6"><td class="mono">setAccelerometerRange(MPU6050_RANGE_2_G)</td><td>±2 g — inclinación (por defecto)</td></tr>
     <tr><td class="mono">setAccelerometerRange(MPU6050_RANGE_8_G)</td><td>±8 g — golpes, vibración</td></tr>
-    <tr style="background:#f1faf1"><td class="mono">setGyroRange(MPU6050_RANGE_250_DEG)</td><td>±250 °/s — por defecto</td></tr>
+    <tr style="background:#E6E6E6"><td class="mono">setGyroRange(MPU6050_RANGE_250_DEG)</td><td>±250 °/s — por defecto</td></tr>
     <tr><td class="mono">setGyroRange(MPU6050_RANGE_1000_DEG)</td><td>±1000 °/s — giros rápidos (drones)</td></tr>
     <tr><td class="mono">setFilterBandwidth(MPU6050_BAND_21_HZ)</td><td>Filtro pasabajos: menos ruido, más retardo</td></tr>
   </tbody>
@@ -136,9 +136,9 @@ Accel [m/s2]  X: 0.11  Y: -0.04  Z: 9.80    Giro [deg/s]  X: 0.2  Y: 0.0   Z: -0
 
 <h3>Acelerómetro → ángulo de inclinación</h3>
 <p>Con el acelerómetro solo ya podés sacar inclinación (pitch y roll) con trigonometría, sin deriva pero con ruido:</p>
-<pre class="mono" style="background:#171716;color:#e1e0d9;padding:11px 13px;border-radius:8px;font-size:9.2px;margin:6px 0;line-height:1.5">pitch = atan2(ax, sqrt(ay*ay + az*az)) * 180/PI;
+<pre class="mono" style="background:#1C1C1C;color:#E6E6E6;padding:11px 13px;border-radius:8px;font-size:9.2px;margin:6px 0;line-height:1.5">pitch = atan2(ax, sqrt(ay*ay + az*az)) * 180/PI;
 roll  = atan2(ay, az) * 180/PI;</pre>
-<p style="font-size:9px;color:#52514e">En el ejemplo están comentadas: descomentalas para ver el ángulo en vez de la aceleración cruda.</p>
+<p style="font-size:9px;color:#3A3A3A">En el ejemplo están comentadas: descomentalas para ver el ángulo en vez de la aceleración cruda.</p>
 
 <h2><span class="n">5</span> Errores comunes</h2>
 
@@ -150,11 +150,11 @@ roll  = atan2(ay, az) * 180/PI;</pre>
     <tr><td>Pines I²C mal en el C3</td><td>Usá 5 y 6, no 8 y 9</td></tr>
     <tr><td>El escáner muestra <span class="mono">0x68</span></td><td>No es un error</td><td>Es la dirección por defecto. Está todo bien</td></tr>
     <tr><td>WHO_AM_I ≠ 0x68</td><td>No es un 6050 (clon) o mal conectado</td><td>Revisá chip y cableado; algunos clones responden distinto</td></tr>
-    <tr style="background:#fff9ec"><td><b>El ángulo del giróscopo se corre</b></td><td>Deriva: es inherente al giróscopo</td><td>Calibrá en reposo (lo hace el ejemplo) y fusionalo con el acelerómetro</td></tr>
+    <tr style="background:#E6E6E6"><td><b>El ángulo del giróscopo se corre</b></td><td>Deriva: es inherente al giróscopo</td><td>Calibrá en reposo (lo hace el ejemplo) y fusionalo con el acelerómetro</td></tr>
     <tr><td>En reposo no marca cero</td><td>No calibró, o lo moviste mientras calibraba</td><td>Reiniciá y dejalo <b>quieto y apoyado</b> los primeros 2 s</td></tr>
     <tr><td>El eje Z marca ~9,8 quieto</td><td>No es un error</td><td>Es la gravedad (1 g ≈ 9,8 m/s²). Correcto</td></tr>
     <tr><td>Valores muy ruidosos</td><td>Vibración o montaje flojo</td><td>Fijalo firme y bajá el ancho de banda con <span class="mono">setFilterBandwidth()</span></td></tr>
-    <tr style="background:#fdf2f2"><td><b>Se cuelga con Arduino UNO</b></td><td>5 V en las líneas I²C del chip</td><td>Alimentá con 3,3 V o usá adaptador de niveles</td></tr>
+    <tr style="background:#E6E6E6"><td><b>Se cuelga con Arduino UNO</b></td><td>5 V en las líneas I²C del chip</td><td>Alimentá con 3,3 V o usá adaptador de niveles</td></tr>
     <tr><td>Dos sensores, lee siempre el mismo</td><td>Los dos en 0x68</td><td>Llevá AD0 de uno a VCC (pasa a 0x69) y cambiá la dirección en el código</td></tr>
     <tr><td>Error al compilar: falta <span class="mono">Adafruit_Sensor.h</span></td><td>Faltan las dependencias</td><td>Instalá <b>Adafruit Unified Sensor</b> y <b>Adafruit BusIO</b></td></tr>
   </tbody>

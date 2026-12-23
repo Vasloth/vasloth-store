@@ -13,7 +13,7 @@
 </div>
 
 <div class="hero">
-  <div class="marca">Vasloth Store · Ficha técnica</div>
+  <div class="marca"><span class="vasloth">Vasloth</span> Store · Ficha técnica</div>
   <h1>VL53L0X</h1>
   <div class="sub">Sensor que mide distancia cronometrando cuánto tarda un pulso de láser infrarrojo en ir, rebotar y volver. A diferencia de un infrarrojo común, la lectura <b>no depende del color del objeto</b>; a diferencia del ultrasónico, el haz es angosto y no lo molesta el ruido. Este módulo es el chip en una placa mínima de <b>4 pines, con comunicación I²C</b>.</div>
   <div class="chips">
@@ -59,17 +59,17 @@
 <figure>
 <svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pinout del módulo VL53L0X de 4 pines: VIN, GND, SCL y SDA">
   <!-- placa -->
-  <rect x="220" y="30" width="260" height="120" rx="10" fill="#3d2a1f"/>
-  <rect x="316" y="52" width="68" height="60" rx="6" fill="#0b0b0b"/>
-  <rect x="330" y="66" width="18" height="18" rx="2" fill="#1a1a1a" stroke="#444" stroke-width="1"/>
-  <rect x="352" y="66" width="18" height="18" rx="2" fill="#1a1a1a" stroke="#444" stroke-width="1"/>
-  <text x="350" y="104" font-size="7.6" fill="#c3c2b7" text-anchor="middle">VL53L0X</text>
-  <text x="250" y="62" font-size="7.2" fill="#a8896f">LDO</text>
-  <rect x="244" y="66" width="22" height="14" rx="2" fill="#111"/>
-  <text x="440" y="80" font-size="8.6" fill="#a8896f" text-anchor="middle">I²C</text>
+  <rect x="220" y="30" width="260" height="120" rx="10" fill="#1C1C1C"/>
+  <rect x="316" y="52" width="68" height="60" rx="6" fill="#0A0A0A"/>
+  <rect x="330" y="66" width="18" height="18" rx="2" fill="#1C1C1C" stroke="#3A3A3A" stroke-width="1"/>
+  <rect x="352" y="66" width="18" height="18" rx="2" fill="#1C1C1C" stroke="#3A3A3A" stroke-width="1"/>
+  <text x="350" y="104" font-size="7.6" fill="#B5B5B5" text-anchor="middle">VL53L0X</text>
+  <text x="250" y="62" font-size="7.2" fill="#949494">LDO</text>
+  <rect x="244" y="66" width="22" height="14" rx="2" fill="#1C1C1C"/>
+  <text x="440" y="80" font-size="8.6" fill="#949494" text-anchor="middle">I²C</text>
 
   <!-- pines -->
-  <g fill="#c9a227">
+  <g fill="#949494">
     <rect x="262" y="150" width="12" height="14"/>
     <rect x="318" y="150" width="12" height="14"/>
     <rect x="374" y="150" width="12" height="14"/>
@@ -78,12 +78,12 @@
 
   <!-- etiquetas -->
   <g font-size="10.5" font-weight="700" text-anchor="middle">
-    <rect x="236" y="172" width="64" height="24" rx="4" fill="#eb6834"/><text x="268" y="189" fill="#fff">VIN</text>
-    <rect x="292" y="172" width="64" height="24" rx="4" fill="#52514e"/><text x="324" y="189" fill="#fff">GND</text>
-    <rect x="348" y="172" width="64" height="24" rx="4" fill="#2a78d6"/><text x="380" y="189" fill="#fff">SCL</text>
-    <rect x="404" y="172" width="64" height="24" rx="4" fill="#2a78d6"/><text x="436" y="189" fill="#fff">SDA</text>
+    <rect x="236" y="172" width="64" height="24" rx="4" fill="#0A0A0A"/><text x="268" y="189" fill="#fff">VIN</text>
+    <rect x="292" y="172" width="64" height="24" rx="4" fill="#3A3A3A"/><text x="324" y="189" fill="#fff">GND</text>
+    <rect x="348" y="172" width="64" height="24" rx="4" fill="#5C5C5C"/><text x="380" y="189" fill="#fff">SCL</text>
+    <rect x="404" y="172" width="64" height="24" rx="4" fill="#5C5C5C"/><text x="436" y="189" fill="#fff">SDA</text>
   </g>
-  <g font-size="8.4" fill="#52514e" text-anchor="middle">
+  <g font-size="8.4" fill="#3A3A3A" text-anchor="middle">
     <text x="268" y="212">alimentación</text>
     <text x="324" y="212">masa</text>
     <text x="380" y="212">reloj I²C</text>
@@ -91,9 +91,9 @@
   </g>
 
   <!-- leyenda -->
-  <text x="350" y="240" font-size="8.8" fill="#898781" text-anchor="middle">El orden de los pines puede variar según el fabricante: guiate siempre por la serigrafía de la placa.</text>
+  <text x="350" y="240" font-size="8.8" fill="#767676" text-anchor="middle">El orden de los pines puede variar según el fabricante: guiate siempre por la serigrafía de la placa.</text>
 </svg>
-<figcaption>Cuatro pines y nada más. <b>No hay pin XSHUT ni GPIO1</b> en esta variante, lo que tiene una consecuencia práctica: no podés cambiarle la dirección I²C por software al arrancar, así que para usar varios en el mismo bus necesitás un multiplexor (ver sección 7). <span style="color:#52514e">(Fuente de las funciones de pin: ST VL53L0X Datasheet DocID029104 Rev 2, Tabla 2)</span></figcaption>
+<figcaption>Cuatro pines y nada más. <b>No hay pin XSHUT ni GPIO1</b> en esta variante, lo que tiene una consecuencia práctica: no podés cambiarle la dirección I²C por software al arrancar, así que para usar varios en el mismo bus necesitás un multiplexor (ver sección 7). <span style="color:#3A3A3A">(Fuente de las funciones de pin: ST VL53L0X Datasheet DocID029104 Rev 2, Tabla 2)</span></figcaption>
 </figure>
 
 <table class="t-compacta">
@@ -118,13 +118,13 @@
 <table class="t-compacta">
   <thead><tr><th style="width:20%">Perfil</th><th style="width:18%">Tiempo</th><th style="width:30%">Rendimiento típico</th><th style="width:32%">Para qué</th></tr></thead>
   <tbody>
-    <tr style="background:#f1faf1"><td><b>Default</b></td><td class="num">30 ms</td><td class="num">1,2 m</td><td>Uso general</td></tr>
+    <tr style="background:#E6E6E6"><td><b>Default</b></td><td class="num">30 ms</td><td class="num">1,2 m</td><td>Uso general</td></tr>
     <tr><td><b>High accuracy</b></td><td class="num">200 ms</td><td class="num">1,2 m · &lt; ±3 %</td><td>Medición precisa</td></tr>
     <tr><td><b>Long range</b></td><td class="num">33 ms</td><td class="num">2 m</td><td>Alcance largo, <b>sólo a oscuras</b></td></tr>
     <tr><td><b>High speed</b></td><td class="num">20 ms</td><td class="num">1,2 m · ±5 %</td><td>Velocidad, cuando la precisión no importa</td></tr>
   </tbody>
 </table>
-<p style="font-size:8.6px;color:#898781;margin-top:-4px">Fuente: ST VL53L0X Datasheet Rev 2, Tabla 13 «Range profiles».</p>
+<p style="font-size:8.6px;color:#767676;margin-top:-4px">Fuente: ST VL53L0X Datasheet Rev 2, Tabla 13 «Range profiles».</p>
 
 <h2><span class="n">3</span> Cuánto mide de verdad</h2>
 
@@ -132,40 +132,40 @@
 
 <figure>
 <svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Alcance típico del VL53L0X según reflectancia del objetivo y luz ambiente">
-  <rect x="440" y="14" width="12" height="12" rx="2" fill="#2a78d6"/>
-  <text x="458" y="24" font-size="9.2" fill="#0b0b0b">Interior (sin infrarrojo)</text>
-  <rect x="580" y="14" width="12" height="12" rx="2" fill="#eb6834"/>
-  <text x="598" y="24" font-size="9.2" fill="#0b0b0b">Exterior nublado</text>
+  <rect x="440" y="14" width="12" height="12" rx="2" fill="#5C5C5C"/>
+  <text x="458" y="24" font-size="9.2" fill="#0A0A0A">Interior (sin infrarrojo)</text>
+  <rect x="580" y="14" width="12" height="12" rx="2" fill="#0A0A0A"/>
+  <text x="598" y="24" font-size="9.2" fill="#0A0A0A">Exterior nublado</text>
 
-  <line x1="150" y1="46" x2="150" y2="212" stroke="#c3c2b7" stroke-width="1.5"/>
-  <g stroke="#e1e0d9" stroke-width="1">
+  <line x1="150" y1="46" x2="150" y2="212" stroke="#B5B5B5" stroke-width="1.5"/>
+  <g stroke="#E6E6E6" stroke-width="1">
     <line x1="266" y1="46" x2="266" y2="212"/><line x1="382" y1="46" x2="382" y2="212"/>
     <line x1="498" y1="46" x2="498" y2="212"/><line x1="614" y1="46" x2="614" y2="212"/>
   </g>
-  <g font-size="8.4" fill="#898781" text-anchor="middle">
+  <g font-size="8.4" fill="#767676" text-anchor="middle">
     <text x="150" y="226">0</text><text x="266" y="226">50</text><text x="382" y="226">100</text>
     <text x="498" y="226">150</text><text x="614" y="226">200</text>
   </g>
-  <text x="400" y="242" font-size="9" fill="#52514e" text-anchor="middle" font-weight="600">centímetros</text>
+  <text x="400" y="242" font-size="9" fill="#3A3A3A" text-anchor="middle" font-weight="600">centímetros</text>
 
-  <text x="140" y="72" font-size="9.6" font-weight="700" fill="#0b0b0b" text-anchor="end">Blanco</text>
-  <text x="140" y="84" font-size="8.4" fill="#898781" text-anchor="end">88 % reflect.</text>
-  <rect x="150" y="58" width="464" height="20" rx="4" fill="#2a78d6"/>
+  <text x="140" y="72" font-size="9.6" font-weight="700" fill="#0A0A0A" text-anchor="end">Blanco</text>
+  <text x="140" y="84" font-size="8.4" fill="#767676" text-anchor="end">88 % reflect.</text>
+  <rect x="150" y="58" width="464" height="20" rx="4" fill="#5C5C5C"/>
   <text x="606" y="72" font-size="9.4" font-weight="700" fill="#fff" text-anchor="end">200 cm+</text>
-  <rect x="150" y="82" width="185" height="20" rx="4" fill="#eb6834"/>
+  <rect x="150" y="82" width="185" height="20" rx="4" fill="#0A0A0A"/>
   <text x="327" y="96" font-size="9.4" font-weight="700" fill="#fff" text-anchor="end">80 cm</text>
 
-  <text x="140" y="140" font-size="9.6" font-weight="700" fill="#0b0b0b" text-anchor="end">Gris</text>
-  <text x="140" y="152" font-size="8.4" fill="#898781" text-anchor="end">17 % reflect.</text>
-  <rect x="150" y="126" width="185" height="20" rx="4" fill="#2a78d6"/>
+  <text x="140" y="140" font-size="9.6" font-weight="700" fill="#0A0A0A" text-anchor="end">Gris</text>
+  <text x="140" y="152" font-size="8.4" fill="#767676" text-anchor="end">17 % reflect.</text>
+  <rect x="150" y="126" width="185" height="20" rx="4" fill="#5C5C5C"/>
   <text x="327" y="140" font-size="9.4" font-weight="700" fill="#fff" text-anchor="end">80 cm</text>
-  <rect x="150" y="150" width="116" height="20" rx="4" fill="#eb6834"/>
+  <rect x="150" y="150" width="116" height="20" rx="4" fill="#0A0A0A"/>
   <text x="258" y="164" font-size="9.4" font-weight="700" fill="#fff" text-anchor="end">50 cm</text>
 
-  <rect x="150" y="182" width="464" height="24" rx="5" fill="#fff9ec" stroke="#fab219" stroke-width="1"/>
-  <text x="160" y="197" font-size="8.8" fill="#8a6d00"><tspan font-weight="700">El sol es el enemigo:</tspan> tiene mucho infrarrojo en 940 nm y satura el detector.</text>
+  <rect x="150" y="182" width="464" height="24" rx="5" fill="#E6E6E6" stroke="#D2D2D2" stroke-width="1"/>
+  <text x="160" y="197" font-size="8.8" fill="#3A3A3A"><tspan font-weight="700">El sol es el enemigo:</tspan> tiene mucho infrarrojo en 940 nm y satura el detector.</text>
 </svg>
-<figcaption>Valores <b>típicos</b> con 33 ms de presupuesto. Los mínimos garantizados son más bajos: 120 cm para blanco en interior, 40 cm para gris en exterior. <span style="color:#52514e">(Fuente: ST VL53L0X Datasheet Rev 2, Tabla 11)</span></figcaption>
+<figcaption>Valores <b>típicos</b> con 33 ms de presupuesto. Los mínimos garantizados son más bajos: 120 cm para blanco en interior, 40 cm para gris en exterior. <span style="color:#3A3A3A">(Fuente: ST VL53L0X Datasheet Rev 2, Tabla 11)</span></figcaption>
 </figure>
 
 <h3>Precisión</h3>
@@ -176,7 +176,7 @@
     <tr><td><b>Gris 17 %</b></td><td>7 % a 70 cm (33 ms) · 6 % (66 ms)</td><td>12 % a 40 cm (33 ms) · 9 % (66 ms)</td></tr>
   </tbody>
 </table>
-<p style="font-size:8.6px;color:#898781;margin-top:-4px">Desviación estándar. Fuente: ST VL53L0X Datasheet Rev 2, Tabla 12.</p>
+<p style="font-size:8.6px;color:#767676;margin-top:-4px">Desviación estándar. Fuente: ST VL53L0X Datasheet Rev 2, Tabla 12.</p>
 
 <h2 class="salto" id="s4"><span class="n">4</span> Especificaciones del chip</h2>
 
@@ -246,8 +246,8 @@
   <tbody>
     <tr><td>No se detecta el sensor</td><td>Alimentación, o SDA y SCL cruzados.</td><td>Medí 3,3 V entre VIN y GND. Dalos vuelta.</td></tr>
     <tr><td>El escáner muestra <span class="mono">0x29</span></td><td>No es un error.</td><td><span class="mono">0x52</span> es de 8 bits, <span class="mono">0x29</span> de 7. Es el mismo sensor.</td></tr>
-    <tr style="background:#fff9ec"><td><b>No mide nada, recién sacado de la bolsa</b></td><td>Si el módulo trae una <b>película protectora</b> sobre la ventana del sensor, sigue puesta.</td><td>Sacala con la uña. No todos los lotes la traen, pero si está, es fácil no verla.</td></tr>
-    <tr style="background:#fdf2f2"><td><b>«Fuera de rango» al aire libre</b></td><td><b>Luz solar.</b> El sol satura el detector a 940 nm.</td><td>Es física, no software. En exterior el alcance cae a 40–80 cm.</td></tr>
+    <tr style="background:#E6E6E6"><td><b>No mide nada, recién sacado de la bolsa</b></td><td>Si el módulo trae una <b>película protectora</b> sobre la ventana del sensor, sigue puesta.</td><td>Sacala con la uña. No todos los lotes la traen, pero si está, es fácil no verla.</td></tr>
+    <tr style="background:#E6E6E6"><td><b>«Fuera de rango» al aire libre</b></td><td><b>Luz solar.</b> El sol satura el detector a 940 nm.</td><td>Es física, no software. En exterior el alcance cae a 40–80 cm.</td></tr>
     <tr><td>Mide menos de lo esperado</td><td>El objetivo es oscuro.</td><td>Un gris al 17 % da 80 cm donde uno blanco da más de 2 m.</td></tr>
     <tr><td>Lecturas erráticas</td><td>Objetivo transparente, especular o muy inclinado.</td><td>Vidrio, agua, espejos y metal pulido devuelven mal el pulso.</td></tr>
     <tr><td>Lecturas erráticas</td><td>Fuente floja: el sensor pide picos de 40 mA.</td><td>Cables cortos y fuente que dé de sobra.</td></tr>

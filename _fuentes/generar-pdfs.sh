@@ -23,6 +23,7 @@ CHROME="/c/Program Files/Google/Chrome/Application/chrome.exe"
 
 T="$(mktemp -d)"
 cp "$SRC"/*.html "$SRC"/estilo.css "$T/"
+cp -r "$SRC"/tipografia "$T/"        # la tipografia de marca viaja con el CSS
 TW="$(cygpath -m "$T" 2>/dev/null || echo "$T")"
 
 for f in ds18b20_ficha c3_ficha ch340c_ficha vl53l0x_ficha mpu6050_ficha st7735_ficha bh1750_ficha aht20bmp280_ficha \

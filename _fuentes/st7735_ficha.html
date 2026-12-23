@@ -13,7 +13,7 @@
 </div>
 
 <div class="hero">
-  <div class="marca">Vasloth Store · Ficha técnica</div>
+  <div class="marca"><span class="vasloth">Vasloth</span> Store · Ficha técnica</div>
   <h1>Display TFT ST7735 · 0,96"</h1>
   <div class="sub">Pantalla color de <b>80 × 160 píxeles</b> en 0,96 pulgadas, tecnología <b>IPS</b> (se ve bien desde cualquier ángulo) y controlador <b>ST7735S</b>. Se maneja por <b>SPI</b> con cualquier microcontrolador. Es la pantallita chica y nítida que se usa para mostrar datos, menúes o gráficos en proyectos.</div>
   <div class="chips">
@@ -58,13 +58,13 @@
 <figure>
 <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pinout del modulo TFT ST7735 de 0.96 pulgadas: GND, VCC, SCL, SDA, RES, DC, CS, BLK">
   <!-- pantalla -->
-  <rect x="250" y="24" width="200" height="130" rx="8" fill="#0b0b0b" stroke="#333" stroke-width="2"/>
-  <rect x="268" y="40" width="164" height="98" rx="3" fill="#122"/>
-  <text x="350" y="94" font-size="9" fill="#2a78d6" text-anchor="middle">IPS 80×160</text>
-  <text x="350" y="16" font-size="7.6" fill="#898781" text-anchor="middle">0,96"</text>
+  <rect x="250" y="24" width="200" height="130" rx="8" fill="#0A0A0A" stroke="#3A3A3A" stroke-width="2"/>
+  <rect x="268" y="40" width="164" height="98" rx="3" fill="#1C1C1C"/>
+  <text x="350" y="94" font-size="9" fill="#5C5C5C" text-anchor="middle">IPS 80×160</text>
+  <text x="350" y="16" font-size="7.6" fill="#767676" text-anchor="middle">0,96"</text>
 
   <!-- tira de pines (8) -->
-  <g fill="#c9a227">
+  <g fill="#949494">
     <rect x="258" y="158" width="10" height="12"/>
     <rect x="285" y="158" width="10" height="12"/>
     <rect x="312" y="158" width="10" height="12"/>
@@ -76,18 +76,18 @@
   </g>
 
   <g font-size="8.4" font-weight="700" text-anchor="middle">
-    <rect x="243" y="176" width="40" height="20" rx="4" fill="#52514e"/><text x="263" y="190" fill="#fff">GND</text>
-    <rect x="270" y="200" width="40" height="20" rx="4" fill="#eb6834"/><text x="290" y="214" fill="#fff">VCC</text>
-    <rect x="297" y="224" width="40" height="20" rx="4" fill="#2a78d6"/><text x="317" y="238" fill="#fff">SCL</text>
-    <rect x="324" y="248" width="40" height="20" rx="4" fill="#2a78d6"/><text x="344" y="262" fill="#fff">SDA</text>
-    <rect x="364" y="176" width="40" height="20" rx="4" fill="#1baf7a"/><text x="384" y="190" fill="#fff">RES</text>
-    <rect x="391" y="200" width="40" height="20" rx="4" fill="#1baf7a"/><text x="411" y="214" fill="#fff">DC</text>
-    <rect x="418" y="224" width="40" height="20" rx="4" fill="#9b59b6"/><text x="438" y="238" fill="#fff">CS</text>
-    <rect x="445" y="248" width="40" height="20" rx="4" fill="#fab219"/><text x="465" y="262" fill="#0b0b0b">BLK</text>
+    <rect x="243" y="176" width="40" height="20" rx="4" fill="#3A3A3A"/><text x="263" y="190" fill="#fff">GND</text>
+    <rect x="270" y="200" width="40" height="20" rx="4" fill="#0A0A0A"/><text x="290" y="214" fill="#fff">VCC</text>
+    <rect x="297" y="224" width="40" height="20" rx="4" fill="#5C5C5C"/><text x="317" y="238" fill="#fff">SCL</text>
+    <rect x="324" y="248" width="40" height="20" rx="4" fill="#5C5C5C"/><text x="344" y="262" fill="#fff">SDA</text>
+    <rect x="364" y="176" width="40" height="20" rx="4" fill="#767676"/><text x="384" y="190" fill="#fff">RES</text>
+    <rect x="391" y="200" width="40" height="20" rx="4" fill="#767676"/><text x="411" y="214" fill="#fff">DC</text>
+    <rect x="418" y="224" width="40" height="20" rx="4" fill="#767676"/><text x="438" y="238" fill="#fff">CS</text>
+    <rect x="445" y="248" width="40" height="20" rx="4" fill="#D2D2D2"/><text x="465" y="262" fill="#0A0A0A">BLK</text>
   </g>
 
   <!-- lineas guia -->
-  <g stroke="#c3c2b7" stroke-width="0.8">
+  <g stroke="#B5B5B5" stroke-width="0.8">
     <line x1="263" y1="170" x2="263" y2="176"/>
     <line x1="290" y1="170" x2="290" y2="200"/>
     <line x1="317" y1="170" x2="317" y2="224"/>
@@ -98,9 +98,9 @@
     <line x1="452" y1="170" x2="465" y2="248"/>
   </g>
 
-  <text x="350" y="288" font-size="8.6" fill="#b8471c" text-anchor="middle">El rótulo de los pines varía mucho entre fabricantes. Guiate SIEMPRE por la serigrafía de tu placa.</text>
+  <text x="350" y="288" font-size="8.6" fill="#0A0A0A" text-anchor="middle">El rótulo de los pines varía mucho entre fabricantes. Guiate SIEMPRE por la serigrafía de tu placa.</text>
 </svg>
-<figcaption>Los nombres cambian según el vendedor: <b>SCL</b> puede decir <span class="mono">SCK</span> o <span class="mono">CLK</span>; <b>SDA</b> puede decir <span class="mono">MOSI</span> o <span class="mono">DIN</span>; <b>DC</b> puede decir <span class="mono">A0</span> o <span class="mono">RS</span>; <b>RES</b> puede decir <span class="mono">RST</span>; <b>BLK</b> puede decir <span class="mono">LED</span> o <span class="mono">BL</span> (retroiluminación). <span style="color:#52514e">(Funciones de pin según la interfaz SPI del ST7735S: Sitronix ST7735S Datasheet, §6.)</span></figcaption>
+<figcaption>Los nombres cambian según el vendedor: <b>SCL</b> puede decir <span class="mono">SCK</span> o <span class="mono">CLK</span>; <b>SDA</b> puede decir <span class="mono">MOSI</span> o <span class="mono">DIN</span>; <b>DC</b> puede decir <span class="mono">A0</span> o <span class="mono">RS</span>; <b>RES</b> puede decir <span class="mono">RST</span>; <b>BLK</b> puede decir <span class="mono">LED</span> o <span class="mono">BL</span> (retroiluminación). <span style="color:#3A3A3A">(Funciones de pin según la interfaz SPI del ST7735S: Sitronix ST7735S Datasheet, §6.)</span></figcaption>
 </figure>
 
 <table class="t-compacta">
@@ -112,7 +112,7 @@
     <tr><td><span class="tag i2c">SDA</span></td><td class="mono">MOSI · DIN</td><td>Datos SPI (del micro a la pantalla).</td></tr>
     <tr><td><span class="tag si">RES</span></td><td class="mono">RST</td><td>Reset. Se conecta a un GPIO (o a un pin de reset).</td></tr>
     <tr><td><span class="tag si">DC</span></td><td class="mono">A0 · RS</td><td>Data/Command: le dice a la pantalla si lo que llega es un dato o una orden. A un GPIO.</td></tr>
-    <tr><td><span class="tag" style="background:#efe3f6;color:#6b2a8a">CS</span></td><td class="mono">—</td><td>Chip Select. A un GPIO. Permite compartir el bus SPI con otros dispositivos.</td></tr>
+    <tr><td><span class="tag" style="background:#E6E6E6;color:#3A3A3A">CS</span></td><td class="mono">—</td><td>Chip Select. A un GPIO. Permite compartir el bus SPI con otros dispositivos.</td></tr>
     <tr><td><span class="tag ojo">BLK</span></td><td class="mono">LED · BL</td><td>Retroiluminación. A 3,3 V queda encendida; a un GPIO (PWM) regulás el brillo. Si la dejás sin conectar, la pantalla no ilumina.</td></tr>
   </tbody>
 </table>
@@ -166,12 +166,12 @@
 <table class="t-compacta">
   <thead><tr><th style="width:30%">Lo que ves</th><th style="width:34%">Qué está pasando</th><th style="width:36%">Cómo se arregla</th></tr></thead>
   <tbody>
-    <tr style="background:#fdf2f2"><td><b>Imagen corrida, con franja de basura en el borde</b></td><td>Inicializador equivocado: no aplicó el offset del panel 80×160.</td><td>Usá <span class="mono">initR(INITR_MINI160x80)</span> (Adafruit) o el driver/offset del 0,96" en TFT_eSPI.</td></tr>
-    <tr style="background:#fff9ec"><td><b>Los colores están invertidos (negro = blanco)</b></td><td>Este panel suele venir con la inversión al revés de lo que asume la librería.</td><td><span class="mono">invertDisplay(true)</span> (o <span class="mono">false</span>, probá los dos). Depende del lote.</td></tr>
+    <tr style="background:#E6E6E6"><td><b>Imagen corrida, con franja de basura en el borde</b></td><td>Inicializador equivocado: no aplicó el offset del panel 80×160.</td><td>Usá <span class="mono">initR(INITR_MINI160x80)</span> (Adafruit) o el driver/offset del 0,96" en TFT_eSPI.</td></tr>
+    <tr style="background:#E6E6E6"><td><b>Los colores están invertidos (negro = blanco)</b></td><td>Este panel suele venir con la inversión al revés de lo que asume la librería.</td><td><span class="mono">invertDisplay(true)</span> (o <span class="mono">false</span>, probá los dos). Depende del lote.</td></tr>
     <tr><td>Rojo y azul cambiados</td><td>Orden de color RGB vs BGR distinto.</td><td>Usá <span class="mono">INITR_MINI160x80_PLUGIN</span>, o en TFT_eSPI activá <span class="mono">TFT_RGB_ORDER</span>.</td></tr>
     <tr><td>Pantalla totalmente blanca</td><td>Falta el reset, o DC/RES mal conectados.</td><td>Conectá RES y DC a GPIO reales y pasalos bien en el constructor.</td></tr>
     <tr><td>Pantalla negra pero iluminada</td><td>Llega la luz pero no los datos: SCL/SDA o CS mal.</td><td>Revisá SCL=SCK, SDA=MOSI y CS. Confirmá que es SPI de hardware.</td></tr>
-    <tr style="background:#fdf2f2"><td><b>Pantalla totalmente apagada</b></td><td>El pin <b>BLK/LED</b> quedó sin conectar.</td><td>Conectá BLK a 3,3 V (o a un GPIO para regular brillo).</td></tr>
+    <tr style="background:#E6E6E6"><td><b>Pantalla totalmente apagada</b></td><td>El pin <b>BLK/LED</b> quedó sin conectar.</td><td>Conectá BLK a 3,3 V (o a un GPIO para regular brillo).</td></tr>
     <tr><td>Anda con ESP32 y no con UNO</td><td>El módulo es de 3,3 V; el UNO manda 5 V por SPI.</td><td>Usá ESP32/ESP8266 o un adaptador de niveles.</td></tr>
     <tr><td>Parpadea o se reinicia al dibujar mucho</td><td>Fuente floja o cables largos de SPI.</td><td>Alimentación firme y cables cortos; bajá la frecuencia SPI.</td></tr>
   </tbody>

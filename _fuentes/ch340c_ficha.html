@@ -13,7 +13,7 @@
 </div>
 
 <div class="hero">
-  <div class="marca">Vasloth Store · Ficha técnica</div>
+  <div class="marca"><span class="vasloth">Vasloth</span> Store · Ficha técnica</div>
   <h1>Placa ESP32 USB-C · CH340C</h1>
   <div class="sub">Placa de desarrollo con el módulo ESP32-WROOM-32 (doble núcleo, WiFi + Bluetooth clásico y BLE), conector USB-C y conversor USB-serie CH340C. Se publica también como <b>NodeMCU-32S</b> o <b>DevKit V1</b>. Es el caballo de batalla del ESP32: muchos pines, mucha documentación, y todo ejemplo de internet anda tal cual.</div>
   <div class="chips">
@@ -52,71 +52,77 @@
 
 <figure>
 <svg viewBox="0 0 700 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de pinout de la placa ESP32 de 30 pines con el USB-C abajo, mostrando los quince pines de cada lado">
+  <defs>
+    <pattern id="tramaNo" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#0A0A0A"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#767676" stroke-width="2.5"/>
+    </pattern>
+  </defs>
 
-  <rect x="262" y="30" width="176" height="440" rx="10" fill="#1d2b1f" stroke="#0b0b0b" stroke-width="1.5"/>
+  <rect x="262" y="30" width="176" height="440" rx="10" fill="#1C1C1C" stroke="#0A0A0A" stroke-width="1.5"/>
 
-  <rect x="278" y="44" width="144" height="106" rx="4" fill="#b9bcc0"/>
-  <rect x="278" y="44" width="144" height="26" rx="4" fill="#a7abb0"/>
-  <text x="350" y="62" font-size="8.6" font-weight="700" fill="#2b2b29" text-anchor="middle">ANTENA PCB</text>
-  <text x="350" y="104" font-size="10" font-weight="700" fill="#1d1d1b" text-anchor="middle">ESP32-</text>
-  <text x="350" y="118" font-size="10" font-weight="700" fill="#1d1d1b" text-anchor="middle">WROOM-32</text>
-  <text x="350" y="136" font-size="7.6" fill="#4a4a48" text-anchor="middle">doble núcleo · 4 MB</text>
+  <rect x="278" y="44" width="144" height="106" rx="4" fill="#B5B5B5"/>
+  <rect x="278" y="44" width="144" height="26" rx="4" fill="#B5B5B5"/>
+  <text x="350" y="62" font-size="8.6" font-weight="700" fill="#1C1C1C" text-anchor="middle">ANTENA PCB</text>
+  <text x="350" y="104" font-size="10" font-weight="700" fill="#1C1C1C" text-anchor="middle">ESP32-</text>
+  <text x="350" y="118" font-size="10" font-weight="700" fill="#1C1C1C" text-anchor="middle">WROOM-32</text>
+  <text x="350" y="136" font-size="7.6" fill="#3A3A3A" text-anchor="middle">doble núcleo · 4 MB</text>
 
-  <rect x="310" y="168" width="80" height="26" rx="3" fill="#111"/>
-  <text x="350" y="185" font-size="8.4" fill="#c3c2b7" text-anchor="middle">CH340C</text>
+  <rect x="310" y="168" width="80" height="26" rx="3" fill="#1C1C1C"/>
+  <text x="350" y="185" font-size="8.4" fill="#B5B5B5" text-anchor="middle">CH340C</text>
 
-  <rect x="286" y="206" width="52" height="18" rx="3" fill="#2f2f2d"/>
-  <text x="312" y="219" font-size="7" fill="#c3c2b7" text-anchor="middle">3,3 V</text>
+  <rect x="286" y="206" width="52" height="18" rx="3" fill="#1C1C1C"/>
+  <text x="312" y="219" font-size="7" fill="#B5B5B5" text-anchor="middle">3,3 V</text>
 
-  <circle cx="368" cy="215" r="6" fill="#2a78d6"/>
-  <text x="368" y="234" font-size="7" fill="#c3c2b7" text-anchor="middle">LED</text>
+  <circle cx="368" cy="215" r="6" fill="#5C5C5C"/>
+  <text x="368" y="234" font-size="7" fill="#B5B5B5" text-anchor="middle">LED</text>
 
-  <rect x="278" y="418" width="34" height="22" rx="3" fill="#5a5a58"/>
+  <rect x="278" y="418" width="34" height="22" rx="3" fill="#3A3A3A"/>
   <text x="295" y="433" font-size="7.4" fill="#fff" text-anchor="middle">EN</text>
-  <rect x="388" y="418" width="34" height="22" rx="3" fill="#5a5a58"/>
+  <rect x="388" y="418" width="34" height="22" rx="3" fill="#3A3A3A"/>
   <text x="405" y="433" font-size="7.4" fill="#fff" text-anchor="middle">BOOT</text>
 
-  <rect x="316" y="470" width="68" height="22" rx="8" fill="#8a8f95"/>
-  <rect x="324" y="476" width="52" height="10" rx="5" fill="#3a3d40"/>
-  <text x="350" y="506" font-size="9.6" font-weight="700" fill="#0b0b0b" text-anchor="middle">USB-C</text>
+  <rect x="316" y="470" width="68" height="22" rx="8" fill="#949494"/>
+  <rect x="324" y="476" width="52" height="10" rx="5" fill="#3A3A3A"/>
+  <text x="350" y="506" font-size="9.6" font-weight="700" fill="#0A0A0A" text-anchor="middle">USB-C</text>
 
   <g font-size="8.8" font-weight="700" text-anchor="end">
-    <rect x="44" y="46"  width="212" height="20" rx="3" fill="#0ca30c"/><text x="250" y="60"  fill="#fff">D23 · GPIO23 · MOSI</text>
-    <rect x="44" y="72"  width="212" height="20" rx="3" fill="#0ca30c"/><text x="250" y="86"  fill="#fff">D22 · GPIO22 · SCL</text>
-    <rect x="44" y="98"  width="212" height="20" rx="3" fill="#a33"/><text x="250" y="112" fill="#fff">TX0 · GPIO1 · no usar</text>
-    <rect x="44" y="124" width="212" height="20" rx="3" fill="#a33"/><text x="250" y="138" fill="#fff">RX0 · GPIO3 · no usar</text>
-    <rect x="44" y="150" width="212" height="20" rx="3" fill="#0ca30c"/><text x="250" y="164" fill="#fff">D21 · GPIO21 · SDA</text>
-    <rect x="44" y="176" width="212" height="20" rx="3" fill="#0ca30c"/><text x="250" y="190" fill="#fff">D19 · GPIO19 · MISO</text>
-    <rect x="44" y="202" width="212" height="20" rx="3" fill="#0ca30c"/><text x="250" y="216" fill="#fff">D18 · GPIO18 · SCK</text>
-    <rect x="44" y="228" width="212" height="20" rx="3" fill="#fab219"/><text x="250" y="242" fill="#0b0b0b">D5 · GPIO5 · SS · strap</text>
-    <rect x="44" y="254" width="212" height="20" rx="3" fill="#0ca30c"/><text x="250" y="268" fill="#fff">TX2 · GPIO17</text>
-    <rect x="44" y="280" width="212" height="20" rx="3" fill="#0ca30c"/><text x="250" y="294" fill="#fff">RX2 · GPIO16</text>
-    <rect x="44" y="306" width="212" height="20" rx="3" fill="#0ca30c"/><text x="250" y="320" fill="#fff">D4 · GPIO4 · ADC2</text>
-    <rect x="44" y="332" width="212" height="20" rx="3" fill="#fab219"/><text x="250" y="346" fill="#0b0b0b">D2 · GPIO2 · LED · strap</text>
-    <rect x="44" y="358" width="212" height="20" rx="3" fill="#fab219"/><text x="250" y="372" fill="#0b0b0b">D15 · GPIO15 · strap</text>
-    <rect x="44" y="384" width="212" height="20" rx="3" fill="#52514e"/><text x="250" y="398" fill="#fff">GND</text>
-    <rect x="44" y="410" width="212" height="20" rx="3" fill="#eb6834"/><text x="250" y="424" fill="#fff">3V3 · salida del regulador</text>
+    <rect x="44" y="46"  width="212" height="20" rx="3" fill="#767676"/><text x="250" y="60"  fill="#fff">D23 · GPIO23 · MOSI</text>
+    <rect x="44" y="72"  width="212" height="20" rx="3" fill="#767676"/><text x="250" y="86"  fill="#fff">D22 · GPIO22 · SCL</text>
+    <rect x="44" y="98"  width="212" height="20" rx="3" fill="url(#tramaNo)"/><text x="250" y="112" fill="#fff">TX0 · GPIO1 · no usar</text>
+    <rect x="44" y="124" width="212" height="20" rx="3" fill="url(#tramaNo)"/><text x="250" y="138" fill="#fff">RX0 · GPIO3 · no usar</text>
+    <rect x="44" y="150" width="212" height="20" rx="3" fill="#767676"/><text x="250" y="164" fill="#fff">D21 · GPIO21 · SDA</text>
+    <rect x="44" y="176" width="212" height="20" rx="3" fill="#767676"/><text x="250" y="190" fill="#fff">D19 · GPIO19 · MISO</text>
+    <rect x="44" y="202" width="212" height="20" rx="3" fill="#767676"/><text x="250" y="216" fill="#fff">D18 · GPIO18 · SCK</text>
+    <rect x="44" y="228" width="212" height="20" rx="3" fill="#D2D2D2" stroke="#0A0A0A" stroke-width="1.4"/><text x="250" y="242" fill="#0A0A0A">D5 · GPIO5 · SS · strap</text>
+    <rect x="44" y="254" width="212" height="20" rx="3" fill="#767676"/><text x="250" y="268" fill="#fff">TX2 · GPIO17</text>
+    <rect x="44" y="280" width="212" height="20" rx="3" fill="#767676"/><text x="250" y="294" fill="#fff">RX2 · GPIO16</text>
+    <rect x="44" y="306" width="212" height="20" rx="3" fill="#767676"/><text x="250" y="320" fill="#fff">D4 · GPIO4 · ADC2</text>
+    <rect x="44" y="332" width="212" height="20" rx="3" fill="#D2D2D2" stroke="#0A0A0A" stroke-width="1.4"/><text x="250" y="346" fill="#0A0A0A">D2 · GPIO2 · LED · strap</text>
+    <rect x="44" y="358" width="212" height="20" rx="3" fill="#D2D2D2" stroke="#0A0A0A" stroke-width="1.4"/><text x="250" y="372" fill="#0A0A0A">D15 · GPIO15 · strap</text>
+    <rect x="44" y="384" width="212" height="20" rx="3" fill="#3A3A3A"/><text x="250" y="398" fill="#fff">GND</text>
+    <rect x="44" y="410" width="212" height="20" rx="3" fill="#0A0A0A"/><text x="250" y="424" fill="#fff">3V3 · salida del regulador</text>
   </g>
 
   <g font-size="8.8" font-weight="700" text-anchor="start">
-    <rect x="444" y="46"  width="212" height="20" rx="3" fill="#eb6834"/><text x="450" y="60"  fill="#fff">VIN · 5 V de entrada</text>
-    <rect x="444" y="72"  width="212" height="20" rx="3" fill="#52514e"/><text x="450" y="86"  fill="#fff">GND</text>
-    <rect x="444" y="98"  width="212" height="20" rx="3" fill="#0ca30c"/><text x="450" y="112" fill="#fff">D13 · GPIO13 · ADC2</text>
-    <rect x="444" y="124" width="212" height="20" rx="3" fill="#fab219"/><text x="450" y="138" fill="#0b0b0b">D12 · GPIO12 · ¡ojo al bootear!</text>
-    <rect x="444" y="150" width="212" height="20" rx="3" fill="#0ca30c"/><text x="450" y="164" fill="#fff">D14 · GPIO14 · ADC2</text>
-    <rect x="444" y="176" width="212" height="20" rx="3" fill="#0ca30c"/><text x="450" y="190" fill="#fff">D27 · GPIO27 · ADC2</text>
-    <rect x="444" y="202" width="212" height="20" rx="3" fill="#0ca30c"/><text x="450" y="216" fill="#fff">D26 · GPIO26 · DAC2</text>
-    <rect x="444" y="228" width="212" height="20" rx="3" fill="#0ca30c"/><text x="450" y="242" fill="#fff">D25 · GPIO25 · DAC1</text>
-    <rect x="444" y="254" width="212" height="20" rx="3" fill="#0ca30c"/><text x="450" y="268" fill="#fff">D33 · GPIO33 · ADC1</text>
-    <rect x="444" y="280" width="212" height="20" rx="3" fill="#0ca30c"/><text x="450" y="294" fill="#fff">D32 · GPIO32 · ADC1</text>
-    <rect x="444" y="306" width="212" height="20" rx="3" fill="#2a78d6"/><text x="450" y="320" fill="#fff">D35 · GPIO35 · sólo entrada</text>
-    <rect x="444" y="332" width="212" height="20" rx="3" fill="#2a78d6"/><text x="450" y="346" fill="#fff">D34 · GPIO34 · sólo entrada</text>
-    <rect x="444" y="358" width="212" height="20" rx="3" fill="#2a78d6"/><text x="450" y="372" fill="#fff">VN · GPIO39 · sólo entrada</text>
-    <rect x="444" y="384" width="212" height="20" rx="3" fill="#2a78d6"/><text x="450" y="398" fill="#fff">VP · GPIO36 · sólo entrada</text>
-    <rect x="444" y="410" width="212" height="20" rx="3" fill="#52514e"/><text x="450" y="424" fill="#fff">EN · reset</text>
+    <rect x="444" y="46"  width="212" height="20" rx="3" fill="#0A0A0A"/><text x="450" y="60"  fill="#fff">VIN · 5 V de entrada</text>
+    <rect x="444" y="72"  width="212" height="20" rx="3" fill="#3A3A3A"/><text x="450" y="86"  fill="#fff">GND</text>
+    <rect x="444" y="98"  width="212" height="20" rx="3" fill="#767676"/><text x="450" y="112" fill="#fff">D13 · GPIO13 · ADC2</text>
+    <rect x="444" y="124" width="212" height="20" rx="3" fill="#D2D2D2" stroke="#0A0A0A" stroke-width="1.4"/><text x="450" y="138" fill="#0A0A0A">D12 · GPIO12 · ¡ojo al bootear!</text>
+    <rect x="444" y="150" width="212" height="20" rx="3" fill="#767676"/><text x="450" y="164" fill="#fff">D14 · GPIO14 · ADC2</text>
+    <rect x="444" y="176" width="212" height="20" rx="3" fill="#767676"/><text x="450" y="190" fill="#fff">D27 · GPIO27 · ADC2</text>
+    <rect x="444" y="202" width="212" height="20" rx="3" fill="#767676"/><text x="450" y="216" fill="#fff">D26 · GPIO26 · DAC2</text>
+    <rect x="444" y="228" width="212" height="20" rx="3" fill="#767676"/><text x="450" y="242" fill="#fff">D25 · GPIO25 · DAC1</text>
+    <rect x="444" y="254" width="212" height="20" rx="3" fill="#767676"/><text x="450" y="268" fill="#fff">D33 · GPIO33 · ADC1</text>
+    <rect x="444" y="280" width="212" height="20" rx="3" fill="#767676"/><text x="450" y="294" fill="#fff">D32 · GPIO32 · ADC1</text>
+    <rect x="444" y="306" width="212" height="20" rx="3" fill="#B5B5B5"/><text x="450" y="320" fill="#0A0A0A">D35 · GPIO35 · sólo entrada</text>
+    <rect x="444" y="332" width="212" height="20" rx="3" fill="#B5B5B5"/><text x="450" y="346" fill="#0A0A0A">D34 · GPIO34 · sólo entrada</text>
+    <rect x="444" y="358" width="212" height="20" rx="3" fill="#B5B5B5"/><text x="450" y="372" fill="#0A0A0A">VN · GPIO39 · sólo entrada</text>
+    <rect x="444" y="384" width="212" height="20" rx="3" fill="#B5B5B5"/><text x="450" y="398" fill="#0A0A0A">VP · GPIO36 · sólo entrada</text>
+    <rect x="444" y="410" width="212" height="20" rx="3" fill="#3A3A3A"/><text x="450" y="424" fill="#fff">EN · reset</text>
   </g>
 
-  <g fill="#c9a227">
+  <g fill="#949494">
     <rect x="256" y="50" width="8" height="12"/><rect x="256" y="76" width="8" height="12"/>
     <rect x="256" y="102" width="8" height="12"/><rect x="256" y="128" width="8" height="12"/>
     <rect x="256" y="154" width="8" height="12"/><rect x="256" y="180" width="8" height="12"/>
@@ -135,20 +141,20 @@
     <rect x="436" y="414" width="8" height="12"/>
   </g>
 </svg>
-<figcaption>Diagrama con el <b>USB-C hacia abajo</b>, que es como queda la placa apoyada en el protoboard con el conector mirando hacia vos. Si la das vuelta, las dos columnas se invierten. <b>Los verdes son los que tenés que usar primero.</b> Fijate que <b>GPIO 6 a 11 no aparecen</b>: van a la flash interna del módulo y por eso la placa de 30 pines directamente no los saca — es una ventaja, no te podés equivocar. <span style="color:#52514e">(Layout del DevKit V1 / NodeMCU-32S de 30 pines, que es la versión de esta placa.)</span></figcaption>
+<figcaption>Diagrama con el <b>USB-C hacia abajo</b>, que es como queda la placa apoyada en el protoboard con el conector mirando hacia vos. Si la das vuelta, las dos columnas se invierten. <b>Los grises medios son los que tenés que usar primero.</b> Fijate que <b>GPIO 6 a 11 no aparecen</b>: van a la flash interna del módulo y por eso la placa de 30 pines directamente no los saca — es una ventaja, no te podés equivocar. <span style="color:#3A3A3A">(Layout del DevKit V1 / NodeMCU-32S de 30 pines, que es la versión de esta placa.)</span></figcaption>
 </figure>
 
 <div class="grid g3">
-  <div class="card" style="border-left:4px solid #0ca30c">
-    <div class="k">Verde · usalos sin pensar</div>
+  <div class="card" style="border-left:4px solid #767676">
+    <div class="k">Gris medio · usalos sin pensar</div>
     <p>GPIO 4, 13, 14, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 32, 33. Entrada, salida, PWM, lo que quieras.</p>
   </div>
-  <div class="card" style="border-left:4px solid #fab219">
-    <div class="k">Amarillo · con condiciones</div>
+  <div class="card" style="border-left:4px solid #D2D2D2">
+    <div class="k">Gris claro con borde · con condiciones</div>
     <p>GPIO 2, 5, 12, 15. Funcionan, pero su nivel durante el arranque cambia el modo de boot.</p>
   </div>
-  <div class="card" style="border-left:4px solid #2a78d6">
-    <div class="k">Azul · sólo entrada</div>
+  <div class="card" style="border-left:4px solid #5C5C5C">
+    <div class="k">Gris pálido · sólo entrada</div>
     <p>GPIO 34, 35, 36 (VP), 39 (VN). No dan salida y no tienen pull-up ni pull-down internos.</p>
   </div>
 </div>
@@ -172,7 +178,7 @@
     <tr><td><b>UART2</b></td><td class="num">TX = GPIO17 · RX = GPIO16</td><td>Libre para tus periféricos serie</td></tr>
     <tr><td><b>DAC</b></td><td class="num">GPIO25 · GPIO26</td><td>8 bits, salida analógica real</td></tr>
     <tr><td><b>ADC1</b></td><td class="num">GPIO32 · 33 · 34 · 35 · 36 · 39</td><td>Andan siempre, también con WiFi encendido</td></tr>
-    <tr style="background:#fff9ec"><td><b>ADC2</b></td><td class="num">GPIO 2 · 4 · 12 · 13 · 14 · 15 · 25 · 26 · 27</td><td><b>No funcionan con WiFi encendido</b></td></tr>
+    <tr style="background:#E6E6E6"><td><b>ADC2</b></td><td class="num">GPIO 2 · 4 · 12 · 13 · 14 · 15 · 25 · 26 · 27</td><td><b>No funcionan con WiFi encendido</b></td></tr>
     <tr><td><b>PWM</b></td><td>Cualquier GPIO de salida</td><td>16 canales por hardware (LEDC)</td></tr>
     <tr><td><b>LED de la placa</b></td><td class="num">GPIO2</td><td>El azul que está al lado del módulo</td></tr>
   </tbody>
@@ -188,15 +194,15 @@
 <p>El chip que convierte USB en puerto serie es lo que hace que puedas programar la placa. La versión <b>C</b> no es un detalle menor:</p>
 
 <div class="grid g2">
-  <div class="card" style="border-left:4px solid #0ca30c">
+  <div class="card" style="border-left:4px solid #767676">
     <div class="k">CH340C — el de esta placa</div>
     <p style="font-size:10px"><b>Reloj integrado: no lleva cristal externo.</b> Menos componentes, menos puntos de falla. El datasheet lo dice textual: <i>«CH340C/N/K/E/X/B have integrated clock, no external crystal required»</i>.</p>
-    <p style="font-size:8.6px;color:#898781">Fuente: WCH, CH340 Datasheet v3B, sección 2</p>
+    <p style="font-size:8.6px;color:#767676">Fuente: WCH, CH340 Datasheet v3B, sección 2</p>
   </div>
-  <div class="card" style="border-left:4px solid #d03b3b">
+  <div class="card" style="border-left:4px solid #0A0A0A">
     <div class="k">CH340G — el de las placas viejas</div>
     <p style="font-size:10px">Necesita un cristal de 12 MHz y dos capacitores. <b>El cristal desoldado o roto es una falla clásica</b> de las placas baratas: la placa enciende pero no aparece el puerto.</p>
-    <p style="font-size:8.6px;color:#898781">Fuente: CH340 Datasheet v3B, sección 4</p>
+    <p style="font-size:8.6px;color:#767676">Fuente: CH340 Datasheet v3B, sección 4</p>
   </div>
 </div>
 
@@ -245,32 +251,32 @@
 
 <figure>
 <svg viewBox="0 0 700 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Las tres formas de alimentar la placa ESP32 y su relación con el regulador">
-  <rect x="20" y="30" width="150" height="52" rx="8" fill="#f9f9f7" stroke="#c3c2b7"/>
-  <text x="95" y="52" font-size="11" font-weight="700" fill="#0b0b0b" text-anchor="middle">USB-C</text>
-  <text x="95" y="68" font-size="9" fill="#52514e" text-anchor="middle">5 V desde la PC</text>
+  <rect x="20" y="30" width="150" height="52" rx="8" fill="#F6F6F8" stroke="#B5B5B5"/>
+  <text x="95" y="52" font-size="11" font-weight="700" fill="#0A0A0A" text-anchor="middle">USB-C</text>
+  <text x="95" y="68" font-size="9" fill="#3A3A3A" text-anchor="middle">5 V desde la PC</text>
 
-  <rect x="20" y="96" width="150" height="52" rx="8" fill="#f9f9f7" stroke="#c3c2b7"/>
-  <text x="95" y="118" font-size="11" font-weight="700" fill="#0b0b0b" text-anchor="middle">Pin VIN</text>
-  <text x="95" y="134" font-size="9" fill="#52514e" text-anchor="middle">5 V externos</text>
+  <rect x="20" y="96" width="150" height="52" rx="8" fill="#F6F6F8" stroke="#B5B5B5"/>
+  <text x="95" y="118" font-size="11" font-weight="700" fill="#0A0A0A" text-anchor="middle">Pin VIN</text>
+  <text x="95" y="134" font-size="9" fill="#3A3A3A" text-anchor="middle">5 V externos</text>
 
-  <path d="M 170 56 L 250 56 L 250 92" stroke="#eb6834" stroke-width="3" fill="none" marker-end="url(#f1)"/>
-  <path d="M 170 122 L 250 122 L 250 108" stroke="#eb6834" stroke-width="3" fill="none"/>
-  <defs><marker id="f1" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#eb6834"/></marker></defs>
+  <path d="M 170 56 L 250 56 L 250 92" stroke="#0A0A0A" stroke-width="3" fill="none" marker-end="url(#f1)"/>
+  <path d="M 170 122 L 250 122 L 250 108" stroke="#0A0A0A" stroke-width="3" fill="none"/>
+  <defs><marker id="f1" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0A0A0A"/></marker></defs>
 
-  <rect x="270" y="76" width="150" height="48" rx="8" fill="#171716"/>
+  <rect x="270" y="76" width="150" height="48" rx="8" fill="#1C1C1C"/>
   <text x="345" y="96" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">Regulador 3,3 V</text>
-  <text x="345" y="112" font-size="8.6" fill="#898781" text-anchor="middle">(típicamente AMS1117)</text>
+  <text x="345" y="112" font-size="8.6" fill="#767676" text-anchor="middle">(típicamente AMS1117)</text>
 
-  <path d="M 420 100 L 500 100" stroke="#1baf7a" stroke-width="3" fill="none" marker-end="url(#f2)"/>
-  <defs><marker id="f2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1baf7a"/></marker></defs>
-  <rect x="510" y="76" width="170" height="48" rx="8" fill="#1baf7a"/>
+  <path d="M 420 100 L 500 100" stroke="#767676" stroke-width="3" fill="none" marker-end="url(#f2)"/>
+  <defs><marker id="f2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#767676"/></marker></defs>
+  <rect x="510" y="76" width="170" height="48" rx="8" fill="#767676"/>
   <text x="595" y="96" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">ESP32-WROOM-32</text>
-  <text x="595" y="112" font-size="8.6" fill="#e1e0d9" text-anchor="middle">3,3 V · picos de 500 mA</text>
+  <text x="595" y="112" font-size="8.6" fill="#E6E6E6" text-anchor="middle">3,3 V · picos de 500 mA</text>
 
-  <rect x="20" y="158" width="150" height="26" rx="6" fill="#fff9ec" stroke="#fab219"/>
-  <text x="95" y="175" font-size="9.4" font-weight="700" fill="#8a6d00" text-anchor="middle">Pin 3V3 (ya regulado)</text>
-  <path d="M 170 171 L 500 171 L 500 128" stroke="#fab219" stroke-width="2.5" fill="none" stroke-dasharray="5 3"/>
-  <text x="250" y="184" font-size="8.6" fill="#8a6d00">saltea el regulador — entra directo al módulo</text>
+  <rect x="20" y="158" width="150" height="26" rx="6" fill="#E6E6E6" stroke="#D2D2D2"/>
+  <text x="95" y="175" font-size="9.4" font-weight="700" fill="#3A3A3A" text-anchor="middle">Pin 3V3 (ya regulado)</text>
+  <path d="M 170 171 L 500 171 L 500 128" stroke="#D2D2D2" stroke-width="2.5" fill="none" stroke-dasharray="5 3"/>
+  <text x="250" y="184" font-size="8.6" fill="#3A3A3A">saltea el regulador — entra directo al módulo</text>
 </svg>
 <figcaption>El pin <b>3V3</b> funciona en los dos sentidos: es salida del regulador, y también sirve de entrada si le metés 3,3 V ya limpios. <b>No alimentes por VIN y por USB al mismo tiempo.</b> Y no le saques mucha corriente al pin 3V3 para servos o tiras LED: el regulador se calienta y la placa se reinicia.</figcaption>
 </figure>
