@@ -7,7 +7,7 @@
  *   AMARILLO (DQ)  -> GPIO 4  + resistencia 4.7k entre AMARILLO y ROJO
  *   NEGRO    (GND) -> GND
  *
- * La resistencia de 4.7k es OBLIGATORIA y NO viene con la sonda.
+ * La resistencia de 4.7k es OBLIGATORIA y viene incluida con la sonda.
  * Sin ella vas a leer -127 C.
  *
  * OJO: los colores no son estandar y varian por lote. Hay sondas con

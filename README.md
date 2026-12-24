@@ -35,7 +35,7 @@ Termómetro digital 1-Wire en vaina de acero inoxidable. −55 a +125 °C, ±0,5
 - [Guía de software](Productos/Sensor%20Digital%20Temperatura%20Ds18b20/software/DS18B20%20-%20Guia%20de%20Software.pdf)
 - [Código de ejemplo](Productos/Sensor%20Digital%20Temperatura%20Ds18b20/software/ds18b20_esp32.ino)
 
-> ⚠️ Necesita una **resistencia de 4,7 kΩ** entre el cable de datos y el de alimentación. No viene incluida y sin ella no funciona.
+> ⚠️ Necesita una **resistencia de 4,7 kΩ** entre el cable de datos y el de alimentación. Viene incluida con la sonda, y sin ella no funciona.
 
 ### 📏 Sensor láser de distancia VL53L0X (módulo I²C de 4 pines)
 Medidor de distancia por tiempo de vuelo, hasta 2 m con resolución de 1 mm. Cuatro pines: VIN, GND, SCL, SDA.
